@@ -339,3 +339,64 @@ test('malformed or incomplete iOS scans never overwrite the current layout',asyn
     assert.equal(run('PLAN_ID'),'img-0914');assert.equal(run('state.furniture[0].cx'),8765);
   }
 });
+
+test('App v3 exports import through the file input and preserve the edited layout on reload',async()=>{
+  const scan=JSON.parse(fs.readFileSync(path.join(__dirname,'../ios/Fixtures/demo-scan.json'),'utf8'));
+  const {run,storage,notices}=app();
+  run(`const edited=convertScanDocument(${JSON.stringify(scan)});edited.version=3;
+       Object.assign(edited.state.furniture[0],{w:1330,scanHeight:1900,scanElevation:120,cx:1450});
+       edited.state.rooms['scan-room-0'].mat='marble';
+       edited.state.mep={version:1,devices:[],routes:[],connections:[],systems:[],circuits:[],controls:[],zones:[]};`);
+  run(classic.slice(classic.indexOf("$('#fileIn').onchange ="),classic.indexOf("$('#reset').onclick")));
+  const fileInput=doc=>run(`$('#fileIn').onchange({target:{value:'fake.json',files:[{text:async()=>JSON.stringify(${doc})}]}})`);
+  await fileInput('edited');
+  assert.equal(run('PLAN_ID'),'scan-'+scan.id);
+  assert.equal(run('WINS.length'),1);
+  assert.equal(run('DOORS.length'),1);
+  assert.equal(run('state.furniture[0].w'),1330);
+  assert.equal(run('state.furniture[0].scanHeight'),1900);
+  assert.equal(run('state.furniture[0].scanElevation'),120);
+  assert.equal(run('state.rooms["scan-room-0"].mat'),'marble');
+  // Swift may serialize object keys in a different order. Reimport updates the same layout.
+  await fileInput(`JSON.parse(JSON.stringify(edited,(_key,value)=>value && typeof value==='object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).reverse()) : value))`);
+  assert.equal(run('customPlans.length'),1);
+  assert.equal(run('PLAN_ID'),'scan-'+scan.id);
+  await fileInput('{...edited,version:99}');
+  assert.match(notices.at(-1),/版本|version/i);
+  await fileInput('{walls:[],objects:[]}');
+  assert.match(notices.at(-1),/可编辑方案|editable plan/i);
+  const reopened=app(Object.fromEntries(storage));
+  assert.equal(reopened.run('PLAN_ID'),'scan-'+scan.id);
+  assert.equal(reopened.run('state.furniture[0].cx'),1450);
+});
+
+test('tiny scanned openings become review points without losing room geometry or normal openings',async()=>{
+  for(const kind of ['opening','door','window']){
+    const scan=structuredClone(scanFixture);
+    const wall={...scan.surfaces[0],id:'sliver-wall',center:[1,1.4,0],width:.0192};
+    scan.surfaces.push(wall,{...wall,id:'sliver-'+kind,kind,parentID:wall.id,center:[1,1.2,0],height:2.4});
+    const original=JSON.stringify(scan),{run,storage}=app();
+    assert.equal(await run(`importPlanDocument(${JSON.stringify(scan)})`),true);
+    assert.equal(run('WINS.length'),1);assert.equal(run('DOORS.length'),1);
+    assert.equal(run('state.furniture.length'),scan.objects.length);
+    assert.equal(run('area(ROOMS[0].poly)'),12);
+    assert.equal(run('activePlan.annotations.length'),1);
+    assert.equal(run('activePlan.annotations[0].type'),'point');
+    assert.equal(run('activePlan.annotations[0].at.join(",")'),'1000,0');
+    assert.match(run('activePlan.annotations[0].label'),/19 mm/);
+    assert.match(run('activePlan.notes.at(-1).zh'),/待核对/);
+    assert.equal(run('validPlan(activePlan)'),true);
+    assert.equal(JSON.stringify(scan),original);
+    const reopened=app(Object.fromEntries(storage));
+    assert.equal(reopened.run('activePlan.annotations.length'),1);
+    assert.equal(reopened.run('PLAN_ID'),'scan-'+scan.id);
+  }
+});
+test('a normal opening at the 50 mm boundary is preserved',async()=>{
+  const scan=structuredClone(scanFixture),{run}=app();
+  scan.surfaces.push({...scan.surfaces[0],id:'small-opening',kind:'opening',parentID:scan.surfaces[0].id,
+    center:[.5,1.2,0],height:2.4,width:.05});
+  assert.equal(await run(`importPlanDocument(${JSON.stringify(scan)})`),true);
+  assert.equal(run('activePlan.annotations?.length || 0'),0);
+  assert.equal(run('activePlan.lintels.length'),1);
+});

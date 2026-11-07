@@ -9938,7 +9938,12 @@ function convertScanDocument(scan){
     fail('无法确定房间内部位置，请检查地面轮廓。');
   };
   rooms.forEach(r=>r.at=findInside(r.poly));
+  const openingReviews=[];
   for(const s of scan.surfaces.filter(s=>s.kind!=='wall')){
+    // RoomPlan can emit sliver openings (e.g. 19 mm) at wall joins. Keep the
+    // measured wall and mark the source location for review instead of aborting
+    // an otherwise usable scan. Large unmatched/overlapping openings still fail.
+    if(s.width*1000<50){ openingReviews.push(s); continue; }
     const center=project(s.center),c=direction(s);
     const candidates=walls.map(w=>{
       const dx=center[0]-w.a[0],dy=center[1]-w.a[1],along=dx*w.c[0]+dy*w.c[1];
@@ -9947,7 +9952,8 @@ function convertScanDocument(scan){
       .sort((a,b)=>(a.w.id===s.parentID ? -1 : b.w.id===s.parentID ? 1 : a.distance-b.distance));
     if(!candidates.length) fail('有门窗无法匹配墙面，请重新扫描门窗周围的墙面。');
     const {w,along}=candidates[0],lo=Math.max(0,along-s.width*500),hi=Math.min(w.length,along+s.width*500);
-    if(hi-lo<50 || w.openings.some(o=>lo<o.hi-5 && hi>o.lo+5)) fail('扫描门窗重叠或尺寸异常，请复核后重新扫描。');
+    if(hi-lo<50) fail('有门窗与墙面无法完整匹配，请复核扫描数据。');
+    if(w.openings.some(o=>lo<o.hi-5 && hi>o.lo+5)) fail('扫描门窗重叠，请复核后重新扫描。');
     w.openings.push({s,lo,hi});
   }
   const wallRects=[],windows=[],doors=[],lintels=[];
@@ -9996,21 +10002,33 @@ function convertScanDocument(scan){
       labelAt:[x0,y1+600],walkStart:start,walkLookAt:[start[0]+300,start[1]]},lintels,
     iso:[span*.9,Math.max(ceilingHeight*2.5,span*1.8),span*1.4],topDistance:Math.max(5,span*2),
     minimumOrbitDistance:Math.max(ceilingHeight*2.8,span*2.4),unverified:true,
+    ...(openingReviews.length ? {annotations:openingReviews.slice(0,200).map(s=>{
+      const at=project(s.center),width=Math.round(s.width*1000),kind={window:'窗',door:'门',opening:'开口'}[s.kind];
+      return {id:'scan-review-'+s.id,type:'point',at,radius:35,color:'#b74339',fontSize:70,
+        label:`${kind}待核对（${width} mm）`,labelEn:`Check ${s.kind} (${width} mm)`,labelAt:[at[0],at[1]-140]};
+    })} : {}),
     notes:[{zh:'iPhone RoomPlan 扫描初稿。尺寸为扫描估计值；墙厚未识别时暂用 100 mm，门的铰链与开启方向为推定，家具为按扫描尺寸缩放的通用模型。请复核玻璃、墙厚、门向及关键定位尺寸。',
-      en:'RoomPlan scan draft. Dimensions are estimates; unmeasured wall thickness defaults to 100 mm and door hinges/swings are assumed. Furniture uses scaled generic models. Verify glass, thickness, swings and critical measurements.'}]};
+      en:'RoomPlan scan draft. Dimensions are estimates; unmeasured wall thickness defaults to 100 mm and door hinges/swings are assumed. Furniture uses scaled generic models. Verify glass, thickness, swings and critical measurements.'},
+      ...(openingReviews.length ? [{zh:`有 ${openingReviews.length} 处不足 50 mm 的极窄扫描门窗或开口，已标记待核对，未作为门窗建模。原始扫描数据保留，其余墙面和门窗正常导入。`,
+        en:`${openingReviews.length} scanned openings narrower than 50 mm were marked for review rather than modeled as openings. Original scan data is retained; the remaining walls and openings were imported.`}] : [])]};
   if(!validPlan(plan)) fail('扫描结果无法转换成有效户型，请复核扫描数据。');
   return {format:'floorplan-3d',version:2,plan,state:{planId:id,planRevision:1,furniture:copyData(furniture),
     rooms:Object.fromEntries(rooms.map(r=>[r.id,{name:r.name,mat:r.mat}])),demolished:[],measures:[]}};
 }
 
+function samePlanValue(a,b){
+  const stable=value=>JSON.stringify(value,(_key,v)=>v && typeof v==='object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
+  return stable(a)===stable(b);
+}
 async function importPlanDocument(doc){
   if(switching || changingPlan) return false;
   if(doc?.format==='floorplan-scan') doc=convertScanDocument(doc);
-  if(doc?.format==='floorplan-3d' && doc.version===2){
-    if(!validPlan(doc.plan) || !validFurniture(doc.state?.furniture)) throw Error('Invalid layout');
+  if(doc?.format==='floorplan-3d'){
+    if(![2,3].includes(doc.version)) throw Error(tr('当前网页不支持此方案版本。','This plan version is not supported.'));
+    if(!validPlan(doc.plan) || !validFurniture(doc.state?.furniture)) throw Error(tr('方案中的户型结构或编辑数据无效。','Invalid layout geometry or editing data.'));
     let plan=copyData(doc.plan), existing=findPlan(plan.id);
     // 匹配同一户型时恢复方案；不同结构导入为新条目，保留已有户型。
-    const same=existing && ['walls','windows','doors','slides','rooms','ceilingHeight','center','bounds','dimensions','entry','lintels','iso','topDistance','dimNoteAt','unverified','annotations','notes','dimensionStyle','roomLabelSize','entryFontSize','bathroomSpec','minimumOrbitDistance','pipes','floorLayout','wallTiles'].every(k=>JSON.stringify(existing[k])===JSON.stringify(plan[k]));
+    const same=existing && ['walls','windows','doors','slides','rooms','ceilingHeight','center','bounds','dimensions','entry','lintels','iso','topDistance','dimNoteAt','unverified','annotations','notes','dimensionStyle','roomLabelSize','entryFontSize','bathroomSpec','minimumOrbitDistance','pipes','floorLayout','wallTiles'].every(k=>samePlanValue(existing[k],plan[k]));
     if(!same){
       if(!save()){ toast(tr('当前布置保存失败，请先导出备份','Current layout could not be saved. Export a backup first.')); return false; }
       if(existing) plan.id='import-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
@@ -10018,8 +10036,10 @@ async function importPlanDocument(doc){
     }
     return switchPlan(plan.id,{...doc.state,planId:plan.id});
   }
-  if(!validFurniture(doc?.furniture)) throw Error('Invalid state');
-  const id=doc.planId || 'original'; if(!findPlan(id)) throw Error('Unknown layout');
+  if(!validFurniture(doc?.furniture)) throw Error(tr(
+    '请从 App 分享「可编辑方案（JSON）」或「扫描测量数据（JSON）」。',
+    'Share the editable plan (JSON) or scan measurements (JSON) from the app.'));
+  const id=doc.planId || 'original'; if(!findPlan(id)) throw Error(tr('这份文件只包含布置，请先导入对应户型。','Import the matching floor plan before applying this arrangement.'));
   return switchPlan(id,doc);
 }
 $('#planSelect').onchange=e=>{closeDrawers();switchPlan(e.target.value);};
@@ -10096,8 +10116,15 @@ $('#exportJson').onclick = () => download(tr('户型装修方案', 'floor-plan-d
 $('#importJson').onclick = () => $('#fileIn').click();
 $('#fileIn').onchange = async e => {
   const file=e.target.files[0]; e.target.value=''; if(!file) return;
-  try { await importPlanDocument(JSON.parse(await file.text())); }
-  catch(err){ toast(tr('文件格式不正确，无法导入户型','Invalid file format; layout was not imported')); }
+  let doc;
+  try { doc=JSON.parse(await file.text()); }
+  catch {
+    toast(tr('无法读取 JSON，请选择 App 分享的可编辑方案或扫描测量数据。',
+      'Could not read JSON. Choose an editable plan or scan measurements shared from the app.'));
+    return;
+  }
+  try { await importPlanDocument(doc); }
+  catch(err){ toast(err.message); }
 };
 $('#reset').onclick = () => { if (confirm(tr('恢复为默认设计方案？（可撤销）', 'Reset to the default design? (undoable)'))){ const b = snap(); state = defaultState(); ui.sel = null; commit(b); renderAll(); } };
 // 横竖屏切换、表头换行等都会改变画布尺寸；尺寸从 0 恢复（如首次布局）时重新适应窗口
