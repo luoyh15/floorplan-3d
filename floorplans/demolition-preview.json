@@ -438,34 +438,6 @@
         "e"
       ],
       [
-        16506,
-        5481,
-        16653,
-        7770,
-        "n"
-      ],
-      [
-        18228,
-        5460,
-        18396,
-        7812,
-        "n"
-      ],
-      [
-        18228,
-        7644,
-        18879,
-        7833,
-        "n"
-      ],
-      [
-        20034,
-        7644,
-        20643,
-        7833,
-        "n"
-      ],
-      [
         18228,
         5355,
         18774,
@@ -1271,50 +1243,6 @@
         ],
         "len": 652.7758,
         "entry": true
-      },
-      {
-        "name": "入户内门左扇",
-        "rect": [
-          18879,
-          7644,
-          19456.5,
-          7833
-        ],
-        "h": [
-          18879,
-          7749
-        ],
-        "c": [
-          1,
-          0
-        ],
-        "o": [
-          0,
-          1
-        ],
-        "len": 577.5
-      },
-      {
-        "name": "入户内门右扇",
-        "rect": [
-          19456.5,
-          7644,
-          20034,
-          7833
-        ],
-        "h": [
-          20034,
-          7749
-        ],
-        "c": [
-          -1,
-          0
-        ],
-        "o": [
-          0,
-          1
-        ],
-        "len": 577.5
       }
     ],
     "slides": [],
@@ -1918,31 +1846,15 @@
         "name": "客厅",
         "poly": [
           [
-            16653,
+            16506,
             5628
           ],
           [
-            18228,
+            18396,
             5628
           ],
           [
-            18228,
-            7833
-          ],
-          [
-            18879,
-            7833
-          ],
-          [
-            18879,
-            7749
-          ],
-          [
-            20034,
-            7749
-          ],
-          [
-            20034,
+            18396,
             7833
           ],
           [
@@ -1990,11 +1902,7 @@
             10500
           ],
           [
-            16579.5,
-            7770
-          ],
-          [
-            16653,
+            16506,
             7770
           ]
         ],
@@ -2402,27 +2310,11 @@
           ],
           [
             20454,
-            7644
-          ],
-          [
-            20034,
-            7644
-          ],
-          [
-            20034,
-            7749
-          ],
-          [
-            18879,
-            7749
-          ],
-          [
-            18879,
-            7644
+            7833
           ],
           [
             18396,
-            7644
+            7833
           ]
         ],
         "mat": "wood",
@@ -2996,12 +2888,17 @@
       {
         "zh": "拆改效果测试：原待定墙在模型中设为可拆，可逐段拆除和恢复。此设定仅用于效果演示，不代表实际墙体可拆；平面尺寸、门窗及墙厚仍待实测校准。",
         "en": "Demolition preview: previously unverified wall segments are editable for visual testing. This is a simulation setting, not a structural assessment. Plan dimensions, openings and wall thickness still require measurement."
+      },
+      {
+        "zh": "开放玄关效果：移除餐厅东侧隔墙、玄关西侧隔墙、内门两侧短墙及两扇内门；保留入户外门。",
+        "en": "Open entry preview: remove the dining-side and entry-side partitions, both inner-door returns and the inner door leaves. Keep the exterior entrance."
       }
-    ]
+    ],
+    "revision": 2
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 1,
+    "planRevision": 2,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -3851,10 +3748,6 @@
       "w47",
       "w14",
       "w15",
-      "w58",
-      "w59",
-      "w57",
-      "w56",
       "w16"
     ],
     "measures": []

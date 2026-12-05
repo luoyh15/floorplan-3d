@@ -8689,6 +8689,29 @@ const DEMOLITION_PREVIEW_DOCUMENT = {
   }
 };
 // 文件中的 plan.furniture 为原始布置，state 才是用户最终保存的方案。
+// 开放可拆效果版的玄关：移除原 w56–w59 与两扇入户内门。
+function upgradeDemolitionPreviewState(s){
+  s.demolished=(Array.isArray(s.demolished)?s.demolished:[]).flatMap(id=>{
+    const match=/^w(\d+)$/.exec(id);
+    if(!match) return [];
+    const index=Number(match[1]);
+    return index>=56 && index<=59 ? [] : ['w'+(index>59 ? index-4 : index)];
+  });
+  s.planRevision=2;
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  plan.walls.splice(56,4);
+  plan.doors=plan.doors.filter(door=>!door.name.startsWith('入户内门'));
+  // 补齐拆墙后的地面，沿用餐厅、客厅与玄关的材质和名称。
+  const living=plan.rooms.find(room=>room.id==='LIVING');
+  living.poly=[[16506,5628],[18396,5628],[18396,7833],[20454,7833],...living.poly.slice(8,18),[16506,7770]];
+  const entry=plan.rooms.find(room=>room.id==='ENTRY');
+  entry.poly=[...entry.poly.slice(0,6),[20454,7833],[18396,7833]];
+  plan.revision=2;
+  plan.notes.push({zh:'开放玄关效果：移除餐厅东侧隔墙、玄关西侧隔墙、内门两侧短墙及两扇内门；保留入户外门。',en:'Open entry preview: remove the dining-side and entry-side partitions, both inner-door returns and the inner door leaves. Keep the exterior entrance.'});
+  upgradeDemolitionPreviewState(doc.state);
+}
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
 const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
@@ -8794,6 +8817,7 @@ function fixState(s){
   if(PLAN_ID==='bathroom-1800-1700' && (s.planRevision || 1)<4 && !s.furniture.some(f=>f.type==='toilet')){
     s.furniture.push(copyData(d.furniture.find(f=>f.type==='toilet')));
   }
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<2) upgradeDemolitionPreviewState(s);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
