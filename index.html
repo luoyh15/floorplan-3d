@@ -8712,6 +8712,17 @@ function upgradeDemolitionPreviewState(s){
   plan.notes.push({zh:'开放玄关效果：移除餐厅东侧隔墙、玄关西侧隔墙、内门两侧短墙及两扇内门；保留入户外门。',en:'Open entry preview: remove the dining-side and entry-side partitions, both inner-door returns and the inner door leaves. Keep the exterior entrance.'});
   upgradeDemolitionPreviewState(doc.state);
 }
+// 床头柜统一长 600 mm；升级旧存档时保留深度、位置和朝向。
+function upgradeDemolitionPreviewNightstands(s){
+  s.furniture.filter(f=>f.type==='nightstand').forEach(f=>{f.w=600;});
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT;
+  upgradeDemolitionPreviewNightstands(doc.plan);
+  upgradeDemolitionPreviewNightstands(doc.state);
+  doc.plan.revision=3;
+  doc.state.planRevision=3;
+}
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
 const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
@@ -8818,6 +8829,7 @@ function fixState(s){
     s.furniture.push(copyData(d.furniture.find(f=>f.type==='toilet')));
   }
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<2) upgradeDemolitionPreviewState(s);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<3) upgradeDemolitionPreviewNightstands(s);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];

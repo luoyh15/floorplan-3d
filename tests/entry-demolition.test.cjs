@@ -38,7 +38,7 @@ test('existing saves migrate wall references once and preserve furniture, finish
   saved.measures=[{a:{x:0,y:0},b:{x:1000,y:0}}];
   const run=app(saved),migrated=run('state');
   assert.deepEqual(migrated.demolished,['w47','w58']);
-  assert.equal(migrated.planRevision,2);
+  assert.equal(migrated.planRevision,3);
   assert.deepEqual(migrated.furniture,saved.furniture);
   assert.deepEqual(migrated.rooms,saved.rooms);
   assert.deepEqual(migrated.measures,saved.measures);
@@ -55,4 +55,18 @@ test('floor polygons cover the former entry walls without moving the dining room
   };
   for(const point of [[16580,6500],[18310,6500],[18500,7740],[20300,7740]])
     assert.equal(doc.plan.rooms.some(r=>inside(point,r.poly)),true);
+});
+
+test('revision 2 saves resize every nightstand without moving furniture or changing other dimensions',()=>{
+  const saved=structuredClone(doc.state);
+  saved.planRevision=2;
+  const nightstands=saved.furniture.filter(f=>f.type==='nightstand');
+  nightstands.forEach((f,i)=>{f.w=[378,399,480,500][i];});
+  const expected=structuredClone(saved.furniture);
+  expected.filter(f=>f.type==='nightstand').forEach(f=>{f.w=600;});
+  const migrated=app(saved)('state');
+  assert.deepEqual(migrated.furniture,expected);
+  assert.equal(migrated.furniture.filter(f=>f.type==='nightstand').length,4);
+  assert.equal(migrated.planRevision,3);
+  assert.deepEqual(app(migrated)('state'),migrated);
 });

@@ -2649,7 +2649,7 @@
         "name": "床头柜",
         "cx": 2688,
         "cy": 7287,
-        "w": 378,
+        "w": 600,
         "d": 420,
         "rot": 0,
         "color": "#e8dccb"
@@ -2660,7 +2660,7 @@
         "name": "床头柜",
         "cx": 4987.5,
         "cy": 7287,
-        "w": 399,
+        "w": 600,
         "d": 420,
         "rot": 0,
         "color": "#e8dccb"
@@ -2671,7 +2671,7 @@
         "name": "床头柜",
         "cx": 7455,
         "cy": 10983,
-        "w": 336,
+        "w": 600,
         "d": 378,
         "rot": 0,
         "color": "#e8dccb"
@@ -2682,7 +2682,7 @@
         "name": "床头柜",
         "cx": 8883,
         "cy": 10983,
-        "w": 336,
+        "w": 600,
         "d": 378,
         "rot": 0,
         "color": "#e8dccb"
@@ -2894,11 +2894,11 @@
         "en": "Open entry preview: remove the dining-side and entry-side partitions, both inner-door returns and the inner door leaves. Keep the exterior entrance."
       }
     ],
-    "revision": 2
+    "revision": 3
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 2,
+    "planRevision": 3,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -2972,7 +2972,7 @@
         "name": "床头柜",
         "cx": 2590,
         "cy": 7308,
-        "w": 378,
+        "w": 600,
         "d": 420,
         "rot": 0,
         "color": "#e8dccb"
@@ -2983,7 +2983,7 @@
         "name": "床头柜",
         "cx": 4900,
         "cy": 7308,
-        "w": 399,
+        "w": 600,
         "d": 420,
         "rot": 0,
         "color": "#e8dccb"
@@ -2994,7 +2994,7 @@
         "name": "床头柜",
         "cx": 7270,
         "cy": 10989,
-        "w": 480,
+        "w": 600,
         "d": 390,
         "rot": 0,
         "color": "#e8dccb"
@@ -3005,7 +3005,7 @@
         "name": "床头柜",
         "cx": 9452,
         "cy": 11004,
-        "w": 500,
+        "w": 600,
         "d": 420,
         "rot": 0,
         "color": "#e8dccb"
