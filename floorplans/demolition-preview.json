@@ -265,12 +265,12 @@
       [
         6791,
         14044,
-        7274,
+        7643,
         14296,
         "e"
       ],
       [
-        11466,
+        11643,
         14044,
         12390,
         14296,
@@ -673,11 +673,11 @@
       {
         "id": "W11_BED_B_SOUTH",
         "a": [
-          7274,
+          7643,
           14170
         ],
         "b": [
-          11466,
+          11643,
           14170
         ],
         "t": 252,
@@ -1457,11 +1457,11 @@
             14044
           ],
           [
-            11466,
+            11643,
             14044
           ],
           [
-            7274,
+            7643,
             14044
           ],
           [
@@ -2951,9 +2951,13 @@
       {
         "zh": "卧室B床侧至门侧墙内面净距750毫米；新增暖气片突出墙面150毫米，床侧至暖气片最外缘净距600毫米。暖气片实测长度1100、高度1020毫米；底部离地150毫米暂作可调整示意，安装标高尚未实测。",
         "en": "Bedroom B has 750 mm clear from bed side to the door-side wall. A radiator projects 150 mm, leaving 600 mm to the bed. Its measured length is 1100 mm and height is 1020 mm. The 150 mm floor elevation remains an adjustable placeholder."
+      },
+      {
+        "zh": "卧室B窗左端至左侧墙内面600毫米；窗右端按靠近衣柜前缘对齐示意，右端间隙未实测，因此窗宽约4000毫米为推定值。床侧尺寸采用横向连续标注，床长和床尾净距采用同一竖向基线，单位均为毫米。",
+        "en": "Bedroom B window starts 600 mm from the left inner wall. Its right end is illustrated near the wardrobe front; the exact right gap is unmeasured, so the approximately 4000 mm width is inferred. Bedside dimensions share horizontal chains; bed length and foot clearance share a vertical baseline. Units are mm."
       }
     ],
-    "revision": 6,
+    "revision": 7,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -2971,187 +2975,258 @@
       "bedRadiatorClearance": 600,
       "radiatorLength": 1100,
       "radiatorHeight": 1020,
-      "radiatorLengthHeightMeasured": true
+      "radiatorLengthHeightMeasured": true,
+      "windowLeftClearance": 600,
+      "windowRightAlignedToWardrobe": true,
+      "windowWidth": 4000,
+      "windowWidthMeasured": false
     },
     "annotations": [
-      {
-        "id": "bed-b-rectangle-edge",
-        "type": "line",
-        "a": [
-          10543,
-          11907
-        ],
-        "b": [
-          10543,
-          14044
-        ],
-        "label": "大矩形边缘",
-        "labelEn": "Main rectangle edge",
-        "labelAt": [
-          10313,
-          13900
-        ],
-        "dashed": true,
-        "fontSize": 75,
-        "color": "#4e6267"
-      },
       {
         "id": "bed-b-net-width",
         "type": "dimension",
         "a": [
           7043,
-          13830
+          13620
         ],
         "b": [
           10543,
-          13830
+          13620
         ],
         "label": "净宽 3500",
         "labelEn": "Clear width 3500",
         "labelAt": [
           8793,
-          13740
+          13535
         ],
-        "fontSize": 85
+        "fontSize": 80,
+        "labelRotation": 0
       },
       {
         "id": "bed-b-net-depth",
         "type": "dimension",
         "a": [
-          7143,
+          6750,
           10794
         ],
         "b": [
-          7143,
+          6750,
           14044
         ],
         "label": "净深 3250",
         "labelEn": "Clear depth 3250",
         "labelAt": [
-          7543,
-          12799
+          6580,
+          12419
         ],
-        "fontSize": 85
+        "fontSize": 75,
+        "labelRotation": -90
       },
       {
         "id": "bed-b-wardrobe-clearance",
         "type": "dimension",
         "a": [
           10543,
-          13650
+          13620
         ],
         "b": [
           11643,
-          13650
+          13620
         ],
         "label": "柜前净距 1100",
         "labelEn": "Wardrobe clearance 1100",
         "labelAt": [
           11093,
-          13550
+          13535
         ],
-        "fontSize": 80
+        "fontSize": 75,
+        "labelRotation": 0
       },
       {
         "id": "bed-b-bed-length",
         "type": "dimension",
         "a": [
-          7950,
+          6660,
           10794
         ],
         "b": [
-          7950,
+          6660,
           12894
         ],
         "label": "床架长 2100",
         "labelAt": [
-          8310,
+          6580,
           11844
         ],
-        "fontSize": 80,
-        "labelEn": "Bed frame 2100"
+        "fontSize": 75,
+        "labelEn": "Bed frame 2100",
+        "labelRotation": -90
       },
       {
         "id": "bed-b-foot-clearance",
         "type": "dimension",
         "a": [
-          8921.5,
+          6660,
           12894
         ],
         "b": [
-          8921.5,
+          6660,
           14044
         ],
         "label": "床尾净距 1150",
         "labelAt": [
-          9441.5,
+          6580,
           13469
         ],
-        "fontSize": 80,
-        "labelEn": "Bed-to-window wall 1150"
+        "fontSize": 75,
+        "labelEn": "Bed-to-window wall 1150",
+        "labelRotation": -90
       },
       {
         "id": "bed-b-door-wall-clearance",
         "type": "dimension",
         "a": [
           9793,
-          11320
+          12980
         ],
         "b": [
           10543,
-          11320
+          12980
         ],
-        "label": "床侧到墙 750",
+        "label": "到墙 750",
         "labelAt": [
           10168,
-          11220
+          12895
         ],
         "fontSize": 75,
-        "labelEn": "Bed-to-wall 750"
+        "labelEn": "Bed-to-wall 750",
+        "labelRotation": 0
       },
       {
         "id": "bed-b-radiator-thickness",
         "type": "dimension",
         "a": [
           10393,
-          11980
+          13240
         ],
         "b": [
           10543,
-          11980
+          13240
         ],
-        "label": "暖气片厚 150",
+        "label": "150",
         "labelAt": [
           10468,
-          12100
+          13155
         ],
-        "fontSize": 70,
-        "labelEn": "Radiator projection 150"
+        "fontSize": 64,
+        "labelEn": "Radiator 150",
+        "labelRotation": 0
       },
       {
         "id": "bed-b-radiator-clearance",
         "type": "dimension",
         "a": [
           9793,
-          11650
+          13240
         ],
         "b": [
           10393,
-          11650
+          13240
         ],
-        "label": "暖气片前净距 600",
+        "label": "右过道 600",
         "labelAt": [
           10093,
-          11560
+          13155
+        ],
+        "fontSize": 70,
+        "labelEn": "Right aisle 600",
+        "labelRotation": 0
+      },
+      {
+        "id": "bed-b-left-aisle",
+        "type": "dimension",
+        "a": [
+          7043,
+          13240
+        ],
+        "b": [
+          8050,
+          13240
+        ],
+        "label": "左过道 1007",
+        "labelAt": [
+          7546.5,
+          13155
         ],
         "fontSize": 75,
-        "labelEn": "Bed-to-radiator 600"
+        "labelEn": "Left aisle 1007",
+        "labelRotation": 0
+      },
+      {
+        "id": "bed-b-bed-width",
+        "type": "dimension",
+        "a": [
+          8050,
+          13240
+        ],
+        "b": [
+          9793,
+          13240
+        ],
+        "label": "床宽 1743",
+        "labelAt": [
+          8921.5,
+          13155
+        ],
+        "fontSize": 75,
+        "labelEn": "Bed width 1743",
+        "labelRotation": 0
+      },
+      {
+        "id": "bed-b-window-left",
+        "type": "dimension",
+        "a": [
+          7043,
+          14680
+        ],
+        "b": [
+          7643,
+          14680
+        ],
+        "label": "窗左墙 600",
+        "labelAt": [
+          7343,
+          14595
+        ],
+        "fontSize": 70,
+        "labelEn": "Window left wall 600",
+        "labelRotation": 0
+      },
+      {
+        "id": "bed-b-window-width",
+        "type": "dimension",
+        "a": [
+          7643,
+          14680
+        ],
+        "b": [
+          11643,
+          14680
+        ],
+        "label": "窗宽约 4000",
+        "labelAt": [
+          9643,
+          14595
+        ],
+        "fontSize": 80,
+        "labelEn": "Approx. window width 4000",
+        "labelRotation": 0
       }
     ]
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 6,
+    "planRevision": 7,
     "furniture": [
       {
         "id": "fmw3cx47q62",
