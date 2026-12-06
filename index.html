@@ -8723,6 +8723,71 @@ function upgradeDemolitionPreviewNightstands(s){
   doc.plan.revision=3;
   doc.state.planRevision=3;
 }
+// 卧室 B 按墙内净尺寸校准；衣柜背墙与北侧内墙作为定位基准。
+const BEDROOM_B_PREVIOUS_PLACEMENTS=copyData(DEMOLITION_PREVIEW_DOCUMENT.state.furniture.filter(f=>['source-furniture-02','source-furniture-06','source-furniture-07'].includes(f.id)));
+function centerMeasuredBedroomB(s){
+  const bed=s.furniture.find(f=>f.id==='source-furniture-02');
+  if(!bed) return;
+  bed.cx=8793;
+  for(const [id,side] of [['source-furniture-06',-1],['source-furniture-07',1]]){
+    const cabinet=s.furniture.find(f=>f.id===id);
+    if(cabinet){cabinet.cx=bed.cx+side*(bed.w+cabinet.w)/2;cabinet.cy=10794+cabinet.d/2;}
+  }
+}
+function upgradeMeasuredBedroomBState(s){
+  const unchanged=BEDROOM_B_PREVIOUS_PLACEMENTS.every(old=>{
+    const f=s.furniture.find(f=>f.id===old.id);
+    return f && f.cx===old.cx && f.cy===old.cy && f.rot===old.rot;
+  });
+  s.furniture.filter(f=>f.type==='nightstand').forEach(f=>{f.w=550;f.d=400;});
+  if(unchanged) centerMeasuredBedroomB(s);
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  // 原净深 3213、主矩形宽 3633、柜前至矩形边缘 1206 mm。
+  // 东侧衣柜与背墙不动，西侧边界右移 239、台阶右移 106、南侧内墙下移 37 mm。
+  const wall=(index,rect)=>{plan.walls[index]=[...rect,plan.walls[index][4]];};
+  wall(29,[5838,11235,7043,11445]);
+  wall(30,[6791,10626,7043,14296]);
+  wall(31,[6791,14044,7274,14296]);
+  wall(32,[11466,14044,12390,14296]);
+  wall(40,[6917,10584,10669,10794]);
+  wall(41,[10437,10500,10795,11844]);
+  plan.walls[41].push([[10437,10500],[10689,10500],[10689,10794],[10795,10794],[10795,11844],[10543,11844],[10543,10794],[10437,10794]]);
+  wall(42,[10543,11718,10795,11907]);
+  wall(43,[11551,11718,12390,11907]);
+  wall(45,[12243,11571,12390,14296]);
+  wall(46,[12138,14065,12390,15393]);
+  const bedroom=plan.rooms.find(r=>r.id==='BED_B');
+  bedroom.poly=bedroom.poly.map(([x,y])=>[
+    ({6804:7043,10437:10543,10689:10795,11445:11551,7035:7274})[x] ?? x,
+    ({14007:14044,14059.5:14096.5})[y] ?? y
+  ]);
+  const neighbor=plan.rooms.find(r=>r.id==='BED_C');
+  neighbor.poly=neighbor.poly.map(([x,y])=>[y>=10584 && (x===6678 || x===6552) ? x+239 : x,y]);
+  const passage=plan.rooms.find(r=>r.id==='PASS_B');
+  passage.poly=passage.poly.flatMap(([x,y])=>{
+    if(x===10689 && y===10500) return [[10795,10794],[10689,10794],[10689,10500]];
+    return [[(x===10689 && y===11802) || (x===11445 && (y===11718 || y===11802)) ? x+106 : x,y]];
+  });
+  const door=plan.doors.find(d=>d.name==='卧室B门');
+  door.h[0]+=106;door.rect[0]+=106;door.rect[2]+=106;
+  const window=plan.windows.find(w=>w.id==='W11_BED_B_SOUTH');
+  window.a=[7274,14170];window.b=[11466,14170];
+  plan.bedroomBSpec={width:3500,depth:3250,left:7043,top:10794,right:10543,bottom:14044,wardrobeFrontX:11643,wardrobeClearance:1100};
+  plan.annotations=[...(plan.annotations || []),
+    {id:'bed-b-rectangle-edge',type:'line',a:[10543,11907],b:[10543,14044],label:'大矩形边缘',labelEn:'Main rectangle edge',labelAt:[10313,13900],dashed:true,fontSize:75,color:'#4e6267'},
+    {id:'bed-b-net-width',type:'dimension',a:[7043,13200],b:[10543,13200],label:'净宽 3500',labelEn:'Clear width 3500',labelAt:[8793,13110],fontSize:85},
+    {id:'bed-b-net-depth',type:'dimension',a:[7143,10794],b:[7143,14044],label:'净深 3250',labelEn:'Clear depth 3250',labelAt:[7543,12800],fontSize:85},
+    {id:'bed-b-wardrobe-clearance',type:'dimension',a:[10543,13650],b:[11643,13650],label:'柜前净距 1100',labelEn:'Wardrobe clearance 1100',labelAt:[11093,13550],fontSize:80}
+  ];
+  plan.notes.push({zh:'卧室B实测校准：睡眠区大矩形墙内净宽3500、净深3250毫米，不含墙厚；右侧衣柜柜门面至大矩形右边缘水平净距1100毫米。床头柜统一550×400毫米。',en:'Bedroom B measured correction: main sleeping rectangle is 3500 mm clear wide and 3250 mm clear deep, excluding walls. Wardrobe front to the main rectangle right edge is 1100 mm horizontally. Nightstands are 550 by 400 mm.'});
+  upgradeMeasuredBedroomBState(doc.state);
+  plan.furniture.filter(f=>f.type==='nightstand').forEach(f=>{f.w=550;f.d=400;});
+  centerMeasuredBedroomB(plan);
+  plan.revision=4;doc.state.planRevision=4;
+}
+
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
 const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
@@ -8830,6 +8895,7 @@ function fixState(s){
   }
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<2) upgradeDemolitionPreviewState(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<3) upgradeDemolitionPreviewNightstands(s);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<4) upgradeMeasuredBedroomBState(s);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
