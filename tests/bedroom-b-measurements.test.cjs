@@ -46,8 +46,22 @@ test('revision 3 saves receive measured bedroom placement while preserving custo
   for(const f of expected){if(f.type==='nightstand'){f.w=550;f.d=400;}if(old[f.id]){const latest=doc.state.furniture.find(n=>n.id===f.id);f.cx=latest.cx;f.cy=latest.cy;}}
   const updated=reopen(saved);
   assert.deepEqual(updated.furniture,expected);assert.deepEqual(updated.demolished,saved.demolished);
-  assert.equal(updated.planRevision,5);assert.deepEqual(reopen(updated),updated);
+  assert.equal(updated.planRevision,6);assert.deepEqual(reopen(updated),updated);
   saved.furniture.find(f=>f.id==='source-furniture-02').cx=8750;
   const custom=reopen(saved);
-  assert.equal(custom.furniture.find(f=>f.id==='source-furniture-02').cx,8750);
+  // 本次明确指定床到墙 750 mm，因此升级时校准床位；其他家具编辑仍保留。
+  assert.equal(custom.furniture.find(f=>f.id==='source-furniture-02').cx,8921.5);
+});
+
+test('revision 5 adds exactly one measured radiator and preserves the 1150 mm foot clearance',()=>{
+  const saved=structuredClone(doc.state);saved.planRevision=5;
+  saved.furniture=saved.furniture.filter(f=>f.id!=='bed-b-radiator');
+  saved.furniture.find(f=>f.id==='source-furniture-02').cx=8793;
+  const updated=reopen(saved),bed=updated.furniture.find(f=>f.id==='source-furniture-02');
+  assert.equal(updated.furniture.filter(f=>f.id==='bed-b-radiator').length,1);
+  assert.equal(doc.plan.walls[42][0]-bed.cx-bed.w/2,750);
+  assert.equal(doc.plan.bedroomBSpec.windowWallInsideY-bed.cy-bed.d/2,1150);
+  const rad=updated.furniture.find(f=>f.id==='bed-b-radiator');
+  assert.deepEqual([rad.w,rad.scanHeight,rad.d],[1100,1020,150]);
+  assert.deepEqual(reopen(updated),updated);
 });

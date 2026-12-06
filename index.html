@@ -2523,7 +2523,7 @@ const LIB = [
     ['waterheater','电热水器',800,450,'#f4f4f2'],['cabinet','储物柜',1000,400,'#efe6d8']]},
   {cat:'家电', items:[
     ['tv','65 寸电视',1450,80,'#1d1d1f'],['tv','55 寸电视',1230,80,'#1d1d1f'],['fridge','对开门冰箱',910,700,'#c9ced3'],
-    ['aircon','柜机空调',500,380,'#f6f7f8'],['acwall','挂机空调',900,250,'#f6f7f8'],['dishwasher','洗碗机',600,600,'#c9ced3'],
+    ['radiator','暖气片（示意）',600,150,'#f2f2ed'],['aircon','柜机空调',500,380,'#f6f7f8'],['acwall','挂机空调',900,250,'#f6f7f8'],['dishwasher','洗碗机',600,600,'#c9ced3'],
     ['ovencol','蒸烤箱高柜',600,600,'#efe6d8'],['dryer','烘干机',600,600,'#e6ebee'],['purifier','空气净化器',400,300,'#f4f4f2']]},
   {cat:'书房 · 休闲', items:[
     ['desk','长书桌',1600,700,'#d8c2a2'],['officechair','办公椅',620,620,'#4a4f55'],['bookshelf','大书架',1600,350,'#e2cfb4'],
@@ -8800,6 +8800,8 @@ function measuredDimensionAnnotations(plan,furniture,annotations=plan.annotation
   const value=n=>String(Math.round(n*100)/100);
   const dynamic=(a,p,q,label,labelEn,labelAt)=>({...a,a:p,b:q,label,labelEn,labelAt});
   return annotations.flatMap(a=>{
+    const doorRadiator=bedroomBDoorRadiatorDimension(plan,furniture,a);
+    if(doorRadiator) return doorRadiator;
     if(a.id==='bed-b-net-width') return [dynamic(a,[left,13830],[right,13830],'净宽 '+value(right-left),'Clear width '+value(right-left),[(left+right)/2,13740])];
     if(a.id==='bed-b-net-depth') return [dynamic(a,[left+100,top],[left+100,bottom],'净深 '+value(bottom-top),'Clear depth '+value(bottom-top),[left+500,(top+bottom)/2+380])];
     if(a.id==='bed-b-wardrobe-clearance'){
@@ -8836,6 +8838,47 @@ function measuredDimensionAnnotations(plan,furniture,annotations=plan.annotation
   plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
   plan.notes.push({zh:'卧室B床架总长实测2100毫米，床尾最外缘至窗下墙内侧净距1150毫米；窗下墙内侧与两侧墙内侧齐平。家具属性中的宽、深均按模型最外轮廓计算，包含拉手等突出部分。其余未提供实测值的尺寸仍为示意。',en:'Bedroom B bed frame length is measured at 2100 mm, with 1150 mm clear from its foot to the inner face of the window wall. Furniture width/depth represent the outer model envelope including protrusions. Dimensions without supplied measurements remain illustrative.'});
   plan.revision=5;doc.state.planRevision=5;
+}
+
+// 门侧床边到墙 750 mm；暖气片厚 150 mm，床侧到其最外缘净距 600 mm。
+const BEDROOM_B_RADIATOR={id:'bed-b-radiator',type:'radiator',name:'卧室B暖气片',cx:10468,cy:11350.5,w:1100,d:150,rot:90,color:'#f2f2ed',scanHeight:1020,scanElevation:150};
+function upgradeBedroomBDoorRadiator(s){
+  const bed=s.furniture.find(f=>f.id==='source-furniture-02');
+  if(bed){
+    bed.cx=10543-750-bed.w/2;bed.rot=0;
+    for(const [id,side] of [['source-furniture-06',-1],['source-furniture-07',1]]){
+      const f=s.furniture.find(f=>f.id===id);
+      if(f) f.cx=bed.cx+side*(bed.w+f.w)/2;
+    }
+  }
+  if(!s.furniture.some(f=>f.id===BEDROOM_B_RADIATOR.id)) s.furniture.push(copyData(BEDROOM_B_RADIATOR));
+}
+function bedroomBDoorRadiatorDimension(plan,furniture,a){
+  if(!['bed-b-door-wall-clearance','bed-b-radiator-thickness','bed-b-radiator-clearance'].includes(a.id)) return null;
+  const bed=furniture.find(f=>f.id==='source-furniture-02'),rad=furniture.find(f=>f.id==='bed-b-radiator');
+  if(!bed) return [];
+  const wall=plan.walls[42][0],angle=bed.rot*Math.PI/180;
+  const bedRight=bed.cx+(Math.abs(Math.cos(angle))*bed.w+Math.abs(Math.sin(angle))*bed.d)/2;
+  const value=n=>String(Math.round(n*100)/100);
+  if(a.id==='bed-b-door-wall-clearance') return [{...a,a:[bedRight,11320],b:[wall,11320],label:'床侧到墙 '+value(wall-bedRight),labelEn:'Bed-to-wall '+value(wall-bedRight),labelAt:[(wall+bedRight)/2,11220]}];
+  if(!rad) return [];
+  const r=rad.rot*Math.PI/180,front=rad.cx-(Math.abs(Math.cos(r))*rad.w+Math.abs(Math.sin(r))*rad.d)/2;
+  return a.id==='bed-b-radiator-thickness'
+    ? [{...a,a:[front,11980],b:[wall,11980],label:'暖气片厚 '+value(wall-front),labelEn:'Radiator projection '+value(wall-front),labelAt:[(front+wall)/2,12100]}]
+    : [{...a,a:[bedRight,11650],b:[front,11650],label:'暖气片前净距 '+value(front-bedRight),labelEn:'Bed-to-radiator '+value(front-bedRight),labelAt:[(front+bedRight)/2,11560]}];
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  upgradeBedroomBDoorRadiator(plan);upgradeBedroomBDoorRadiator(doc.state);
+  Object.assign(plan.bedroomBSpec,{bedDoorWallClearance:750,radiatorThickness:150,bedRadiatorClearance:600,radiatorLength:1100,radiatorHeight:1020,radiatorLengthHeightMeasured:true});
+  plan.annotations.push(
+    {id:'bed-b-door-wall-clearance',type:'dimension',a:[0,0],b:[0,1],label:'床侧到墙 750',labelAt:[0,0],fontSize:75},
+    {id:'bed-b-radiator-thickness',type:'dimension',a:[0,0],b:[0,1],label:'暖气片厚 150',labelAt:[0,0],fontSize:70},
+    {id:'bed-b-radiator-clearance',type:'dimension',a:[0,0],b:[0,1],label:'暖气片前净距 600',labelAt:[0,0],fontSize:75}
+  );
+  plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
+  plan.notes.push({zh:'卧室B床侧至门侧墙内面净距750毫米；新增暖气片突出墙面150毫米，床侧至暖气片最外缘净距600毫米。暖气片实测长度1100、高度1020毫米；底部离地150毫米暂作可调整示意，安装标高尚未实测。',en:'Bedroom B has 750 mm clear from bed side to the door-side wall. A radiator projects 150 mm, leaving 600 mm to the bed. Its measured length is 1100 mm and height is 1020 mm. The 150 mm floor elevation remains an adjustable placeholder.'});
+  plan.revision=6;doc.state.planRevision=6;
 }
 
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
@@ -8947,6 +8990,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<3) upgradeDemolitionPreviewNightstands(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<4) upgradeMeasuredBedroomBState(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<5) upgradeBedroomBBedAndWindow(s);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<6) upgradeBedroomBDoorRadiator(s);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -9136,6 +9180,12 @@ function furnSVG(t,w,d,c,options={}){
       const cw = (w-b-200)/2;
       s += rc(x+b,y+b,cw,k-b-30,c,'rx="40"') + rc(x+b+cw,y+b,cw,k-b-30,c,'rx="40"') + rc(x+b,y+k,k-b-30,d-k-200,c,'rx="40"');
       return s + rc(x,y,w,b,dk,'rx="50"') + rc(x,y,b,d,dk,'rx="50"') + rc(x+w-200,y,200,k,dk,'rx="50"') + rc(x,y+d-200,k,200,dk,'rx="50"');
+    }
+    case 'radiator': {
+      let s=rc(x,y,w,d,c,'rx="12"');
+      const n=Math.max(4,Math.round(w/70));
+      for(let i=1;i<n;i++) s+=ln(x+w*i/n,y+12,x+w*i/n,y+d-12);
+      return s;
     }
     case 'nightstand': return rc(x,y,w,d,c,'rx="30"') + `<circle r="${m*.24}" fill="#fff6dd" ${ST}/>` + `<circle r="${m*.08}" fill="${shade(c,.8)}" ${ST}/>`;
     case 'wardrobe': {
@@ -10671,6 +10721,12 @@ function buildFurniture(f){
       g.add(rot(rbox(.42, .42, .12, fabric('#ece5d8'), -w/2 + b + .3, lh + .34, bz + b + .24, .06), -.35, .6), rot(rbox(.4, .4, .12, fabric(darker(c, .7)), w/2 - .5, lh + .34, bz + b + .2, .06), -.3, -.25));
       break;
     }
+    case 'radiator': {
+      const enamel=mat(c,{roughness:.35}),rib=w/Math.max(4,Math.round(w/.07));
+      g.add(rbox(w,.04,d,enamel,0,0,0,.008),rbox(w,.04,d,enamel,0,.56,0,.008));
+      for(let i=0;i<Math.max(4,Math.round(w/.07));i++) g.add(rbox(rib-.009,.52,d-.02,enamel,-w/2+rib*(i+.5),.04,0,.008));
+      break;
+    }
     case 'nightstand': {
       const wm = woodM(c);
       legs(g, w, d, .1, woodM('#5a4a3b'), .04, .014);
@@ -11616,4 +11672,5 @@ window.View3D = {enter, exit, relang, resetPlan, sync:() => sync(), shot, ground
 </script>
 </body>
 </html>
+
 
