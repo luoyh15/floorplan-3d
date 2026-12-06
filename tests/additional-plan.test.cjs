@@ -40,7 +40,7 @@ test('additional built-in preserves the uploaded geometry and complete saved arr
   const saved=JSON.parse(run('JSON.stringify(exportPlanDocument().state)'));
   for(const key of Object.keys(addedDocument.state)) assert.deepEqual(saved[key],plain(addedDocument.state[key]));
   assert.equal(saved.furniture.length,85);
-  assert.equal(saved.demolished.length,4);
+  assert.equal(saved.demolished.length,3);
   assert.equal(run('state.rooms.BATH_B.mat'),'tile800x400');
   assert.equal(run('state.rooms.KITCHEN.mat'),'tile800');
   assert.equal(run('CEILING_HEIGHT'),2.8);
@@ -56,12 +56,12 @@ test('additional layout saves independently, restores edits, and keeps an immuta
   const reopened=app(Object.fromEntries(first.storage));
   assert.equal(reopened.run('PLAN_ID'),addedID);
   assert.equal(reopened.run('state.furniture[0].cx'),9876);
-  assert.equal(reopened.run('state.demolished.length'),3);
+  assert.equal(reopened.run('state.demolished.length'),2);
   assert.equal(reopened.run('state.rooms.BATH_B.mat'),'marble');
   const defaults=JSON.parse(reopened.run('JSON.stringify(defaultState())'));
   for(const key of Object.keys(addedDocument.state)) assert.deepEqual(defaults[key],plain(addedDocument.state[key]));
   reopened.run('state=defaultState();state.furniture[0].cx=3333;state.demolished.length=0;');
-  assert.equal(reopened.run('defaultState().demolished.length'),4);
+  assert.equal(reopened.run('defaultState().demolished.length'),3);
   assert.equal(reopened.run('defaultState().furniture[0].cx'),addedDocument.state.furniture[0].cx);
 });
 

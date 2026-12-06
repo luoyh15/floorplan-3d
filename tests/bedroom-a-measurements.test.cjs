@@ -8,12 +8,12 @@ function overlap(a,b){return Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))
 function clippedArea(poly,rect){let points=poly;for(const [axis,bound,sign] of [[0,rect[0],1],[0,rect[2],-1],[1,rect[1],1],[1,rect[3],-1]]){const out=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],insideA=(a[axis]-bound)*sign>=0,insideB=(b[axis]-bound)*sign>=0;if(insideA)out.push(a);if(insideA!==insideB){const t=(bound-a[axis])/(b[axis]-a[axis]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}points=out;}return Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p[0]*q[1]-q[0]*p[1];},0)/2);}
 test('bedroom A door wall, entry nook and solid pillar match all supplied straight measurements',()=>{
   const p=doc.plan,door=p.doors.find(d=>d.name==='卧室A门'),wardrobe=doc.state.furniture.find(f=>f.id==='fmw3b6z61111'),pillarTop=p.walls[50][1],pillarBottom=p.walls[52][3];
-  assert.equal(door.rect[2]-door.rect[0],200);assert.equal(door.len,798);
+  assert.equal(door.rect[2]-door.rect[0],170);assert.equal(door.len,798);
   assert.equal(p.walls[48][0]-door.rect[2],1200);assert.equal(p.walls[48][3]-p.bedroomASpec.entryTop,600);
   assert.equal(pillarTop-bounds(wardrobe)[3],1900);assert.equal(pillarBottom-pillarTop,1500);assert.equal(p.walls[49][0]-p.walls[50][0],630);
   assert.equal(p.walls[50][3],p.walls[51][1]);assert.equal(p.walls[51][3],p.walls[52][1]);
   for(const i of [50,51,52])assert.equal(p.walls[i][4],'u');
-  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),13);
+  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),14);
 });
 test('actual window-wall inner faces meet the 3600, 1200 and 1250 mm clearances and adjoining glazing has no gaps',()=>{
   const p=doc.plan,door=p.doors.find(d=>d.name==='卧室A门'),run=app();
@@ -40,9 +40,24 @@ test('new dimensions follow edited wardrobe and actual glazing rather than retai
 test('revision 12 saves update default bedroom A furniture once while retaining custom poses, heights and light controls',()=>{
   const old=structuredClone(doc.state);old.planRevision=12;old.bedroomBMainOn=false;
   for(const move of doc.plan.bedroomASpec.furnitureMoves)Object.assign(old.furniture.find(f=>f.id===move.id),move.before,{scanHeight:777});
-  const saved=app(old)('state');assert.equal(saved.planRevision,13);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture.length,old.furniture.length);
+  const saved=app(old)('state');assert.equal(saved.planRevision,14);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture.length,old.furniture.length);
   for(const move of doc.plan.bedroomASpec.furnitureMoves){const f=saved.furniture.find(f=>f.id===move.id);for(const k of ['cx','cy','rot'])assert.equal(f[k],move.after[k]);assert.equal(f.scanHeight,777);}
   assert.deepEqual(app(saved)('state'),saved);
   old.furniture.find(f=>f.id==='source-furniture-03').cy+=50;
   assert.equal(app(old)("state.furniture.find(f=>f.id==='source-furniture-03').cy"),old.furniture.find(f=>f.id==='source-furniture-03').cy);
+});
+test('wardrobe is 2000 mm long, approximately flush with the 170 mm entry partition, and its rear wall is solid but removable',()=>{
+  const {plan:p,state:s}=doc,cab=s.furniture.find(f=>f.id==='fmw3b6z61111');
+  assert.equal(cab.w,2000);assert.equal(bounds(cab)[3],p.walls[48][3]);assert.equal(p.walls[48][2]-p.walls[48][0],170);
+  assert.equal(p.walls[50][1]-bounds(cab)[3],1900);assert.equal(p.walls[47][4],'n');assert.equal(s.demolished.includes('w47'),false);
+  assert.equal(p.bedroomASpec.wardrobeEntryOffsetMeasured,false);
+});
+test('revision 13 saves restore only the wardrobe rear wall and retain later demolition edits after migration',()=>{
+  const old=structuredClone(doc.state);old.planRevision=13;old.demolished.push('w47');
+  Object.assign(old.furniture.find(f=>f.id==='fmw3b6z61111'),{w:2090,cx:14873,cy:10859});
+  Object.assign(old.furniture.find(f=>f.id==='source-furniture-03'),{cy:12169});
+  Object.assign(old.furniture.find(f=>f.id==='fmw3b99fe112'),{cx:15268,cy:15236.000107566788,rot:180});
+  const saved=app(old)('state');assert.deepEqual(saved.demolished,doc.state.demolished);assert.equal(saved.planRevision,14);
+  for(const id of ['fmw3b6z61111','source-furniture-03','fmw3b99fe112'])assert.deepEqual(saved.furniture.find(f=>f.id===id),doc.state.furniture.find(f=>f.id===id));
+  assert.deepEqual(app(saved)('state'),saved);saved.demolished.push('w47');assert.deepEqual(app(saved)('state'),saved);
 });
