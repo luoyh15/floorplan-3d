@@ -680,7 +680,7 @@
           11466,
           14170
         ],
-        "t": 147,
+        "t": 252,
         "sill": 0.6,
         "head": 2.4
       },
@@ -1459,14 +1459,6 @@
           [
             11466,
             14044
-          ],
-          [
-            11466,
-            14096.5
-          ],
-          [
-            7274,
-            14096.5
           ],
           [
             7274,
@@ -2668,9 +2660,9 @@
         "type": "bed",
         "name": "卧室B双人床",
         "cx": 8793,
-        "cy": 11791.5,
+        "cy": 11844,
         "w": 1743,
-        "d": 1911,
+        "d": 2100,
         "rot": 0,
         "color": "#d5c6b6"
       },
@@ -2938,9 +2930,13 @@
       {
         "zh": "卧室B实测校准：睡眠区大矩形墙内净宽3500、净深3250毫米，不含墙厚；右侧衣柜柜门面至大矩形右边缘水平净距1100毫米。床头柜统一550×400毫米。",
         "en": "Bedroom B measured correction: main sleeping rectangle is 3500 mm clear wide and 3250 mm clear deep, excluding walls. Wardrobe front to the main rectangle right edge is 1100 mm horizontally. Nightstands are 550 by 400 mm."
+      },
+      {
+        "zh": "卧室B床架总长实测2100毫米，床尾最外缘至窗下墙内侧净距1150毫米；窗下墙内侧与两侧墙内侧齐平。家具属性中的宽、深均按模型最外轮廓计算，包含拉手等突出部分。其余未提供实测值的尺寸仍为示意。",
+        "en": "Bedroom B bed frame length is measured at 2100 mm, with 1150 mm clear from its foot to the inner face of the window wall. Furniture width/depth represent the outer model envelope including protrusions. Dimensions without supplied measurements remain illustrative."
       }
     ],
-    "revision": 4,
+    "revision": 5,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -2949,7 +2945,10 @@
       "right": 10543,
       "bottom": 14044,
       "wardrobeFrontX": 11643,
-      "wardrobeClearance": 1100
+      "wardrobeClearance": 1100,
+      "bedLength": 2100,
+      "bedFootClearance": 1150,
+      "windowWallInsideY": 14044
     },
     "annotations": [
       {
@@ -2978,17 +2977,17 @@
         "type": "dimension",
         "a": [
           7043,
-          13200
+          13830
         ],
         "b": [
           10543,
-          13200
+          13830
         ],
         "label": "净宽 3500",
         "labelEn": "Clear width 3500",
         "labelAt": [
           8793,
-          13110
+          13740
         ],
         "fontSize": 85
       },
@@ -3007,7 +3006,7 @@
         "labelEn": "Clear depth 3250",
         "labelAt": [
           7543,
-          12800
+          12799
         ],
         "fontSize": 85
       },
@@ -3029,12 +3028,50 @@
           13550
         ],
         "fontSize": 80
+      },
+      {
+        "id": "bed-b-bed-length",
+        "type": "dimension",
+        "a": [
+          7821.5,
+          10794
+        ],
+        "b": [
+          7821.5,
+          12894
+        ],
+        "label": "床架长 2100",
+        "labelAt": [
+          8181.5,
+          11844
+        ],
+        "fontSize": 80,
+        "labelEn": "Bed frame 2100"
+      },
+      {
+        "id": "bed-b-foot-clearance",
+        "type": "dimension",
+        "a": [
+          8793,
+          12894
+        ],
+        "b": [
+          8793,
+          14044
+        ],
+        "label": "床尾净距 1150",
+        "labelAt": [
+          9313,
+          13469
+        ],
+        "fontSize": 80,
+        "labelEn": "Bed-to-window wall 1150"
       }
     ]
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 4,
+    "planRevision": 5,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -3085,9 +3122,9 @@
         "type": "bed",
         "name": "卧室B双人床",
         "cx": 8793,
-        "cy": 11749.5,
+        "cy": 11844,
         "w": 1743,
-        "d": 1911,
+        "d": 2100,
         "rot": 0,
         "color": "#d5c6b6"
       },

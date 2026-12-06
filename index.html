@@ -8788,6 +8788,56 @@ function upgradeMeasuredBedroomBState(s){
   plan.revision=4;doc.state.planRevision=4;
 }
 
+// 实测床架 2100 + 床尾至窗下墙内侧 1150 = 房间净深 3250 mm。
+function upgradeBedroomBBedAndWindow(s){
+  const bed=s.furniture.find(f=>f.id==='source-furniture-02');
+  if(bed){bed.d=2100;bed.cy=11844;bed.rot=0;}
+}
+function measuredDimensionAnnotations(plan,furniture,annotations=plan.annotations || []){
+  if(plan.id!=='import-mw37nmuk-pyvja' || !plan.bedroomBSpec) return annotations;
+  const left=plan.walls[30][2],right=plan.walls[42][0],top=plan.walls[40][3],bottom=plan.walls[31][1];
+  const bed=furniture.find(f=>f.id==='source-furniture-02'),wardrobe=furniture.find(f=>f.id==='fmw3b6q15110');
+  const value=n=>String(Math.round(n*100)/100);
+  const dynamic=(a,p,q,label,labelEn,labelAt)=>({...a,a:p,b:q,label,labelEn,labelAt});
+  return annotations.flatMap(a=>{
+    if(a.id==='bed-b-net-width') return [dynamic(a,[left,13830],[right,13830],'净宽 '+value(right-left),'Clear width '+value(right-left),[(left+right)/2,13740])];
+    if(a.id==='bed-b-net-depth') return [dynamic(a,[left+100,top],[left+100,bottom],'净深 '+value(bottom-top),'Clear depth '+value(bottom-top),[left+500,(top+bottom)/2+380])];
+    if(a.id==='bed-b-wardrobe-clearance'){
+      if(!wardrobe) return [];
+      const angle=wardrobe.rot*Math.PI/180,front=wardrobe.cx-(Math.abs(Math.cos(angle))*wardrobe.w+Math.abs(Math.sin(angle))*wardrobe.d)/2;
+      return [dynamic(a,[right,13650],[front,13650],'柜前净距 '+value(front-right),'Wardrobe clearance '+value(front-right),[(right+front)/2,13550])];
+    }
+    if(a.id==='bed-b-bed-length' || a.id==='bed-b-foot-clearance'){
+      if(!bed) return [];
+      const angle=bed.rot*Math.PI/180,depth=Math.abs(Math.sin(angle))*bed.w+Math.abs(Math.cos(angle))*bed.d;
+      const head=bed.cy-depth/2,foot=bed.cy+depth/2;
+      const window=plan.windows.find(w=>w.id==='W11_BED_B_SOUTH');
+      const wallInside=(window.a[1]+window.b[1])/2-window.t/2;
+      return a.id==='bed-b-bed-length'
+        ? [dynamic(a,[bed.cx-bed.w/2-100,head],[bed.cx-bed.w/2-100,foot],'床架长 '+value(depth),'Bed frame '+value(depth),[bed.cx-bed.w/2+260,bed.cy])]
+        : [dynamic(a,[bed.cx,foot],[bed.cx,wallInside],'床尾净距 '+value(wallInside-foot),'Bed-to-window wall '+value(wallInside-foot),[bed.cx+520,(foot+wallInside)/2])];
+    }
+    return [a];
+  });
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  upgradeBedroomBBedAndWindow(plan);upgradeBedroomBBedAndWindow(doc.state);
+  const window=plan.windows.find(w=>w.id==='W11_BED_B_SOUTH');
+  // 窗下实体墙与两侧外墙沿用同一厚度，使内侧面共线；窗中心线不变。
+  window.t=plan.walls[31][3]-plan.walls[31][1];
+  const bedroom=plan.rooms.find(r=>r.id==='BED_B');
+  bedroom.poly=bedroom.poly.map(([x,y])=>[x,y===14096.5 ? 14044 : y]).filter((p,i,a)=>!i || p[0]!==a[i-1][0] || p[1]!==a[i-1][1]);
+  Object.assign(plan.bedroomBSpec,{bedLength:2100,bedFootClearance:1150,windowWallInsideY:14044});
+  plan.annotations.push(
+    {id:'bed-b-bed-length',type:'dimension',a:[0,0],b:[0,1],label:'床架长 2100',labelAt:[0,0],fontSize:80},
+    {id:'bed-b-foot-clearance',type:'dimension',a:[0,0],b:[0,1],label:'床尾净距 1150',labelAt:[0,0],fontSize:80}
+  );
+  plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
+  plan.notes.push({zh:'卧室B床架总长实测2100毫米，床尾最外缘至窗下墙内侧净距1150毫米；窗下墙内侧与两侧墙内侧齐平。家具属性中的宽、深均按模型最外轮廓计算，包含拉手等突出部分。其余未提供实测值的尺寸仍为示意。',en:'Bedroom B bed frame length is measured at 2100 mm, with 1150 mm clear from its foot to the inner face of the window wall. Furniture width/depth represent the outer model envelope including protrusions. Dimensions without supplied measurements remain illustrative.'});
+  plan.revision=5;doc.state.planRevision=5;
+}
+
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
 const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
@@ -8896,6 +8946,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<2) upgradeDemolitionPreviewState(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<3) upgradeDemolitionPreviewNightstands(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<4) upgradeMeasuredBedroomBState(s);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<5) upgradeBedroomBBedAndWindow(s);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -9194,9 +9245,19 @@ function renderFurn(){
     const label = Math.min(f.w,f.d) >= 380 && !NOLABEL.includes(f.type) && !f.hideLabel
       ? `<text transform="rotate(${-f.rot})" font-size="${fs}" text-anchor="middle" dominant-baseline="central" fill="#4a443c" opacity=".8" pointer-events="none">${esc(nm(f.name))}</text>` : '';
     const dimensions=f.showDimensions && ui.layers.dims ? furnDimensionsSVG(f) : '';
-    return `<g class="furn" data-fid="${f.id}" transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">${furnSVG(f.type,f.w,f.d,f.color,f)}${label}${dimensions}</g>`;
+    return `<g class="furn" data-fid="${f.id}" transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})"><g data-furn-shape>${furnSVG(f.type,f.w,f.d,f.color,f)}</g>${label}${dimensions}</g>`;
   }).join('');
+  // 图形外包络与属性占地一致；文字与尺寸标注在独立分组，不参与缩放。
+  const items=new Map(state.furniture.map(f=>[f.id,f]));
+  g.querySelectorAll('.furn').forEach(node=>{
+    const f=items.get(node.dataset.fid),shape=node.querySelector('[data-furn-shape]');
+    const b=shape.getBBox();
+    if(b.width>0 && b.height>0){
+      shape.setAttribute('transform',`scale(${f.w/b.width} ${f.d/b.height}) translate(${-b.x-b.width/2} ${-b.y-b.height/2})`);
+    }
+  });
 }
+
 
 function furnDimensionsSVG(f){
   const x=-f.w/2,y=-f.d/2,xx=f.w/2,yy=f.d/2,offset=100,tick=25;
@@ -9274,7 +9335,7 @@ function renderLabels(){
 }
 
 function renderPlanAnnotations(){
-  return (activePlan.annotations || []).map(a=>{
+  return measuredDimensionAnnotations(activePlan,state.furniture).map(a=>{
     const color=a.color || '#4e6267', fs=a.fontSize || 80, label=esc(tr(a.label,a.labelEn || a.label));
     const style=`stroke="${color}" stroke-width="1.3" vector-effect="non-scaling-stroke"`;
     const text=at=>`<text x="${at[0]}" y="${at[1]}" font-size="${fs}" text-anchor="middle" fill="${color}" stroke="#fbf9f4" stroke-width="12" paint-order="stroke">${label}</text>`;
@@ -10551,6 +10612,17 @@ function tableLamp(g, x, y, z, s = 1){
 const plate = (g, r, x, y, z) => g.add(lathe([[0, 0], [r*.6, 0], [r*.72, .008], [r, .02]], ceramic({side:THREE.DoubleSide}), x, y, z, 32));
 
 /* ======================= 家具模型（局部坐标：背面朝 -z） ======================= */
+// 属性宽、深即三维模型的最外包络；装饰、拉手等不能改变标称占地。
+function fitFurnitureFootprint(group,width,depth){
+  const bounds=new THREE.Box3().setFromObject(group,true),size=bounds.getSize(new THREE.Vector3());
+  if(!Number.isFinite(size.x) || !Number.isFinite(size.z) || size.x<=0 || size.z<=0) throw Error('Invalid furniture footprint');
+  const center=bounds.getCenter(new THREE.Vector3()),body=new THREE.Group();
+  for(const child of [...group.children]) body.add(child);
+  body.scale.set(width/size.x,1,depth/size.z);
+  body.position.set(-center.x*body.scale.x,0,-center.z*body.scale.z);
+  group.add(body);
+}
+
 function buildFurniture(f){
   const g = new THREE.Group(), w = M(f.w), d = M(f.d), c = f.color || '#ddd', bz = -d/2, R = rng(Math.round(f.w*7 + f.d*13 + f.cx + f.cy));
   switch (f.type){
@@ -11044,6 +11116,7 @@ function buildFurniture(f){
     }
     default: g.add(box(w, .8, d, c));
   }
+  fitFurnitureFootprint(g,w,d);
   if(f.type==='toilet' && Number.isFinite(f.height)) g.scale.y=M(f.height)/.79;
   if(Number.isFinite(f.scanHeight) && f.scanHeight>0 && f.scanHeight<=30000){
     const size=new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3());
@@ -11543,3 +11616,4 @@ window.View3D = {enter, exit, relang, resetPlan, sync:() => sync(), shot, ground
 </script>
 </body>
 </html>
+
