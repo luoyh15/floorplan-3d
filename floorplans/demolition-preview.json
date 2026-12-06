@@ -203,7 +203,7 @@
         12216.5,
         6363,
         12503,
-        9715,
+        9694,
         "n",
         [
           [
@@ -224,11 +224,7 @@
           ],
           [
             12503,
-            9715
-          ],
-          [
-            12303,
-            9715
+            9694
           ],
           [
             12303,
@@ -349,7 +345,7 @@
         10437,
         8793.5,
         10637,
-        9524,
+        9694,
         "n"
       ],
       [
@@ -368,18 +364,18 @@
       ],
       [
         10437,
-        10424,
+        10594,
         10743,
         11894,
         "n",
         [
           [
             10437,
-            10424
+            10594
           ],
           [
             10743,
-            10424
+            10594
           ],
           [
             10743,
@@ -415,7 +411,7 @@
       ],
       [
         12303,
-        10615,
+        10594,
         12503,
         10671,
         "n"
@@ -1168,13 +1164,13 @@
         "name": "卧室C门",
         "rect": [
           10437,
-          9524,
+          9694,
           10637,
-          10424
+          10594
         ],
         "h": [
           10537,
-          10424
+          10594
         ],
         "c": [
           0,
@@ -1190,13 +1186,13 @@
         "name": "过道B—餐厅门",
         "rect": [
           12303,
-          9715,
+          9694,
           12503,
-          10615
+          10594
         ],
         "h": [
           12403,
-          9715
+          9694
         ],
         "c": [
           0,
@@ -1393,19 +1389,15 @@
           ],
           [
             10437,
-            9524
+            9694
           ],
           [
             10537,
-            9524
+            9694
           ],
           [
             10537,
-            10424
-          ],
-          [
-            10437,
-            10424
+            10594
           ],
           [
             10437,
@@ -1736,16 +1728,8 @@
             9594
           ],
           [
-            10743,
-            9594
-          ],
-          [
-            10743,
-            9524
-          ],
-          [
             10637,
-            9524
+            9594
           ],
           [
             10637,
@@ -1767,11 +1751,7 @@
         "name": "过道B",
         "poly": [
           [
-            10743,
-            9524
-          ],
-          [
-            10743,
+            10637,
             9594
           ],
           [
@@ -1787,20 +1767,16 @@
             9694
           ],
           [
-            12303,
-            9715
+            12403,
+            9694
           ],
           [
             12403,
-            9715
-          ],
-          [
-            12403,
-            10615
+            10594
           ],
           [
             12303,
-            10615
+            10594
           ],
           [
             12303,
@@ -1836,15 +1812,19 @@
           ],
           [
             10743,
-            10424
+            10594
           ],
           [
             10537,
-            10424
+            10594
           ],
           [
             10537,
-            9524
+            9694
+          ],
+          [
+            10637,
+            9694
           ]
         ],
         "mat": "wood",
@@ -1970,19 +1950,19 @@
           ],
           [
             12503,
-            10615
+            10594
           ],
           [
             12403,
-            10615
+            10594
           ],
           [
             12403,
-            9715
+            9694
           ],
           [
             12503,
-            9715
+            9694
           ],
           [
             12503,
@@ -3127,10 +3107,6 @@
         "en": "Bedroom B has an 1100 by 550 by 930 mm drawer chest in the southwest corner, with its long edge against the west inner wall and its end against the window wall. The window sill is 880 mm above the floor, 50 mm below the cabinet top. Three adjacent five-hole sockets are on the west inner wall next to the window wall, with upper edges at 370 mm."
       },
       {
-        "zh": "过道B实测校准：墙到墙净宽1560、净深2000毫米；与卧室B共用墙厚170毫米，卧室面从墙角量到门洞边缘1100毫米，过道面从墙角量到门洞边缘1270毫米，不含门框。门洞宽度沿用原模型，随墙体衔接平移；邻室尚未实测的连接位置仍为示意。卧室B已确认的3500×3250净尺寸、床与衣柜净距保持。门外开关随墙面重新贴齐；1100毫米暖气片沿墙贴合，器件尺寸和安装高度不变。",
-        "en": "Corridor B measured clear dimensions are 1560 by 2000 mm. Its shared wall with bedroom B is 170 mm thick. Corner-to-door-opening lengths are 1100 mm on the bedroom face and 1270 mm on the corridor face, excluding door trim. Existing door clear widths are retained while connected openings move. Unmeasured neighboring junctions remain illustrative. Confirmed bedroom B dimensions and furniture clearances remain unchanged."
-      },
-      {
         "zh": "卧室A实测：门洞处墙体厚170毫米，门框突出部分不计入墙厚、单独厚度尚未实测；入口小矩形左右长1200、上下深600毫米；靠卧室B的短墙从门洞靠窗边缘到窗内侧3600毫米。衣柜外沿到柱体1900毫米，柱体沿墙1500、向室内突出630毫米；柱体靠窗端左右角朝窗方向的净距分别1200、1250毫米。弧窗内侧通过三个测点拟合，尚未实测的阳台侧弧段平滑衔接作示意；柱体结构属性未确认。保留床和书桌的原示意尺寸，位置避开新校准柱体、书桌转向窗边，后续可按家具实测继续校准。",
         "en": "Bedroom A measurements: 170 mm door-wall thickness excluding the unmeasured projecting door trim, 1200 by 600 mm entry nook, and 3600 mm from the window-side door-opening edge to the inner curved window along the short wall. Wardrobe-to-pillar clearance is 1900 mm. The pillar extends 1500 mm along the wall and projects 630 mm into the room, leaving 1200 and 1250 mm at its window-side left and right corners. The inner window curve fits three measured points; the unmeasured balcony continuation remains a smooth estimate. Furniture retains its illustrative dimensions and moves to clear the corrected pillar and glazing."
       },
@@ -3149,9 +3125,13 @@
       {
         "zh": "最新统一口径：全户型内墙按200毫米，室内单扇门净宽均900毫米；外墙、柱体突出尺寸和外门不套用该数值。过道B主区仍为1560×2000毫米，通往卧室C的连接段和门洞均净宽900毫米，门洞占满连接段、两侧不留墙垛。保留已测净尺寸，未实测的连接位置及家具进深仍为衔接示意；踢脚线可能造成厘米级现场差异。",
         "en": "Latest common dimensions: interior walls are 200 mm and interior single-door clear openings are 900 mm. Exterior walls, pillar projection and exterior doors are excluded. Corridor B main clear dimensions remain 1560 by 2000 mm. Its bedroom C connector and door share a full 900 mm clear width with no projecting jambs. Unmeasured connections and furniture depths remain illustrative, with possible centimeter-scale field differences from skirting."
+      },
+      {
+        "zh": "过道B以主区净深2000毫米为定位基准，废止旧过道侧墙长测量约束；通往卧室C的连接走廊与门洞均净宽900毫米，两侧墙边直接齐平，不留突出墙垛。餐厅到过道B的连接口也按900毫米净宽，两处连接口上下边使用同一基准直接对齐。隐藏墙厚标尺，优先保证通行净宽和可见墙面相互对齐，踢脚线、门框造成的未实测差异在墙后连接处吸收，不反推踢脚线厚度。",
+        "en": "Corridor B uses its 2000 mm main clear depth as the layout anchor; the former corridor-side wall-length constraint is retired. Both the bedroom C connector and its door have a full 900 mm clear width with flush side edges and no projecting jambs. The dining connection is also 900 mm clear. Wall-thickness rulers are hidden. Clear widths and visible-face alignment take priority; unmeasured skirting and trim differences are absorbed at rear wall connections without inferring skirting thickness."
       }
     ],
-    "revision": 17,
+    "revision": 18,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -3498,84 +3478,44 @@
         "fontSize": 68
       },
       {
-        "id": "pass-b-corridor-wall-length",
-        "type": "dimension",
-        "a": [
-          10903,
-          10424
-        ],
-        "b": [
-          10903,
-          11694
-        ],
-        "label": "过道侧墙长 1270",
-        "labelAt": [
-          10983,
-          11059
-        ],
-        "labelRotation": -90,
-        "dashed": true,
-        "fontSize": 68
-      },
-      {
-        "id": "pass-b-shared-wall-thickness",
-        "type": "dimension",
-        "a": [
-          10543,
-          12100
-        ],
-        "b": [
-          10743,
-          12100
-        ],
-        "label": "墙厚 200",
-        "labelAt": [
-          10643,
-          12015
-        ],
-        "labelRotation": 0,
-        "dashed": false,
-        "fontSize": 68
-      },
-      {
         "id": "pass-b-c-connection-width",
         "type": "dimension",
         "a": [
           10690,
-          9524
+          9694
         ],
         "b": [
           10690,
-          10424
+          10594
         ],
         "label": "通卧室C净宽 900",
         "labelAt": [
           10770,
-          9974
+          10144
         ],
         "labelRotation": -90,
         "dashed": true,
         "fontSize": 68
       },
       {
-        "id": "bed-a-door-thickness",
+        "id": "pass-b-dining-connection-width",
         "type": "dimension",
         "a": [
-          12303,
-          11100
+          12403,
+          9694
         ],
         "b": [
-          12503,
-          11100
-        ],
-        "label": "门洞墙厚 200",
-        "labelAt": [
           12403,
-          11015
+          10594
         ],
-        "labelRotation": 0,
-        "dashed": false,
-        "fontSize": 70
+        "label": "餐厅口净宽 900",
+        "labelAt": [
+          12583,
+          10144
+        ],
+        "labelRotation": -90,
+        "dashed": true,
+        "fontSize": 68
       },
       {
         "id": "bed-a-entry-width",
@@ -3849,12 +3789,11 @@
       "bottom": 11694,
       "sharedWallThickness": 200,
       "bedroomWallLength": 1100,
-      "corridorWallLength": 1270,
       "wallLengthReference": "door-opening-edge",
       "dimensionReference": "inner-wall-face",
       "bedroomStart": 10794,
       "bedroomEnd": 11894,
-      "corridorStart": 10424,
+      "corridorStart": 10594,
       "unmeasuredAdjacentConnections": true,
       "standardDoorWidth": 900,
       "bedroomCConnection": {
@@ -3863,11 +3802,25 @@
         "jambProjection": 0,
         "rect": [
           10537,
-          9524,
+          9694,
           10743,
-          10424
+          10594
         ]
-      }
+      },
+      "diningConnection": {
+        "width": 900,
+        "doorWidth": 900,
+        "jambProjection": 0,
+        "rect": [
+          12303,
+          9694,
+          12503,
+          10594
+        ]
+      },
+      "primaryDepth": 2000,
+      "layoutBasis": "main-clear-depth-and-full-width-openings",
+      "measurementToleranceLocation": "wall-back"
     },
     "bedroomASpec": {
       "entryTop": 10668,
@@ -4106,11 +4059,22 @@
           }
         }
       ]
+    },
+    "dimensionPolicy": {
+      "wallThicknessLabels": false
+    },
+    "layoutAlignmentPolicy": {
+      "priority": [
+        "clear-opening-width",
+        "visible-wall-face-alignment",
+        "wall-back-residual"
+      ],
+      "skirtingCorrectionMeasured": false
     }
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 17,
+    "planRevision": 18,
     "furniture": [
       {
         "id": "fmw3cx47q62",

@@ -9098,9 +9098,8 @@ function measuredCorridorBDimensions(plan){
     dim('pass-b-net-width',[left,11030],[right,11030],'净宽 ',[(left+right)/2,10945]),
     dim('pass-b-net-depth',[right-160,top],[right-160,bottom],'净深 ',[right-240,(top+bottom)/2]),
     dim('pass-b-bedroom-wall-length',[bedroomFace-90,bedroomStart],[bedroomFace-90,bedroomEnd],'卧室侧墙长 ',[bedroomFace-170,(bedroomStart+bedroomEnd)/2]),
-    dim('pass-b-corridor-wall-length',[left+160,corridorStart],[left+160,bottom],'过道侧墙长 ',[left+240,(corridorStart+bottom)/2]),
-    dim('pass-b-shared-wall-thickness',[bedroomFace,12100],[left,12100],'墙厚 ',[(bedroomFace+left)/2,12015]),
-    ...(plan.corridorBSpec.bedroomCConnection?[dim('pass-b-c-connection-width',[10690,plan.corridorBSpec.bedroomCConnection.rect[1]],[10690,plan.corridorBSpec.bedroomCConnection.rect[3]],'通卧室C净宽 ',[10770,(plan.corridorBSpec.bedroomCConnection.rect[1]+plan.corridorBSpec.bedroomCConnection.rect[3])/2])]:[])
+    ...(plan.corridorBSpec.bedroomCConnection?[dim('pass-b-c-connection-width',[10690,plan.corridorBSpec.bedroomCConnection.rect[1]],[10690,plan.corridorBSpec.bedroomCConnection.rect[3]],'通卧室C净宽 ',[10770,(plan.corridorBSpec.bedroomCConnection.rect[1]+plan.corridorBSpec.bedroomCConnection.rect[3])/2])]:[]),
+    ...(plan.corridorBSpec.diningConnection?[dim('pass-b-dining-connection-width',[plan.corridorBSpec.diningConnection.rect[0]+100,plan.corridorBSpec.diningConnection.rect[1]],[plan.corridorBSpec.diningConnection.rect[0]+100,plan.corridorBSpec.diningConnection.rect[3]],'餐厅口净宽 ',[plan.corridorBSpec.diningConnection.rect[2]+80,(plan.corridorBSpec.diningConnection.rect[1]+plan.corridorBSpec.diningConnection.rect[3])/2])]:[])
   ];
 }
 {
@@ -9186,7 +9185,6 @@ function measuredBedroomADimensions(plan,furniture){
   const spec=plan.bedroomASpec,door=plan.doors.find(d=>d.name==='卧室A门'),left=door.rect[2],post=plan.walls[48],pillar=plan.walls[50],pillarEnd=plan.walls[52][3],right=plan.walls[49][0],wardrobe=furniture.find(f=>f.id==='fmw3b6z61111');
   const dim=(id,a,b,label,labelAt)=>({id,type:'dimension',a,b,label:label+Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])),labelAt,labelRotation:a[0]===b[0]?-90:0,dashed:a[0]===b[0],fontSize:70});
   const dimensions=[
-    dim('bed-a-door-thickness',[door.rect[0],11100],[left,11100],'门洞墙厚 ',[(door.rect[0]+left)/2,11015]),
     dim('bed-a-entry-width',[left,10900],[post[0],10900],'入口长 ',[(left+post[0])/2,10815]),
     dim('bed-a-entry-depth',[post[0]-130,spec.entryTop],[post[0]-130,post[3]],'入口深 ',[post[0]-210,(spec.entryTop+post[3])/2]),
     dim('bed-a-short-wall',[left+160,door.rect[3]],[left+160,bedroomACurveInnerY(plan,left)],'门侧短墙 ',[left+80,(door.rect[3]+bedroomACurveInnerY(plan,left))/2]),
@@ -9287,7 +9285,7 @@ function standardInteriorPartitions(plan){
   return old;
 }
 function rebuildStandardCorridorB(doc,old){
-  const plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),bedroomFace=10543,bedroomTop=10794,bedroomEnd=11894,left=10743,right=12303,bottom=11694,top=9694,corridorStart=10424,cTop=9524;
+  const plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),bedroomFace=10543,bedroomTop=10794,bedroomEnd=11894,left=10743,right=12303,bottom=11694,top=bottom-2000,cTop=top,corridorStart=cTop+900;
   const aLeft=right+200;
   plan.walls[38]=[10437,plan.walls[37][1],10637,cTop,'n'];
   plan.walls[39]=[11537,top-200,aLeft,top,'n'];
@@ -9295,23 +9293,24 @@ function rebuildStandardCorridorB(doc,old){
   plan.walls[41]=[10437,corridorStart,left,bedroomEnd,'n',[[10437,corridorStart],[left,corridorStart],[left,bedroomEnd],[bedroomFace,bedroomEnd],[bedroomFace,bedroomTop],[10437,bedroomTop]]];
   plan.walls[42]=[bedroomFace,bottom,left,bedroomEnd,'n'];
   plan.walls[43]=[left+900,bottom,aLeft,bedroomEnd,'n'];
-  plan.walls[44]=[right,10615,aLeft,10671,'n'];
+  plan.walls[44]=[right,10594,aLeft,10671,'n'];
   plan.walls[45]=[right,11571,aLeft,14296,'n',[[right,11571],[aLeft,11571],[aLeft,14296],[right,14296]]];
   // 竖向隔墙在过道转角处以同为200毫米的墙段衔接门洞。
-  const spine=plan.walls[22],sx=spine[0],ex=spine[2];plan.walls[22]=[sx,spine[1],aLeft,9715,'n',[[sx,spine[1]],[ex,spine[1]],[ex,9494],[aLeft,9494],[aLeft,9715],[right,9715],[right,9694],[sx,9694]]];
+  const spine=plan.walls[22],sx=spine[0],ex=spine[2];plan.walls[22]=[sx,spine[1],aLeft,9694,'n',[[sx,spine[1]],[ex,spine[1]],[ex,9494],[aLeft,9494],[aLeft,9694],[right,9694],[right,9694],[sx,9694]]];
   const d=name=>plan.doors.find(d=>d.name===name);
   Object.assign(d('卧室C门'),{rect:[10437,cTop,10637,corridorStart],h:[10537,corridorStart],len:900});
   Object.assign(d('卫生间A门'),{rect:[10637,9494,11537,9694],h:[10637,9594],len:900});
-  Object.assign(d('过道B—餐厅门'),{rect:[right,9715,aLeft,10615],h:[right+100,9715],len:900});
+  Object.assign(d('过道B—餐厅门'),{rect:[right,9694,aLeft,10594],h:[right+100,9694],len:900});
   Object.assign(d('卧室B门'),{rect:[left,bottom,left+900,bedroomEnd],h:[left,bottom+100],len:900});
   Object.assign(d('卧室A门'),{rect:[right,10671,aLeft,11571],h:[right+100,10671],len:900});
-  plan.corridorBSpec={...plan.corridorBSpec,left,right,top,bottom,sharedWallThickness:200,bedroomStart:bedroomTop,bedroomEnd,corridorStart,standardDoorWidth:900,bedroomCConnection:{width:900,doorWidth:900,jambProjection:0,rect:[10537,cTop,left,corridorStart]}};
-  room('PASS_B').poly=[[left,cTop],[left,9594],[11537,9594],[11537,top],[right,top],[right,9715],[right+100,9715],[right+100,10615],[right,10615],[right,10671],[right+100,10671],[right+100,11571],[right,11571],[right,bottom],[left+900,bottom],[left+900,bottom+100],[left,bottom+100],[left,corridorStart],[10537,corridorStart],[10537,cTop]];
+  plan.corridorBSpec={...plan.corridorBSpec,left,right,top,bottom,sharedWallThickness:200,bedroomStart:bedroomTop,bedroomEnd,corridorStart,standardDoorWidth:900,bedroomCConnection:{width:900,doorWidth:900,jambProjection:0,rect:[10537,cTop,left,corridorStart]},diningConnection:{width:900,doorWidth:900,jambProjection:0,rect:[right,9694,aLeft,10594]},primaryDepth:2000,layoutBasis:'main-clear-depth-and-full-width-openings',measurementToleranceLocation:'wall-back'};
+  delete plan.corridorBSpec.corridorWallLength;
+  room('PASS_B').poly=[[10637,9594],[11537,9594],[11537,top],[right,top],[right,9694],[right+100,9694],[right+100,10594],[right,10594],[right,10671],[right+100,10671],[right+100,11571],[right,11571],[right,bottom],[left+900,bottom],[left+900,bottom+100],[left,bottom+100],[left,corridorStart],[10537,corridorStart],[10537,cTop],[10637,cTop]];
   room('PASS_B').at=[(left+right)/2,10100];
   room('BED_B').poly=[[7043,10794],[10543,10794],[10543,11894],[left,11894],[left,bottom+100],[left+900,bottom+100],[left+900,11894],[right,11894],[right,14044],[11643,14044],[7643,14044],[7043,14044]];
   const previousC=old.rooms.find(r=>r.id==='BED_C').poly;
   room('BED_C').poly=room('BED_C').poly.map((p,i)=>{const prev=previousC[i];if(!prev)return p;if(prev[0]===10437 && prev[1]===9635)return [10437,cTop];if(prev[0]===10542 && prev[1]===9635)return [10537,cTop];if(prev[0]===10542 && prev[1]===10454)return [10537,corridorStart];if(prev[0]===10437 && prev[1]===10454)return [10437,corridorStart];if(prev[1]===10584 && prev[0]>=6917)return [p[0],10594];return p;});
-  room('BATH_A').poly=[[plan.walls[34][2],7098],[10815,7098],[10815,7045.5],[11319,7045.5],[11319,7098],[plan.walls[22][0],7098],[plan.walls[22][0],9494],[11537,9494],[11537,9594],[left,9594],[left,cTop],[10637,cTop],[10637,plan.walls[37][1]],[plan.walls[34][2],plan.walls[37][1]]];
+  room('BATH_A').poly=[[plan.walls[34][2],7098],[10815,7098],[10815,7045.5],[11319,7045.5],[11319,7098],[plan.walls[22][0],7098],[plan.walls[22][0],9494],[11537,9494],[11537,9594],[10637,9594],[10637,plan.walls[37][1]],[plan.walls[34][2],plan.walls[37][1]]];
   for(const s of [plan,doc.state]){
     const switchPoint=s.furniture.find(f=>f.id==='bed-b-entry-switch');if(switchPoint)switchPoint.cx=left+switchPoint.d/2;
     const cabinet=s.furniture.find(f=>f.id==='fmw3bccbc114');if(cabinet){cabinet.cx=right-cabinet.w/2;cabinet.cy=bottom-cabinet.d/2;}
@@ -9323,7 +9322,7 @@ function standardizeDiningFloor(plan){
   const r=plan.rooms.find(r=>r.id==='DINING'),right=plan.corridorBSpec.right,aLeft=right+200,spineOuter=plan.walls[22][2],outerAbove=plan.walls[22][5][1][0],north=plan.walls[47][1],aOuter=plan.walls[49][2];
   // 保留餐厅东侧轮廓，只把与过道、卧室A相接的边界接到新门洞。
   const pts=r.poly,opening=plan.doors.find(d=>d.name==='厨房—餐厅门');
-  r.poly=[[outerAbove,plan.walls[18][3]],[opening.rect[0],plan.walls[18][3]],[opening.rect[0],opening.h[1]],[opening.rect[2],opening.h[1]],[opening.rect[2],plan.walls[19][3]],[16506,plan.walls[19][3]],[16506,7770],[16579.5,7770],[16579.5,north],[aOuter,north],[aLeft,north],[aLeft,10615],[right+100,10615],[right+100,9715],[aLeft,9715],[aLeft,9494],[outerAbove,9494],[outerAbove,6363],[12369,6363],[12369,5796],[outerAbove,5796]];
+  r.poly=[[outerAbove,plan.walls[18][3]],[opening.rect[0],plan.walls[18][3]],[opening.rect[0],opening.h[1]],[opening.rect[2],opening.h[1]],[opening.rect[2],plan.walls[19][3]],[16506,plan.walls[19][3]],[16506,7770],[16579.5,7770],[16579.5,north],[aOuter,north],[aLeft,north],[aLeft,10594],[right+100,10594],[right+100,9694],[aLeft,9694],[aLeft,9494],[outerAbove,9494],[outerAbove,6363],[12369,6363],[12369,5796],[outerAbove,5796]];
 }
 function migrateUnifiedInteriorState(s,plan){
   for(const move of plan.interiorStandards.furnitureMoves){const f=s.furniture.find(f=>f.id===move.id);if(!f)continue;
@@ -9377,11 +9376,17 @@ function rebuildStandardBedroomA(doc,old){
   standardizeDiningFloor(plan);
   // 删除重复点和同一直线上的多余顶点，不改变房间边界。
   for(const room of plan.rooms)room.poly=room.poly.filter((p,i,a)=>!i || Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])>.001);
+  for(const wall of plan.walls)if(wall[5])wall[5]=wall[5].filter((p,i,a)=>!i || Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])>.001);
   const changedIds=doc.state.furniture.filter(f=>{const old=before.state.furniture.find(p=>p.id===f.id);return old && ['cx','cy','rot','w','d'].some(k=>Math.abs(old[k]-f[k])>.000001);}).map(f=>f.id);
   plan.interiorStandards={wallThickness:200,doorClearWidth:900,wallAxis:Object.fromEntries(plan.walls.map((w,i)=>['w'+i,standardInteriorWallAxis(i)]).filter(([id])=>plan.walls[Number(id.slice(1))][4]==='n')),junctionWallIds:['w22','w41'],exclusions:['exterior-walls','pillar-projection','exterior-doors','entry-double-door'],furnitureMoves:changedIds.map(id=>{const a=before.state.furniture.find(f=>f.id===id),b=doc.state.furniture.find(f=>f.id===id);return {id,before:Object.fromEntries(['cx','cy','rot','w','d'].map(k=>[k,a[k]])),after:Object.fromEntries(['cx','cy','rot','w','d'].map(k=>[k,b[k]]))};})};
   plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
   plan.notes.push({zh:'最新统一口径：全户型内墙按200毫米，室内单扇门净宽均900毫米；外墙、柱体突出尺寸和外门不套用该数值。过道B主区仍为1560×2000毫米，通往卧室C的连接段和门洞均净宽900毫米，门洞占满连接段、两侧不留墙垛。保留已测净尺寸，未实测的连接位置及家具进深仍为衔接示意；踢脚线可能造成厘米级现场差异。',en:'Latest common dimensions: interior walls are 200 mm and interior single-door clear openings are 900 mm. Exterior walls, pillar projection and exterior doors are excluded. Corridor B main clear dimensions remain 1560 by 2000 mm. Its bedroom C connector and door share a full 900 mm clear width with no projecting jambs. Unmeasured connections and furniture depths remain illustrative, with possible centimeter-scale field differences from skirting.'});
-  plan.revision=17;doc.state.planRevision=17;
+  plan.dimensionPolicy={wallThicknessLabels:false};
+  plan.layoutAlignmentPolicy={priority:['clear-opening-width','visible-wall-face-alignment','wall-back-residual'],skirtingCorrectionMeasured:false};
+  plan.notes=plan.notes.filter(n=>!n.zh?.includes('1270') && !n.en?.includes('1270'));
+  plan.notes.push({zh:'过道B以主区净深2000毫米为定位基准，废止旧过道侧墙长测量约束；通往卧室C的连接走廊与门洞均净宽900毫米，两侧墙边直接齐平，不留突出墙垛。餐厅到过道B的连接口也按900毫米净宽，两处连接口上下边使用同一基准直接对齐。隐藏墙厚标尺，优先保证通行净宽和可见墙面相互对齐，踢脚线、门框造成的未实测差异在墙后连接处吸收，不反推踢脚线厚度。',en:'Corridor B uses its 2000 mm main clear depth as the layout anchor; the former corridor-side wall-length constraint is retired. Both the bedroom C connector and its door have a full 900 mm clear width with flush side edges and no projecting jambs. The dining connection is also 900 mm clear. Wall-thickness rulers are hidden. Clear widths and visible-face alignment take priority; unmeasured skirting and trim differences are absorbed at rear wall connections without inferring skirting thickness.'});
+  plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
+  plan.revision=18;doc.state.planRevision=18;
 }
 
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};

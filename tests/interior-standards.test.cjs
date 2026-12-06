@@ -36,8 +36,28 @@ test('revision 16 migration updates default attached furniture once and preserve
   const old=structuredClone(doc.state);old.planRevision=16;old.bedroomBMainOn=false;old.demolished.push('w47');
   for(const move of doc.plan.interiorStandards.furnitureMoves)Object.assign(old.furniture.find(f=>f.id===move.id),move.before);
   const sofa=old.furniture.find(f=>f.type==='sofa');sofa.cx+=123;
-  const saved=app(old)('state');assert.equal(saved.planRevision,17);assert.equal(saved.bedroomBMainOn,false);assert.deepEqual(saved.demolished,old.demolished);assert.equal(saved.furniture.find(f=>f.id===sofa.id).cx,sofa.cx);
+  const saved=app(old)('state');assert.equal(saved.planRevision,18);assert.equal(saved.bedroomBMainOn,false);assert.deepEqual(saved.demolished,old.demolished);assert.equal(saved.furniture.find(f=>f.id===sofa.id).cx,sofa.cx);
   for(const move of doc.plan.interiorStandards.furnitureMoves)for(const [key,value] of Object.entries(move.after))assert.equal(saved.furniture.find(f=>f.id===move.id)[key],value);
   assert.deepEqual(app(saved)('state'),saved);assert.equal(app(saved)('validPlan(activePlan)'),true);
   old.furniture.find(f=>f.id==='source-furniture-03').cx-=50;assert.equal(app(old)("state.furniture.find(f=>f.id==='source-furniture-03').cx"),old.furniture.find(f=>f.id==='source-furniture-03').cx);
+});
+test('corridor B is located from its 2000 mm clear depth and the bedroom C opening is flush with both side-wall faces',()=>{
+  const p=doc.plan,d=p.doors.find(d=>d.name==='卧室C门'),spec=p.corridorBSpec;
+  assert.equal(spec.bottom-spec.top,2000);assert.equal(d.rect[1],p.walls[39][3]);assert.equal(d.rect[3],p.walls[40][1]);
+  assert.equal(p.walls[38][3],d.rect[1]);assert.equal(p.walls[41][1],d.rect[3]);assert.equal(d.rect[3]-d.rect[1],900);
+  assert.equal(spec.corridorWallLength,undefined);assert.equal(spec.primaryDepth,2000);
+});
+test('both bedroom C and dining connections are fully 900 mm clear, with aligned door ends and no floor or wall notches',()=>{
+  const p=doc.plan,cDoor=p.doors.find(d=>d.name==='卧室C门'),diningDoor=p.doors.find(d=>d.name==='过道B—餐厅门');assert.equal(cDoor.rect[1],diningDoor.rect[1]);assert.equal(cDoor.rect[3],diningDoor.rect[3]);for(const [name,key,roomIds] of [['卧室C门','bedroomCConnection',['PASS_B','BED_C']],['过道B—餐厅门','diningConnection',['PASS_B','DINING']]]){
+    const d=p.doors.find(d=>d.name===name),r=p.corridorBSpec[key].rect;
+    assert.equal(r[1],d.rect[1]);assert.equal(r[3],d.rect[3]);assert.equal(r[3]-r[1],900);
+    for(const tx of [.1,.5,.9])for(const ty of [.05,.25,.5,.75,.95]){const pt=[r[0]+tx*(r[2]-r[0]),r[1]+ty*900];assert.ok(roomIds.some(id=>inside(pt,p.rooms.find(room=>room.id===id).poly)),name+' has a floor notch');}
+    for(let i=0;i<p.walls.length;i++){if(doc.state.demolished.includes('w'+i))continue;assert.ok(clippedArea(polygon(p.walls[i]),r)<.01,name+' has a projecting wall '+i);}
+  }
+});
+test('retired corridor length and wall-thickness labels do not return in the drawing or active notes',()=>{
+  const p=doc.plan,removed=new Set(['pass-b-corridor-wall-length','pass-b-shared-wall-thickness','bed-a-door-thickness']);
+  assert.equal(p.annotations.some(a=>removed.has(a.id)),false);assert.equal(p.annotations.some(a=>/墙厚/.test(a.label)),false);assert.equal(p.notes.some(n=>/1270/.test(n.zh+' '+n.en)),false);
+  assert.equal(p.dimensionPolicy.wallThicknessLabels,false);assert.equal(p.layoutAlignmentPolicy.priority[0],'clear-opening-width');assert.ok(p.layoutAlignmentPolicy.priority.includes('wall-back-residual'));
+  const a=app()("measuredDimensionAnnotations(activePlan,state.furniture)");assert.equal(a.some(a=>removed.has(a.id)),false);
 });

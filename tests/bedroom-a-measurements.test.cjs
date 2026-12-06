@@ -13,7 +13,7 @@ test('bedroom A door wall, entry nook and solid pillar match all supplied straig
   assert.equal(pillarTop-bounds(wardrobe)[3],1900);assert.equal(pillarBottom-pillarTop,1500);assert.equal(p.walls[49][0]-p.walls[50][0],630);
   assert.equal(p.walls[50][3],p.walls[51][1]);assert.equal(p.walls[51][3],p.walls[52][1]);
   for(const i of [50,51,52])assert.equal(p.walls[i][4],'u');
-  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),17);
+  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),18);
 });
 test('actual window-wall inner faces meet the 3600, 1200 and 1250 mm clearances and adjoining glazing has no gaps',()=>{
   const p=doc.plan,door=p.doors.find(d=>d.name==='卧室A门'),run=app();
@@ -40,7 +40,7 @@ test('new dimensions follow edited wardrobe and actual glazing rather than retai
 test('revision 12 saves update default bedroom A furniture once while retaining custom poses, heights and light controls',()=>{
   const old=structuredClone(doc.state);old.planRevision=12;old.bedroomBMainOn=false;
   for(const move of doc.plan.bedroomASpec.furnitureMoves)Object.assign(old.furniture.find(f=>f.id===move.id),move.before,{scanHeight:777});
-  const saved=app(old)('state');assert.equal(saved.planRevision,17);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture.length,old.furniture.length);
+  const saved=app(old)('state');assert.equal(saved.planRevision,18);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture.length,old.furniture.length);
   for(const move of doc.plan.bedroomASpec.furnitureMoves){const f=saved.furniture.find(f=>f.id===move.id);for(const k of ['cx','cy','rot'])assert.equal(f[k],move.after[k]);assert.equal(f.scanHeight,777);}
   assert.deepEqual(app(saved)('state'),saved);
   old.furniture.find(f=>f.id==='source-furniture-03').cy+=50;
@@ -57,7 +57,7 @@ test('revision 13 saves restore only the wardrobe rear wall and retain later dem
   Object.assign(old.furniture.find(f=>f.id==='fmw3b6z61111'),{w:2090,cx:14873,cy:10859});
   Object.assign(old.furniture.find(f=>f.id==='source-furniture-03'),{cx:14898,cy:12169});
   Object.assign(old.furniture.find(f=>f.id==='fmw3b99fe112'),{cx:15268,cy:15236.000107566788,rot:180});
-  const saved=app(old)('state');assert.deepEqual(saved.demolished,doc.state.demolished);assert.equal(saved.planRevision,17);
+  const saved=app(old)('state');assert.deepEqual(saved.demolished,doc.state.demolished);assert.equal(saved.planRevision,18);
   for(const id of ['fmw3b6z61111','source-furniture-03','fmw3b99fe112'])assert.deepEqual(saved.furniture.find(f=>f.id===id),doc.state.furniture.find(f=>f.id===id));
   assert.deepEqual(app(saved)('state'),saved);saved.demolished.push('w47');assert.deepEqual(app(saved)('state'),saved);
 });
@@ -71,7 +71,7 @@ test('revision 14 updates the default furniture with the narrowed room while pre
   const old=structuredClone(doc.state);old.planRevision=14;old.demolished.push('w47');
   Object.assign(old.furniture.find(f=>f.id==='fmw3b6z61111'),{cx:14918,cy:10993,rot:0});
   Object.assign(old.furniture.find(f=>f.id==='source-furniture-03'),{cx:14898,cy:12303,rot:90});
-  const saved=app(old)('state');assert.equal(saved.planRevision,17);assert.deepEqual(saved.demolished,old.demolished);
+  const saved=app(old)('state');assert.equal(saved.planRevision,18);assert.deepEqual(saved.demolished,old.demolished);
   for(const id of ['fmw3b6z61111','source-furniture-03'])assert.deepEqual(saved.furniture.find(f=>f.id===id),doc.state.furniture.find(f=>f.id===id));
   assert.deepEqual(app(saved)('state'),saved);
   old.furniture.find(f=>f.id==='source-furniture-03').cx-=50;assert.equal(app(old)("state.furniture.find(f=>f.id==='source-furniture-03').cx"),14848);
@@ -81,6 +81,6 @@ test('revision 15 wardrobe gains measured 600 mm depth with front aligned and ba
   Object.assign(old.furniture.find(f=>f.id==='fmw3b6z61111'),{d:550,cy:10993,scanHeight:2350});old.furniture[0].cx+=88;
   const saved=app(old)('state'),cab=saved.furniture.find(f=>f.id==='fmw3b6z61111');
   assert.equal(cab.w,2000);assert.equal(cab.d,600);assert.equal(cab.scanHeight,2350);assert.equal(cab.cy+cab.d/2,doc.plan.walls[48][3]);assert.equal(cab.cy-cab.d/2,doc.plan.walls[47][3]);
-  assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.bedroomBMainOn,false);assert.deepEqual(saved.demolished,old.demolished);assert.equal(saved.planRevision,17);
+  assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.bedroomBMainOn,false);assert.deepEqual(saved.demolished,old.demolished);assert.equal(saved.planRevision,18);
   assert.deepEqual(app(saved)('state'),saved);cab.d=580;assert.deepEqual(app(saved)('state'),saved);
 });
