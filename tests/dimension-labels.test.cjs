@@ -46,10 +46,38 @@ test('bedside widths form one horizontal chain and bed length/foot clearance for
   assert.equal(bed.labelRotation,-90);assert.equal(foot.labelRotation,-90);
   assert.equal(find('bed-b-net-width').a[1],find('bed-b-wardrobe-clearance').a[1]);
   assert.equal(find('bed-b-window-left').a[1],find('bed-b-window-width').a[1]);
-  const horizontal=a.filter(d=>d.type==='dimension' && d.a[1]===d.b[1]);
+});
+
+const rendering=html.slice(html.indexOf('function dimensionBaselineSegments('),html.indexOf('function renderGrid(){'));
+vm.runInContext(html.match(/^const esc = .+$/m)[0],ctx);
+vm.runInContext(rendering,ctx);
+test('all bedroom B rulers and labels lie inside its room polygon, with horizontal solid and vertical dashed lines',()=>{
+  const a=labels(doc.state.furniture),poly=doc.plan.rooms.find(r=>r.id==='BED_B').poly;
+  function inside([x,y]){let result=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const [x0,y0]=poly[j],[x1,y1]=poly[i];
+    if(Math.abs((x-x0)*(y1-y0)-(y-y0)*(x1-x0))<.01 && x>=Math.min(x0,x1) && x<=Math.max(x0,x1) && y>=Math.min(y0,y1) && y<=Math.max(y0,y1))return true;
+    if((y0>y)!==(y1>y) && x<(x1-x0)*(y-y0)/(y1-y0)+x0)result=!result;
+  }return result;}
+  for(const d of a.filter(d=>d.type==='dimension')){
+    for(const p of [d.a,d.b,d.labelAt,[(d.a[0]+d.b[0])/2,(d.a[1]+d.b[1])/2]])assert.ok(inside(p),d.id+' outside room');
+    assert.equal(d.dashed,d.a[0]===d.b[0],d.id);
+  }
+  ctx.fixture={plan:doc.plan,furniture:doc.state.furniture};
+  vm.runInContext("activePlan=fixture.plan;state.furniture=fixture.furniture",ctx);
+  const svg=vm.runInContext('renderPlanAnnotations()',ctx);
+  for(const d of a.filter(d=>d.type==='dimension')){
+    const group=svg.match(new RegExp('<g class="layout-dimension" data-dimension="'+d.id+'">([\\s\\S]*?)</g>'))[1];
+    const lines=group.match(/<line [^>]+>/g);
+    assert.ok(lines.length>0);
+    for(const line of lines)assert.equal(line.includes('stroke-dasharray="5 3"'),d.a[0]===d.b[0],d.id);
+  }
+});
+test('vertical rulers leave visible gaps at horizontal ruler crossings without changing measured endpoints',()=>{
+  const a=labels(doc.state.furniture),horizontal=a.filter(d=>d.type==='dimension' && d.a[1]===d.b[1]);
   const vertical=a.filter(d=>d.type==='dimension' && d.a[0]===d.b[0]);
-  for(const h of horizontal) for(const v of vertical){
-    const crosses=v.a[0]>Math.min(h.a[0],h.b[0]) && v.a[0]<Math.max(h.a[0],h.b[0]) && h.a[1]>Math.min(v.a[1],v.b[1]) && h.a[1]<Math.max(v.a[1],v.b[1]);
-    assert.equal(crosses,false,`${h.id} crosses ${v.id}`);
+  for(const v of vertical){
+    ctx.fixture={dimension:v,dimensions:a};const segments=JSON.parse(vm.runInContext('JSON.stringify(dimensionBaselineSegments(fixture.dimension,fixture.dimensions))',ctx));
+    assert.deepEqual(segments[0][0],v.a);assert.deepEqual(segments.at(-1)[1],v.b);
+    for(const h of horizontal)for(const [p,q] of segments){const crosses=p[0]>Math.min(h.a[0],h.b[0]) && p[0]<Math.max(h.a[0],h.b[0]) && h.a[1]>=p[1] && h.a[1]<=q[1];assert.equal(crosses,false,`${h.id} crosses ${v.id}`);}
   }
 });

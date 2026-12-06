@@ -3195,27 +3195,29 @@
           13535
         ],
         "fontSize": 80,
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-net-depth",
         "type": "dimension",
         "a": [
-          6750,
+          7203,
           10794
         ],
         "b": [
-          6750,
+          7203,
           14044
         ],
         "label": "净深 3250",
         "labelEn": "Clear depth 3250",
         "labelAt": [
-          6580,
+          7123,
           12419
         ],
         "fontSize": 75,
-        "labelRotation": -90
+        "labelRotation": -90,
+        "dashed": true
       },
       {
         "id": "bed-b-wardrobe-clearance",
@@ -3235,47 +3237,50 @@
           13535
         ],
         "fontSize": 75,
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-bed-length",
         "type": "dimension",
         "a": [
-          6660,
+          7703,
           10794
         ],
         "b": [
-          6660,
+          7703,
           12894
         ],
         "label": "床架长 2100",
         "labelAt": [
-          6580,
+          7623,
           11844
         ],
         "fontSize": 75,
         "labelEn": "Bed frame 2100",
-        "labelRotation": -90
+        "labelRotation": -90,
+        "dashed": true
       },
       {
         "id": "bed-b-foot-clearance",
         "type": "dimension",
         "a": [
-          6660,
+          7703,
           12894
         ],
         "b": [
-          6660,
+          7703,
           14044
         ],
         "label": "床尾净距 1150",
         "labelAt": [
-          6580,
+          7623,
           13469
         ],
         "fontSize": 75,
         "labelEn": "Bed-to-window wall 1150",
-        "labelRotation": -90
+        "labelRotation": -90,
+        "dashed": true
       },
       {
         "id": "bed-b-door-wall-clearance",
@@ -3295,7 +3300,8 @@
         ],
         "fontSize": 75,
         "labelEn": "Bed-to-wall 750",
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-radiator-thickness",
@@ -3315,7 +3321,8 @@
         ],
         "fontSize": 64,
         "labelEn": "Radiator 150",
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-radiator-clearance",
@@ -3335,7 +3342,8 @@
         ],
         "fontSize": 70,
         "labelEn": "Right aisle 600",
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-left-aisle",
@@ -3355,7 +3363,8 @@
         ],
         "fontSize": 75,
         "labelEn": "Left aisle 950",
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-bed-width",
@@ -3375,47 +3384,50 @@
         ],
         "fontSize": 75,
         "labelEn": "Bed width 1800",
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-window-left",
         "type": "dimension",
         "a": [
           7043,
-          14680
+          13894
         ],
         "b": [
           7643,
-          14680
+          13894
         ],
         "label": "窗左墙 600",
         "labelAt": [
           7343,
-          14595
+          13809
         ],
         "fontSize": 70,
         "labelEn": "Window left wall 600",
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       },
       {
         "id": "bed-b-window-width",
         "type": "dimension",
         "a": [
           7643,
-          14680
+          13894
         ],
         "b": [
           11643,
-          14680
+          13894
         ],
         "label": "窗宽约 4000",
         "labelAt": [
           9643,
-          14595
+          13809
         ],
         "fontSize": 80,
         "labelEn": "Approx. window width 4000",
-        "labelRotation": 0
+        "labelRotation": 0,
+        "dashed": false
       }
     ],
     "bedroomBMainOn": true,
