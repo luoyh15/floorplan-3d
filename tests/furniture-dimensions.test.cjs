@@ -37,8 +37,8 @@ test('measured radiator is 1100 x 1020 x 150 mm and leaves 600 mm between its ex
   const rad=bounds('bed-b-radiator'),bed=bounds('source-furniture-02'),cab=bounds('source-furniture-07');
   const size=rad.getSize(new THREE.Vector3()),wall=doc.plan.walls[42][0];
   for(const [actual,expected] of [[size.x*1000,150],[size.y*1000,1020],[size.z*1000,1100],[wall-bed.max.x*1000,750],[(rad.min.x-bed.max.x)*1000,600],[(rad.min.x-cab.max.x)*1000,50],[rad.max.x*1000,wall]]) assert.ok(Math.abs(actual-expected)<.01,`${actual} vs ${expected}`);
-  assert.ok(rad.min.z*1000>=doc.plan.bedroomBSpec.top);
-  assert.ok(rad.max.z*1000<=doc.plan.walls[42][3]);
+  assert.ok(rad.min.z*1000>=doc.plan.bedroomBSpec.top-.01);
+  assert.ok(rad.max.z*1000<=doc.plan.walls[42][3]+.01);
 });
 
 test('window chest and three sockets meet actual wall faces, floor and measured upper heights in 3D',async()=>{
