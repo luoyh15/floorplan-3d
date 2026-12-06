@@ -39,7 +39,7 @@ test('bedside widths form one horizontal chain and bed length/foot clearance for
   const chain=['bed-b-left-aisle','bed-b-bed-width','bed-b-radiator-clearance','bed-b-radiator-thickness'].map(find);
   assert.deepEqual(chain.map(a=>a.a[1]),[13240,13240,13240,13240]);
   for(let i=1;i<chain.length;i++) assert.deepEqual(chain[i-1].b,chain[i].a);
-  assert.equal(chain[0].b[0]-chain[0].a[0],1007);
+  assert.equal(chain[0].b[0]-chain[0].a[0],950);
   assert.equal(chain[2].b[0]-chain[2].a[0],600);
   const bed=find('bed-b-bed-length'),foot=find('bed-b-foot-clearance');
   assert.deepEqual(bed.b,foot.a);assert.equal(bed.a[0],foot.b[0]);

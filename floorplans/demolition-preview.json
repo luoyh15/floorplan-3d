@@ -2659,9 +2659,9 @@
         "id": "source-furniture-02",
         "type": "bed",
         "name": "卧室B双人床",
-        "cx": 8921.5,
+        "cx": 8893,
         "cy": 11844,
-        "w": 1743,
+        "w": 1800,
         "d": 2100,
         "rot": 0,
         "color": "#d5c6b6"
@@ -2703,7 +2703,7 @@
         "id": "source-furniture-06",
         "type": "nightstand",
         "name": "床头柜",
-        "cx": 7775,
+        "cx": 7718,
         "cy": 10994,
         "w": 550,
         "d": 400,
@@ -2955,9 +2955,13 @@
       {
         "zh": "卧室B窗左端至左侧墙内面600毫米；窗右端按靠近衣柜前缘对齐示意，右端间隙未实测，因此窗宽约4000毫米为推定值。床侧尺寸采用横向连续标注，床长和床尾净距采用同一竖向基线，单位均为毫米。",
         "en": "Bedroom B window starts 600 mm from the left inner wall. Its right end is illustrated near the wardrobe front; the exact right gap is unmeasured, so the approximately 4000 mm width is inferred. Bedside dimensions share horizontal chains; bed length and foot clearance share a vertical baseline. Units are mm."
+      },
+      {
+        "zh": "卧室B床宽按用户确认改为1800毫米。主矩形净宽3500减床宽1800及门侧到墙750，左侧过道净宽950毫米；门侧扣除暖气片后净距仍为600毫米。",
+        "en": "Bedroom B bed width confirmed at 1800 mm. The 3500 mm clear main width minus 1800 mm bed and 750 mm door-side wall clearance leaves 950 mm on the left; radiator-side clear passage remains 600 mm."
       }
     ],
-    "revision": 7,
+    "revision": 8,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -2979,7 +2983,9 @@
       "windowLeftClearance": 600,
       "windowRightAlignedToWardrobe": true,
       "windowWidth": 4000,
-      "windowWidthMeasured": false
+      "windowWidthMeasured": false,
+      "bedWidth": 1800,
+      "bedLeftClearance": 950
     },
     "annotations": [
       {
@@ -3150,36 +3156,36 @@
           13240
         ],
         "b": [
-          8050,
+          7993,
           13240
         ],
-        "label": "左过道 1007",
+        "label": "左过道 950",
         "labelAt": [
-          7546.5,
+          7518,
           13155
         ],
         "fontSize": 75,
-        "labelEn": "Left aisle 1007",
+        "labelEn": "Left aisle 950",
         "labelRotation": 0
       },
       {
         "id": "bed-b-bed-width",
         "type": "dimension",
         "a": [
-          8050,
+          7993,
           13240
         ],
         "b": [
           9793,
           13240
         ],
-        "label": "床宽 1743",
+        "label": "床宽 1800",
         "labelAt": [
-          8921.5,
+          8893,
           13155
         ],
         "fontSize": 75,
-        "labelEn": "Bed width 1743",
+        "labelEn": "Bed width 1800",
         "labelRotation": 0
       },
       {
@@ -3226,7 +3232,7 @@
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 7,
+    "planRevision": 8,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -3276,9 +3282,9 @@
         "id": "source-furniture-02",
         "type": "bed",
         "name": "卧室B双人床",
-        "cx": 8921.5,
+        "cx": 8893,
         "cy": 11844,
-        "w": 1743,
+        "w": 1800,
         "d": 2100,
         "rot": 0,
         "color": "#d5c6b6"
@@ -3320,7 +3326,7 @@
         "id": "source-furniture-06",
         "type": "nightstand",
         "name": "床头柜",
-        "cx": 7775,
+        "cx": 7718,
         "cy": 10994,
         "w": 550,
         "d": 400,

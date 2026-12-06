@@ -8929,6 +8929,25 @@ function layoutBedroomBDimensions(plan,furniture,annotations){
   plan.revision=7;doc.state.planRevision=7;
 }
 
+// 用户确认床宽 1800 mm：3500 - 1800 - 750 = 左侧过道 950 mm。
+function upgradeBedroomB180(s){
+  const bed=s.furniture.find(f=>f.id==='source-furniture-02');
+  if(!bed) return;
+  bed.w=1800;bed.cx=10543-750-900;
+  for(const [id,side] of [['source-furniture-06',-1],['source-furniture-07',1]]){
+    const f=s.furniture.find(f=>f.id===id);
+    if(f) f.cx=bed.cx+side*(bed.w+f.w)/2;
+  }
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  upgradeBedroomB180(plan);upgradeBedroomB180(doc.state);
+  Object.assign(plan.bedroomBSpec,{bedWidth:1800,bedLeftClearance:950});
+  plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
+  plan.notes.push({zh:'卧室B床宽按用户确认改为1800毫米。主矩形净宽3500减床宽1800及门侧到墙750，左侧过道净宽950毫米；门侧扣除暖气片后净距仍为600毫米。',en:'Bedroom B bed width confirmed at 1800 mm. The 3500 mm clear main width minus 1800 mm bed and 750 mm door-side wall clearance leaves 950 mm on the left; radiator-side clear passage remains 600 mm.'});
+  plan.revision=8;doc.state.planRevision=8;
+}
+
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
 const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
@@ -9039,6 +9058,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<4) upgradeMeasuredBedroomBState(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<5) upgradeBedroomBBedAndWindow(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<6) upgradeBedroomBDoorRadiator(s);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<8) upgradeBedroomB180(s);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
