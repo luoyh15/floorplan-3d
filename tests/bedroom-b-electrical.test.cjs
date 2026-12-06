@@ -56,7 +56,7 @@ test('old saves gain twelve electrical fixtures once without losing edited furni
   old.furniture=old.furniture.filter(f=>!f.electricalPoint);old.furniture[0].cx=12345;
   const run=app(old),saved=run('state');
   assert.equal(saved.furniture.length,85);assert.equal(saved.furniture[0].cx,12345);
-  assert.equal(saved.furniture.filter(f=>f.electricalPoint).length,12);assert.equal(saved.planRevision,18);
+  assert.equal(saved.furniture.filter(f=>f.electricalPoint).length,12);assert.equal(saved.planRevision,19);
   assert.deepEqual(app(saved)('state'),saved);
 });
 
@@ -74,7 +74,7 @@ test('window-corner chest has its 1100 mm edge against the left inner wall and s
 test('revision 10 saves gain the corner layout once and later cabinet edits and removal persist',()=>{
   const old=structuredClone(doc.state);old.planRevision=10;old.furniture=old.furniture.filter(f=>f.id!=='bed-b-window-chest' && !f.id.startsWith('bed-b-corner-socket-'));
   old.furniture[0].cx+=123;old.bedroomBMainOn=false;
-  const saved=app(old)('state');assert.equal(saved.furniture.length,85);assert.equal(saved.planRevision,18);assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.bedroomBMainOn,false);
+  const saved=app(old)('state');assert.equal(saved.furniture.length,85);assert.equal(saved.planRevision,19);assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.bedroomBMainOn,false);
   assert.deepEqual(app(saved)('state'),saved);
   saved.furniture.find(f=>f.id==='bed-b-window-chest').cx+=50;
   assert.deepEqual(app(saved)('state'),saved);
@@ -98,7 +98,7 @@ test('revision 9 closes panel gaps while preserving light state, switch position
     const sw=old.furniture.find(f=>f.id==='bed-b-'+side+'-switch');
     for(let i=1;i<=2;i++)old.furniture.find(f=>f.id==='bed-b-'+side+'-socket-'+i).cx=sw.cx+sign*116*i;
   }
-  const saved=app(old)('state');assert.equal(saved.planRevision,18);assert.equal(saved.bedroomBMainOn,false);
+  const saved=app(old)('state');assert.equal(saved.planRevision,19);assert.equal(saved.bedroomBMainOn,false);
   assert.equal(saved.furniture.find(f=>f.id==='bed-b-left-reading').powered,true);
   for(const f of saved.furniture){
     const expected=doc.state.furniture.find(n=>n.id===f.id);

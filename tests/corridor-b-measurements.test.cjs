@@ -13,7 +13,7 @@ test('corridor B real wall faces and door-opening edges match all five supplied 
   assert.equal(spec.dimensionReference,'inner-wall-face');assert.equal(spec.wallLengthReference,'door-opening-edge');
   const labels=p.annotations.filter(a=>a.id.startsWith('pass-b-'));assert.equal(labels.length,5);
   for(const a of labels)assert.equal(Math.round(Math.hypot(a.b[0]-a.a[0],a.b[1]-a.a[1])),Number(a.label.match(/\d+$/)[0]));
-  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),18);
+  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),19);
 });
 test('all five corridor door openings remain clear of the connected wall bodies and use the unified 900 mm clear width',()=>{
   const widths={'卧室B门':900,'卧室C门':900,'卫生间A门':900,'过道B—餐厅门':900,'卧室A门':900};
@@ -33,10 +33,10 @@ test('confirmed bedroom B dimensions, cabinet clearance and switch/radiator atta
 test('revision 11 saves move only default attached objects and preserve personal edits, light states and repeated loading',()=>{
   const old=structuredClone(doc.state);old.planRevision=11;
   Object.assign(old.furniture.find(f=>f.id==='bed-b-entry-switch'),{cx:10801});
-  Object.assign(old.furniture.find(f=>f.id==='fmw3bccbc114'),{cx:11828,cy:11518});
+  Object.assign(old.furniture.find(f=>f.id==='fmw3bccbc114'),{cx:11828,cy:11518,rot:180});
   Object.assign(old.furniture.find(f=>f.id==='bed-b-radiator'),{cy:11350.5});
   old.furniture[0].cx+=222;old.bedroomBMainOn=false;
-  const saved=app(old)('state');assert.equal(saved.planRevision,18);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.furniture.length,old.furniture.length);
+  const saved=app(old)('state');assert.equal(saved.planRevision,19);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.furniture.length,old.furniture.length);
   for(const id of ['bed-b-entry-switch','fmw3bccbc114','bed-b-radiator'])assert.deepEqual(saved.furniture.find(f=>f.id===id),doc.state.furniture.find(f=>f.id===id));
   assert.deepEqual(app(saved)('state'),saved);
   saved.furniture.find(f=>f.id==='fmw3bccbc114').cx-=50;assert.deepEqual(app(saved)('state'),saved);
