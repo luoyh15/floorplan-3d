@@ -8822,7 +8822,7 @@ function measuredDimensionAnnotations(plan,furniture,annotations=plan.annotation
     }
     return [a];
   });
-  return [...layoutBedroomBDimensions(plan,furniture,measured.filter(a=>!a.id?.startsWith('pass-b-'))),...measuredCorridorBDimensions(plan)];
+  return [...layoutBedroomBDimensions(plan,furniture,measured.filter(a=>!a.id?.startsWith('pass-b-') && !a.id?.startsWith('bed-a-'))),...measuredCorridorBDimensions(plan),...measuredBedroomADimensions(plan,furniture)];
 }
 {
   const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
@@ -9137,6 +9137,85 @@ function measuredCorridorBDimensions(plan){
   plan.revision=12;doc.state.planRevision=12;
 }
 
+// 卧室A实测以门洞、衣柜外沿和柱体的角点定位；未实测弧段为拟合示意。
+function bedroomACircle(a,b,c){
+  const [x1,y1]=a,[x2,y2]=b,[x3,y3]=c,d=2*(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2)),q=(x,y)=>x*x+y*y;
+  const cx=(q(x1,y1)*(y2-y3)+q(x2,y2)*(y3-y1)+q(x3,y3)*(y1-y2))/d,cy=(q(x1,y1)*(x3-x2)+q(x2,y2)*(x1-x3)+q(x3,y3)*(x2-x1))/d;
+  return {cx,cy,r:Math.hypot(x1-cx,y1-cy)};
+}
+function bedroomACircleY(c,x){return c.cy+Math.sqrt(Math.max(0,c.r*c.r-(x-c.cx)*(x-c.cx)));}
+function bedroomACircleSlope(c,x){return -(x-c.cx)/Math.sqrt(c.r*c.r-(x-c.cx)*(x-c.cx));}
+function bedroomACurveOffset(points,distance){
+  const normals=points.slice(1).map((q,i)=>{const p=points[i],dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy);return [-dy/len,dx/len];});
+  return points.map((p,i)=>{
+    if(i===0 || i===points.length-1){const n=normals[i===0?0:i-1];return [p[0]+n[0]*distance,p[1]+n[1]*distance];}
+    const a=normals[i-1],b=normals[i],den=1+a[0]*b[0]+a[1]*b[1];return [p[0]+(a[0]+b[0])*distance/den,p[1]+(a[1]+b[1])*distance/den];
+  });
+}
+function bedroomACurveInnerY(plan,x){
+  const values=plan.windows.filter(w=>w.id?.startsWith('W13_SOUTH_CURVED_')).flatMap(w=>{
+    const dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],len=Math.hypot(dx,dy),ax=w.a[0]+dy/len*w.t/2,ay=w.a[1]-dx/len*w.t/2,bx=w.b[0]+dy/len*w.t/2;
+    return x>=Math.min(ax,bx)-.001 && x<=Math.max(ax,bx)+.001 ? [ay+(x-ax)*dy/dx] : [];
+  });
+  return values.length?Math.min(...values):null;
+}
+function upgradeMeasuredBedroomAState(s,plan){
+  for(const move of plan.bedroomASpec.furnitureMoves){const f=s.furniture.find(f=>f.id===move.id);if(f && ['cx','cy','rot'].every(k=>f[k]===move.before[k])) Object.assign(f,move.after);}
+}
+function measuredBedroomADimensions(plan,furniture){
+  if(!plan.bedroomASpec) return [];
+  const spec=plan.bedroomASpec,door=plan.doors.find(d=>d.name==='卧室A门'),left=door.rect[2],post=plan.walls[48],pillar=plan.walls[50],pillarEnd=plan.walls[52][3],right=plan.walls[49][0],wardrobe=furniture.find(f=>f.id==='fmw3b6z61111');
+  const dim=(id,a,b,label,labelAt)=>({id,type:'dimension',a,b,label:label+Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])),labelAt,labelRotation:a[0]===b[0]?-90:0,dashed:a[0]===b[0],fontSize:70});
+  const dimensions=[
+    dim('bed-a-door-thickness',[door.rect[0],11100],[left,11100],'门洞墙厚 ',[(door.rect[0]+left)/2,11015]),
+    dim('bed-a-entry-width',[left,10900],[post[0],10900],'入口长 ',[(left+post[0])/2,10815]),
+    dim('bed-a-entry-depth',[post[0]-130,spec.entryTop],[post[0]-130,post[3]],'入口深 ',[post[0]-210,(spec.entryTop+post[3])/2]),
+    dim('bed-a-short-wall',[left+160,door.rect[3]],[left+160,bedroomACurveInnerY(plan,left)],'门侧短墙 ',[left+80,(door.rect[3]+bedroomACurveInnerY(plan,left))/2]),
+    dim('bed-a-pillar-length',[pillar[0]-150,pillar[1]],[pillar[0]-150,pillarEnd],'柱长 ',[pillar[0]-230,(pillar[1]+pillarEnd)/2]),
+    dim('bed-a-pillar-thickness',[pillar[0],pillarEnd+180],[right,pillarEnd+180],'突出 ',[(pillar[0]+right)/2,pillarEnd+95]),
+    dim('bed-a-pillar-left-window',[pillar[0],pillarEnd],[pillar[0],bedroomACurveInnerY(plan,pillar[0])],'柱左到窗 ',[pillar[0]-80,(pillarEnd+bedroomACurveInnerY(plan,pillar[0]))/2]),
+    dim('bed-a-pillar-right-window',[right,pillarEnd],[right,bedroomACurveInnerY(plan,right)],'柱右到窗 ',[right-80,(pillarEnd+bedroomACurveInnerY(plan,right))/2])
+  ];
+  if(wardrobe){const a=wardrobe.rot*Math.PI/180,front=wardrobe.cy+(Math.abs(Math.sin(a))*wardrobe.w+Math.abs(Math.cos(a))*wardrobe.d)/2;dimensions.push(dim('bed-a-wardrobe-pillar',[right-150,front],[right-150,pillar[1]],'柜到柱 ',[right-230,(front+pillar[1])/2]));}
+  return dimensions;
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),door=plan.doors.find(d=>d.name==='卧室A门');
+  const wardrobe=doc.state.furniture.find(f=>f.id==='fmw3b6z61111'),closetFront=wardrobe.cy+wardrobe.d/2;
+  const left=door.rect[0]+200,right=plan.walls[49][0],entryTop=10668,entryRight=left+1200,entryBottom=entryTop+600;
+  const pillarLeft=right-630,pillarTop=closetFront+1900,pillarBottom=pillarTop+1500;
+  const measuredPoints=[[left,door.rect[3]+3600],[pillarLeft,pillarBottom+1200],[right,pillarBottom+1250]],circle=bedroomACircle(...measuredPoints);
+  const balconyLeft=16149,balconyRight=20454,oldBalCurve=bedroomACircle([16149,16207.67068],[18301.5,16492.53463],[20454,16609.10215]);
+  const delta=bedroomACircleY(circle,balconyLeft)-bedroomACircleY(oldBalCurve,balconyLeft),slopeDelta=bedroomACircleSlope(circle,balconyLeft)-bedroomACircleSlope(oldBalCurve,balconyLeft),span=balconyRight-balconyLeft;
+  const curveY=x=>{if(x<=balconyLeft) return bedroomACircleY(circle,x);const t=Math.max(0,Math.min(1,(x-balconyLeft)/span));return bedroomACircleY(oldBalCurve,x)+delta*(2*t*t*t-3*t*t+1)+span*slopeDelta*(t*t*t-2*t*t+t);};
+  const xs=[left,12800,13200,13600,14000,14400,14800,pillarLeft,right,balconyLeft,16600,17100,17600,18100,18600,19100,19600,20100,balconyRight,20603];
+  const inner=xs.map(x=>[x,curveY(x)]),centers=bedroomACurveOffset(inner,105),outer=bedroomACurveOffset(inner,210);
+  const template=plan.windows.find(w=>w.id==='W13_SOUTH_CURVED_01');plan.windows=plan.windows.filter(w=>!w.id?.startsWith('W13_SOUTH_CURVED_'));
+  for(let i=1;i<centers.length;i++)plan.windows.push({...copyData(template),id:'W13_SOUTH_CURVED_'+String(i).padStart(2,'0'),a:[...centers[i-1]],b:[...centers[i]],sill:inner[i-1][0]<right?.45:.15});
+  const beforeDoorCenter=door.h[0];door.rect[2]=left;door.h[0]=(door.rect[0]+left)/2;
+  plan.walls[44][2]=left;plan.walls[45][2]=left;plan.walls[45][5]=plan.walls[45][5].map(([x,y])=>[x===12390?left:x,y]);
+  plan.walls[46][2]=left;plan.walls[46][3]=outer[0][1];
+  plan.walls[48]=[entryRight,10584,13818,entryBottom,'n'];
+  plan.walls[49][3]=pillarTop;
+  plan.walls[50]=[pillarLeft,pillarTop,16086,pillarTop+189,'u'];
+  plan.walls[51]=[pillarLeft,pillarTop+189,16086,pillarBottom-189,'u'];
+  plan.walls[52]=[pillarLeft,pillarBottom-189,16149,pillarBottom,'u'];
+  const outerEnd=outer[xs.indexOf(balconyLeft)];plan.walls[53]=[right,pillarBottom,16149,outerEnd[1],'n'];
+  const bedroomCurve=inner.filter(([x])=>x<=right).reverse();
+  room('BED_A').poly=[[left,entryTop],[entryRight,entryTop],[entryRight,entryBottom],[13818,entryBottom],[13818,entryTop],[right,entryTop],[right,pillarTop],[pillarLeft,pillarTop],[pillarLeft,pillarBottom],[right,pillarBottom],...bedroomCurve,[left,door.rect[3]],[door.h[0],door.rect[3]],[door.h[0],door.rect[1]],[left,door.rect[1]]];
+  room('BED_A').at=[14070,14100];
+  room('PASS_B').poly=room('PASS_B').poly.map(([x,y])=>[x===beforeDoorCenter?door.h[0]:x,y]);
+  room('BAL_A').poly=[[16149,14721],[20118,14721],[20118,14763],[20454,14763],...inner.filter(([x])=>x>=16149 && x<=20454).reverse()];
+  const living=room('LIVING');living.poly=living.poly.flatMap(([x,y])=>{if(x===16149 && y===14574) return [[16149,pillarBottom-189],[16086,pillarBottom-189]];if((x===15498 && (y===14574 || y===13629)) || (x===16086 && y===13629))return [];return [[x,y]];});
+  const desk=doc.state.furniture.find(f=>f.id==='fmw3b99fe112'),deskX=right-desk.w/2,deskY=curveY(right-desk.w)-100-desk.d/2;
+  plan.bedroomASpec={entryTop,entryWidth:1200,entryDepth:600,doorThickness:200,shortWall:3600,wardrobeToPillar:1900,pillarLength:1500,pillarProjection:630,pillarLeftWindowClearance:1200,pillarRightWindowClearance:1250,measurementReference:'door-opening-edge-and-inner-window-face',curveMeasuredPoints:measuredPoints,curveFit:'circle-through-three-measured-inner-face-points',unmeasuredBalconyConnection:'smooth-estimate',pillarStructure:'unverified',
+    furnitureMoves:[{id:'source-furniture-03',before:{cx:14898,cy:12675,rot:90},after:{cx:14898,cy:pillarTop-765-100,rot:90}},{id:'fmw3b99fe112',before:{cx:15645,cy:15313,rot:90},after:{cx:deskX,cy:deskY,rot:180}}]};
+  upgradeMeasuredBedroomAState(plan,plan);upgradeMeasuredBedroomAState(doc.state,plan);
+  plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
+  plan.notes.push({zh:'卧室A实测：门洞处墙厚200毫米，入口小矩形左右长1200、上下深600毫米；靠卧室B的短墙从门洞靠窗边缘到窗内侧3600毫米。衣柜外沿到柱体1900毫米，柱体沿墙1500、向室内突出630毫米；柱体靠窗端左右角朝窗方向的净距分别1200、1250毫米。弧窗内侧通过三个测点拟合，尚未实测的阳台侧弧段平滑衔接作示意；柱体结构属性未确认。保留床和书桌的原示意尺寸，位置避开新校准柱体、书桌转向窗边，后续可按家具实测继续校准。',en:'Bedroom A measurements: 200 mm door-wall thickness, 1200 by 600 mm entry nook, and 3600 mm from the window-side door-opening edge to the inner curved window along the short wall. Wardrobe-to-pillar clearance is 1900 mm. The pillar extends 1500 mm along the wall and projects 630 mm into the room, leaving 1200 and 1250 mm at its window-side left and right corners. The inner window curve fits three measured points; the unmeasured balcony continuation remains a smooth estimate. Furniture retains its illustrative dimensions and moves to clear the corrected pillar and glazing.'});
+  plan.revision=13;doc.state.planRevision=13;
+}
+
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
 const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
@@ -9252,6 +9331,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<10){joinBedroomBPanels(s);upgradeBedroomBSwitchClicks(s,activePlan);}
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<11) upgradeBedroomBWindowCorner(s,activePlan);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<12) upgradeMeasuredCorridorBState(s,activePlan);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<13) upgradeMeasuredBedroomAState(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];

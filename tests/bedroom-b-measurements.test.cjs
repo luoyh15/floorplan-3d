@@ -46,7 +46,7 @@ test('revision 3 saves receive measured bedroom placement while preserving custo
   for(const f of expected){if(f.type==='nightstand'){f.w=550;f.d=400;}if(old[f.id]){const latest=doc.state.furniture.find(n=>n.id===f.id);f.cx=latest.cx;f.cy=latest.cy;}}
   const updated=reopen(saved);
   assert.deepEqual(updated.furniture,expected);assert.deepEqual(updated.demolished,saved.demolished);
-  assert.equal(updated.planRevision,12);assert.deepEqual(reopen(updated),updated);
+  assert.equal(updated.planRevision,13);assert.deepEqual(reopen(updated),updated);
   saved.furniture.find(f=>f.id==='source-furniture-02').cx=8750;
   const custom=reopen(saved);
   // 本次明确指定床到墙 750 mm，因此升级时校准床位；其他家具编辑仍保留。

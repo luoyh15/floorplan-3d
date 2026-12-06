@@ -1,0 +1,48 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=process.env.FLOORPLAN_TEST_ROOT || path.join(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),doc=JSON.parse(fs.readFileSync(path.join(root,'floorplans/demolition-preview.json')));
+function app(saved){const data=new Map([['huxing-active-plan-v1',doc.plan.id]]);if(saved)data.set('huxing-design-'+doc.plan.id+'-v1',JSON.stringify(saved));const ctx=vm.createContext({setTimeout,clearTimeout,matchMedia:()=>({matches:false}),window:{},document:{querySelector:()=>({})},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)}});const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(script.slice(0,script.indexOf('/* ======================= 颜色')),ctx);return expression=>JSON.parse(vm.runInContext('JSON.stringify('+expression+')',ctx));}
+function bounds(f){const a=f.rot*Math.PI/180,x=(Math.abs(Math.cos(a))*f.w+Math.abs(Math.sin(a))*f.d)/2,y=(Math.abs(Math.sin(a))*f.w+Math.abs(Math.cos(a))*f.d)/2;return [f.cx-x,f.cy-y,f.cx+x,f.cy+y];}
+function overlap(a,b){return Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));}
+function clippedArea(poly,rect){let points=poly;for(const [axis,bound,sign] of [[0,rect[0],1],[0,rect[2],-1],[1,rect[1],1],[1,rect[3],-1]]){const out=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],insideA=(a[axis]-bound)*sign>=0,insideB=(b[axis]-bound)*sign>=0;if(insideA)out.push(a);if(insideA!==insideB){const t=(bound-a[axis])/(b[axis]-a[axis]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);}}points=out;}return Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p[0]*q[1]-q[0]*p[1];},0)/2);}
+test('bedroom A door wall, entry nook and solid pillar match all supplied straight measurements',()=>{
+  const p=doc.plan,door=p.doors.find(d=>d.name==='卧室A门'),wardrobe=doc.state.furniture.find(f=>f.id==='fmw3b6z61111'),pillarTop=p.walls[50][1],pillarBottom=p.walls[52][3];
+  assert.equal(door.rect[2]-door.rect[0],200);assert.equal(door.len,798);
+  assert.equal(p.walls[48][0]-door.rect[2],1200);assert.equal(p.walls[48][3]-p.bedroomASpec.entryTop,600);
+  assert.equal(pillarTop-bounds(wardrobe)[3],1900);assert.equal(pillarBottom-pillarTop,1500);assert.equal(p.walls[49][0]-p.walls[50][0],630);
+  assert.equal(p.walls[50][3],p.walls[51][1]);assert.equal(p.walls[51][3],p.walls[52][1]);
+  for(const i of [50,51,52])assert.equal(p.walls[i][4],'u');
+  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),13);
+});
+test('actual window-wall inner faces meet the 3600, 1200 and 1250 mm clearances and adjoining glazing has no gaps',()=>{
+  const p=doc.plan,door=p.doors.find(d=>d.name==='卧室A门'),run=app();
+  const polys=run("activePlan.windows.filter(w=>w.id.startsWith('W13_SOUTH_CURVED_')).map(w=>segmentPoly(w.a,w.b,w.t))");
+  const innerAt=x=>Math.min(...polys.flatMap(poly=>{const [a,b]=[poly[3],poly[2]];return x>=Math.min(a[0],b[0])-.001 && x<=Math.max(a[0],b[0])+.001?[a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0])]:[];}));
+  for(const [x,from,gap] of [[door.rect[2],door.rect[3],3600],[p.walls[50][0],p.walls[52][3],1200],[p.walls[49][0],p.walls[52][3],1250]])assert.ok(Math.abs(innerAt(x)-from-gap)<.001,`${x}: ${innerAt(x)-from}`);
+  const windows=p.windows.filter(w=>w.id.startsWith('W13_SOUTH_CURVED_'));
+  for(let i=1;i<windows.length;i++)assert.deepEqual(windows[i-1].b,windows[i].a);
+  assert.equal(p.bedroomASpec.unmeasuredBalconyConnection,'smooth-estimate');
+});
+test('corrected pillar does not occupy bedroom/living floors and provisional bed and desk clear both pillar and inner glazing',()=>{
+  const p=doc.plan,run=app();
+  for(const i of [50,51,52])for(const id of ['BED_A','LIVING','BAL_A'])assert.ok(clippedArea(p.rooms.find(r=>r.id===id).poly,p.walls[i])<.01,id+' overlaps pillar '+i);
+  for(const id of ['source-furniture-03','fmw3b99fe112']){const f=doc.state.furniture.find(f=>f.id===id),b=bounds(f);for(const i of [49,50,51,52,53])assert.ok(overlap(b,p.walls[i])<.01,id+' overlaps wall '+i);
+    for(const x of [b[0],b[2]]){const edge=run(`bedroomACurveInnerY(activePlan,${x})`);assert.ok(b[3]<edge,id+' crosses glazing');}
+  }
+});
+test('new dimensions follow edited wardrobe and actual glazing rather than retaining saved measurement labels',()=>{
+  const run=app();run("state.furniture.find(f=>f.id==='fmw3b6z61111').cy+=50");
+  assert.equal(run("measuredDimensionAnnotations(activePlan,state.furniture).find(a=>a.id==='bed-a-wardrobe-pillar').label"),'柜到柱 1850');
+  run("(activePlan.windows.filter(w=>w.id.startsWith('W13_SOUTH_CURVED_')).forEach(w=>{w.a[1]+=20;w.b[1]+=20;}),true)");
+  assert.equal(run("measuredDimensionAnnotations(activePlan,state.furniture).find(a=>a.id==='bed-a-short-wall').label"),'门侧短墙 3620');
+});
+test('revision 12 saves update default bedroom A furniture once while retaining custom poses, heights and light controls',()=>{
+  const old=structuredClone(doc.state);old.planRevision=12;old.bedroomBMainOn=false;
+  for(const move of doc.plan.bedroomASpec.furnitureMoves)Object.assign(old.furniture.find(f=>f.id===move.id),move.before,{scanHeight:777});
+  const saved=app(old)('state');assert.equal(saved.planRevision,13);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture.length,old.furniture.length);
+  for(const move of doc.plan.bedroomASpec.furnitureMoves){const f=saved.furniture.find(f=>f.id===move.id);for(const k of ['cx','cy','rot'])assert.equal(f[k],move.after[k]);assert.equal(f.scanHeight,777);}
+  assert.deepEqual(app(saved)('state'),saved);
+  old.furniture.find(f=>f.id==='source-furniture-03').cy+=50;
+  assert.equal(app(old)("state.furniture.find(f=>f.id==='source-furniture-03').cy"),old.furniture.find(f=>f.id==='source-furniture-03').cy);
+});

@@ -7,9 +7,9 @@ const nodes=new Map();
 const ctx=vm.createContext({setTimeout,clearTimeout,matchMedia:()=>({matches:false}),window:{},document:{querySelector:k=>{if(!nodes.has(k))nodes.set(k,{});return nodes.get(k);}},localStorage:{getItem:()=>null,setItem(){},removeItem(){}}});
 vm.runInContext(classic.slice(0,classic.indexOf('/* ======================= 颜色')),ctx);
 function labels(furniture){ctx.fixture=structuredClone({plan:doc.plan,furniture});return JSON.parse(vm.runInContext('JSON.stringify(measuredDimensionAnnotations(fixture.plan,fixture.furniture))',ctx));}
-test('all seventeen model dimension labels match their geometric endpoints',()=>{
+test('all twenty-six model dimension labels match their geometric endpoints',()=>{
   const dimensions=labels(doc.state.furniture).filter(a=>a.type==='dimension');
-  assert.equal(dimensions.length,17);
+  assert.equal(dimensions.length,26);
   for(const a of dimensions){const value=Number(a.label.match(/[\d.]+$/)[0]);assert.ok(Math.abs(Math.hypot(a.a[0]-a.b[0],a.a[1]-a.b[1])-value)<.01,a.id);}
   const bed=doc.state.furniture.find(f=>f.id==='source-furniture-02'),win=doc.plan.windows.find(w=>w.id==='W11_BED_B_SOUTH');
   const head=bed.cy-bed.d/2,foot=bed.cy+bed.d/2,wallInside=win.a[1]-win.t/2;
@@ -52,7 +52,7 @@ const rendering=html.slice(html.indexOf('function dimensionBaselineSegments('),h
 vm.runInContext(html.match(/^const esc = .+$/m)[0],ctx);
 vm.runInContext(rendering,ctx);
 test('all bedroom B rulers and labels lie inside its room polygon, with horizontal solid and vertical dashed lines',()=>{
-  const a=labels(doc.state.furniture).filter(a=>!a.id?.startsWith('pass-b-')),poly=doc.plan.rooms.find(r=>r.id==='BED_B').poly;
+  const a=labels(doc.state.furniture).filter(a=>!a.id?.startsWith('pass-b-') && !a.id?.startsWith('bed-a-')),poly=doc.plan.rooms.find(r=>r.id==='BED_B').poly;
   function inside([x,y]){let result=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
     const [x0,y0]=poly[j],[x1,y1]=poly[i];
     if(Math.abs((x-x0)*(y1-y0)-(y-y0)*(x1-x0))<.01 && x>=Math.min(x0,x1) && x<=Math.max(x0,x1) && y>=Math.min(y0,y1) && y<=Math.max(y0,y1))return true;
