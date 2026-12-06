@@ -16,8 +16,8 @@ test('bedroom B clear dimensions are measured from wall faces, with 1100 mm in f
   const {plan,state}=doc,[,north,,]=plan.walls[40],left=plan.walls[30][2],right=plan.walls[42][0],top=plan.walls[40][3],bottom=plan.walls[31][1];
   assert.equal(right-left,3500);assert.equal(bottom-top,3250);
   assert.equal(plan.walls[30][2]-plan.walls[30][0],252);
-  assert.equal(plan.walls[40][3]-north,210);
-  assert.equal(plan.walls[42][2]-plan.walls[42][0],170);
+  assert.equal(plan.walls[40][3]-north,200);
+  assert.equal(plan.walls[42][2]-plan.walls[42][0],200);
   const wardrobe=state.furniture.find(f=>f.id==='fmw3b6q15110');
   assert.equal(wardrobe.rot,90);assert.equal(wardrobe.cx-wardrobe.d/2-right,1100);
   assert.equal(wardrobe.cx+wardrobe.d/2,plan.walls[45][0]);
@@ -28,7 +28,7 @@ test('bedroom B clear dimensions are measured from wall faces, with 1100 mm in f
   }
   const items=state.furniture.filter(f=>['source-furniture-02','source-furniture-06','source-furniture-07'].includes(f.id)).sort((a,b)=>a.cx-b.cx);
   for(let i=1;i<items.length;i++) assert.ok(items[i-1].cx+items[i-1].w/2<=items[i].cx-items[i].w/2);
-  assert.equal(plan.doors.find(d=>d.name==='卧室B门').len,756);
+  assert.equal(plan.doors.find(d=>d.name==='卧室B门').len,900);
   assert.equal(plan.windows.find(w=>w.id==='W11_BED_B_SOUTH').a[1],bottom+126);
   assert.equal(state.furniture.filter(f=>f.type==='nightstand').length,4);
   for(const source of [plan,state]) for(const f of source.furniture.filter(f=>f.type==='nightstand')) assert.deepEqual([f.w,f.d],[550,400]);
@@ -46,7 +46,7 @@ test('revision 3 saves receive measured bedroom placement while preserving custo
   for(const f of expected){if(f.type==='nightstand'){f.w=550;f.d=400;}if(old[f.id]){const latest=doc.state.furniture.find(n=>n.id===f.id);f.cx=latest.cx;f.cy=latest.cy;}}
   const updated=reopen(saved);
   assert.deepEqual(updated.furniture,expected);assert.deepEqual(updated.demolished,saved.demolished);
-  assert.equal(updated.planRevision,16);assert.deepEqual(reopen(updated),updated);
+  assert.equal(updated.planRevision,17);assert.deepEqual(reopen(updated),updated);
   saved.furniture.find(f=>f.id==='source-furniture-02').cx=8750;
   const custom=reopen(saved);
   // 本次明确指定床到墙 750 mm，因此升级时校准床位；其他家具编辑仍保留。

@@ -8,15 +8,15 @@ function clippedArea(poly,rect){let points=poly;for(const [axis,bound,sign] of [
 test('corridor B real wall faces and door-opening edges match all five supplied measurements',()=>{
   const p=doc.plan,door=p.doors.find(d=>d.name==='卧室B门'),spec=p.corridorBSpec;
   assert.equal(p.walls[44][0]-p.walls[41][2],1560);assert.equal(p.walls[43][1]-p.walls[39][3],2000);
-  assert.equal(p.walls[41][2]-p.walls[42][0],170);
+  assert.equal(p.walls[41][2]-p.walls[42][0],200);
   assert.equal(door.rect[3]-p.walls[40][3],1100);assert.equal(door.rect[1]-p.walls[41][1],1270);
   assert.equal(spec.dimensionReference,'inner-wall-face');assert.equal(spec.wallLengthReference,'door-opening-edge');
-  const labels=p.annotations.filter(a=>a.id.startsWith('pass-b-'));assert.equal(labels.length,5);
+  const labels=p.annotations.filter(a=>a.id.startsWith('pass-b-'));assert.equal(labels.length,6);
   for(const a of labels)assert.equal(Math.round(Math.hypot(a.b[0]-a.a[0],a.b[1]-a.a[1])),Number(a.label.match(/\d+$/)[0]));
-  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),16);
+  const run=app();assert.equal(run('validPlan(activePlan)'),true);assert.equal(run('state.planRevision'),17);
 });
-test('all five corridor door openings remain clear of the connected wall bodies and retain their original clear widths',()=>{
-  const widths={'卧室B门':756,'卧室C门':819,'卫生间A门':819,'过道B—餐厅门':777,'卧室A门':798};
+test('all five corridor door openings remain clear of the connected wall bodies and use the unified 900 mm clear width',()=>{
+  const widths={'卧室B门':900,'卧室C门':900,'卫生间A门':900,'过道B—餐厅门':900,'卧室A门':900};
   for(const door of doc.plan.doors.filter(d=>widths[d.name])){assert.equal(door.len,widths[door.name]);for(const index of [38,39,40,41,42,43,44,45,47])assert.ok(clippedArea(polygon(doc.plan.walls[index]),door.rect)<.01,door.name+' overlaps wall '+index);}
 });
 test('corridor floor and its door recesses do not extend into the adjusted wall bodies',()=>{
@@ -36,7 +36,7 @@ test('revision 11 saves move only default attached objects and preserve personal
   Object.assign(old.furniture.find(f=>f.id==='fmw3bccbc114'),{cx:11828,cy:11518});
   Object.assign(old.furniture.find(f=>f.id==='bed-b-radiator'),{cy:11350.5});
   old.furniture[0].cx+=222;old.bedroomBMainOn=false;
-  const saved=app(old)('state');assert.equal(saved.planRevision,16);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.furniture.length,old.furniture.length);
+  const saved=app(old)('state');assert.equal(saved.planRevision,17);assert.equal(saved.bedroomBMainOn,false);assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.furniture.length,old.furniture.length);
   for(const id of ['bed-b-entry-switch','fmw3bccbc114','bed-b-radiator'])assert.deepEqual(saved.furniture.find(f=>f.id===id),doc.state.furniture.find(f=>f.id===id));
   assert.deepEqual(app(saved)('state'),saved);
   saved.furniture.find(f=>f.id==='fmw3bccbc114').cx-=50;assert.deepEqual(app(saved)('state'),saved);
