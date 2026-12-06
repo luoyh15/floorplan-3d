@@ -69,7 +69,10 @@ test('all bedroom B rulers and labels lie inside its room polygon, with horizont
     const group=svg.match(new RegExp('<g class="layout-dimension" data-dimension="'+d.id+'">([\\s\\S]*?)</g>'))[1];
     const lines=group.match(/<line [^>]+>/g);
     assert.ok(lines.length>0);
-    for(const line of lines)assert.equal(line.includes('stroke-dasharray="5 3"'),d.a[0]===d.b[0],d.id);
+    const color=d.a[0]===d.b[0]?'#b45309':'#2563a6';
+    for(const line of lines){assert.equal(line.includes('stroke-dasharray="5 3"'),d.a[0]===d.b[0],d.id);assert.ok(line.includes(`stroke="${color}"`),d.id);}
+    assert.ok(group.match(/<path [^>]+>/)[0].includes(`stroke="${color}"`),d.id+' ticks');
+    assert.ok(group.match(/<text [^>]+>/)[0].includes(`fill="${color}"`),d.id+' label');
   }
 });
 test('vertical rulers leave visible gaps at horizontal ruler crossings without changing measured endpoints',()=>{
