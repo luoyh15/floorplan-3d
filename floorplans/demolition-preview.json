@@ -7,7 +7,7 @@
     "nameEn": "My home · demolition preview",
     "summary": "三室两厅三卫＋储藏间 · 尺寸待校准",
     "summaryEn": "3BR 2LR 3BA + storage · scale unverified",
-    "ceilingHeight": 3.3,
+    "ceilingHeight": 2.8,
     "center": [
       10542,
       8400
@@ -2894,13 +2894,17 @@
         "electricalPoint": true,
         "heightReference": "top",
         "requestedMountHeight": 850,
-        "requestedCenterHeight": 807
+        "requestedCenterHeight": 807,
+        "switchStates": [
+          true,
+          false
+        ]
       },
       {
         "id": "bed-b-left-socket-1",
         "type": "bedSocket",
-        "name": "左床头插座1",
-        "cx": 7734,
+        "name": "左床头五孔插座1",
+        "cx": 7764,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -2912,13 +2916,15 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-left-socket-2",
         "type": "bedSocket",
-        "name": "左床头插座2",
-        "cx": 7618,
+        "name": "左床头五孔插座2",
+        "cx": 7678,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -2930,7 +2936,9 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-left-reading",
@@ -2965,13 +2973,17 @@
         "electricalPoint": true,
         "heightReference": "top",
         "requestedMountHeight": 850,
-        "requestedCenterHeight": 807
+        "requestedCenterHeight": 807,
+        "switchStates": [
+          true,
+          false
+        ]
       },
       {
         "id": "bed-b-right-socket-1",
         "type": "bedSocket",
-        "name": "右床头插座1",
-        "cx": 10052,
+        "name": "右床头五孔插座1",
+        "cx": 10022,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -2983,13 +2995,15 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-right-socket-2",
         "type": "bedSocket",
-        "name": "右床头插座2",
-        "cx": 10168,
+        "name": "右床头五孔插座2",
+        "cx": 10108,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -3001,7 +3015,9 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-right-reading",
@@ -3037,7 +3053,10 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "heightProvisional": false
+        "heightProvisional": false,
+        "switchStates": [
+          true
+        ]
       }
     ],
     "unverified": false,
@@ -3125,9 +3144,13 @@
       {
         "zh": "卧室B两侧床头：各一组双开开关和两个插座，上沿齐平距地850毫米；开关靠床边缘距床架侧边100毫米，插座向远离床的一侧排列。两盏阅读灯分别正对床头柜中心，上沿高1600毫米。主灯由门外右手墙、左右床头三处控制；每侧双开另一键仅控制本侧阅读灯。门外指站在走廊面向房门时右手墙；门外开关上沿距地1300毫米；器件外形尺寸为暂定示意。",
         "en": "Each bedside has a two-gang switch and two unswitched sockets, with upper edges 850 mm above the finished floor. The switch edge is 100 mm from the bed side; sockets extend away from the bed. Reading lights are aligned above the nightstands with upper edges at 1600 mm. The main light is controlled at the outside entrance and both bedsides; each reading light has independent bedside control. The entrance switch is on the right-hand wall when facing the bedroom from outside. Its upper edge is 1300 mm above the finished floor. Product envelopes are provisional."
+      },
+      {
+        "zh": "层高按用户确认改为2800毫米。左右床头开关与两个插座面板上沿均距地850毫米，三个面板边缘紧接、无间隙，四个插座均为五孔；三维开关可直接点按，按键状态与灯光同步；开关靠床边缘距床100毫米、阅读灯上沿1600毫米及门外开关上沿1300毫米保持不变。",
+        "en": "Ceiling height confirmed at 2800 mm. Each bedside switch and two sockets share an 850 mm upper edge and touch edge-to-edge with no gaps. Switch-to-bed edge clearance remains 100 mm; reading-light upper edges remain at 1600 mm and the outside switch upper edge at 1300 mm."
       }
     ],
-    "revision": 9,
+    "revision": 10,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -3445,12 +3468,16 @@
         "source": "existing-room-ceiling-light"
       },
       "doorSwitchLocation": "outside-entry-facing-door-right",
-      "socketSupply": "always-on"
+      "socketSupply": "always-on",
+      "panelGap": 0,
+      "panelArrangement": "edge-touching",
+      "socketKind": "five-hole",
+      "directSwitchClick": true
     }
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 9,
+    "planRevision": 10,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -4263,13 +4290,17 @@
         "electricalPoint": true,
         "heightReference": "top",
         "requestedMountHeight": 850,
-        "requestedCenterHeight": 807
+        "requestedCenterHeight": 807,
+        "switchStates": [
+          true,
+          false
+        ]
       },
       {
         "id": "bed-b-left-socket-1",
         "type": "bedSocket",
-        "name": "左床头插座1",
-        "cx": 7734,
+        "name": "左床头五孔插座1",
+        "cx": 7764,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -4281,13 +4312,15 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-left-socket-2",
         "type": "bedSocket",
-        "name": "左床头插座2",
-        "cx": 7618,
+        "name": "左床头五孔插座2",
+        "cx": 7678,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -4299,7 +4332,9 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-left-reading",
@@ -4334,13 +4369,17 @@
         "electricalPoint": true,
         "heightReference": "top",
         "requestedMountHeight": 850,
-        "requestedCenterHeight": 807
+        "requestedCenterHeight": 807,
+        "switchStates": [
+          true,
+          false
+        ]
       },
       {
         "id": "bed-b-right-socket-1",
         "type": "bedSocket",
-        "name": "右床头插座1",
-        "cx": 10052,
+        "name": "右床头五孔插座1",
+        "cx": 10022,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -4352,13 +4391,15 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-right-socket-2",
         "type": "bedSocket",
-        "name": "右床头插座2",
-        "cx": 10168,
+        "name": "右床头五孔插座2",
+        "cx": 10108,
         "cy": 10800,
         "w": 86,
         "d": 12,
@@ -4370,7 +4411,9 @@
         "heightReference": "top",
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
-        "supply": "always-on"
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       },
       {
         "id": "bed-b-right-reading",
@@ -4406,7 +4449,10 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "heightProvisional": false
+        "heightProvisional": false,
+        "switchStates": [
+          true
+        ]
       }
     ],
     "rooms": {

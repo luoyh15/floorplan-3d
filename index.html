@@ -2501,7 +2501,7 @@ const MATS = {
 };
 // 家具库：[类型, 名称, 宽, 深, 颜色]
 const LIB = [
-  {cat:'床头电气',items:[['bedSwitch1','单开主灯开关',86,12,'#f5f3eb'],['bedSwitch2','双开床头开关',86,12,'#f5f3eb'],['bedSocket','床头插座',86,12,'#f5f3eb'],['bedReading','阅读灯',120,180,'#f5f3eb']]},
+  {cat:'床头电气',items:[['bedSwitch1','单开主灯开关',86,12,'#f5f3eb'],['bedSwitch2','双开床头开关',86,12,'#f5f3eb'],['bedSocket','床头五孔插座',86,12,'#f5f3eb'],['bedReading','阅读灯',120,180,'#f5f3eb']]},
   {cat:'卧室', items:[
     ['bed','双人床 1.8m',1800,2000,'#c9d6df'],['bed','双人床 1.5m',1500,2000,'#d8c7dc'],['bed','单人床',1200,2000,'#e8d5b5'],
     ['crib','婴儿床',1250,700,'#efe3d0'],['nightstand','床头柜',450,400,'#e8dccb'],['wardrobe','衣柜',2000,600,'#efe6d8'],
@@ -8952,7 +8952,7 @@ function upgradeBedroomB180(s){
 // 开关插座按面板上沿距地 850 mm，门外开关上沿 1300 mm；阅读灯上沿高1600 mm。
 function bedroomBElectricalFixtures(furniture){
   const bed=furniture.find(f=>f.id==='source-furniture-02');if(!bed) return [];
-  const fixtures=[],wallY=10794,panel=86,pitch=116;
+  const fixtures=[],wallY=10794,panel=86,pitch=86;
   const add=(id,type,name,cx,cy,w,d,h,level,rot=0,extra={})=>{
     const centerReference=false,bottom=level-h;
     fixtures.push({id,type,name,cx,cy,w,d,rot,color:'#f5f3eb',scanHeight:h,scanElevation:bottom,electricalPoint:true,heightReference:centerReference?'center':'top',requestedMountHeight:level,requestedCenterHeight:bottom+h/2,...extra});
@@ -8982,6 +8982,7 @@ function applyBedroomBSwitch(s,plan,id,key){
   const target=bedroomBSwitchTarget(plan,id,key);if(!target) return false;
   if(target==='main') s.bedroomBMainOn=!bedroomBTargetOn(s,target);
   else {const lamp=s.furniture.find(f=>f.id===target);if(!lamp || lamp.type!=='bedReading') return false;lamp.powered=!lamp.powered;}
+  syncBedroomBSwitchVisuals(s,plan);
   return true;
 }
 function toggleBedroomBControl(id,key){
@@ -8999,7 +9000,7 @@ function bedroomBElectricalPanel(id){
     return `<tr><td>${esc(f.name)}${f.heightProvisional?'（高度暂定）':''}</td><td>${centerReference?'中心':'上沿'} ${Math.round(level)} mm${gap!==null?` · 距床边 ${Math.round(gap)} mm`:''}</td></tr>`;
   }).join('');
   const switches=scheme.switches.filter(s=>!id || s.id===id).map(s=>`<div class="actions">${s.targets.map((target,key)=>`<button type="button" class="btn" data-bed-b-switch="${esc(s.id)}" data-bed-b-key="${key}">${esc(s.label)} · ${target==='main'?'主灯':target.includes('left')?'左阅读灯':'右阅读灯'}：${bedroomBTargetOn(state,target)?'开':'关'}</button>`).join('')}</div>`).join('');
-  return `<section><h3>卧室B灯控与点位</h3><p>主灯：门外、左右床头三处控制。阅读灯：左右独立。插座不受灯控开关影响。</p>${switches}<table><thead><tr><th>点位</th><th>高度基准 / 边缘定位</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">床头开关及插座上沿距地 85 cm；阅读灯上沿距地 160 cm；门外开关上沿距地 130 cm。产品外形为可调整示意。</p></section>`;
+  return `<section><h3>卧室B灯控与点位</h3><p>主灯：门外、左右床头三处控制。阅读灯：左右独立。插座不受灯控开关影响。</p><p class="muted">三维视图可直接点按开关键；双开左键控制主灯，右键控制本侧阅读灯。</p>${switches}<table><thead><tr><th>点位</th><th>高度基准 / 边缘定位</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">床头开关及插座上沿距地 85 cm；阅读灯上沿距地 160 cm；门外开关上沿距地 130 cm。产品外形为可调整示意。</p></section>`;
 }
 function bindBedroomBControls(){
   if(!activePlan.bedroomBElectrical) return;
@@ -9014,6 +9015,39 @@ function bindBedroomBControls(){
     mainFixture:{roomId:'BED_B',source:'existing-room-ceiling-light'},doorSwitchLocation:'outside-entry-facing-door-right',socketSupply:'always-on'};
   plan.notes.push({zh:'卧室B两侧床头：各一组双开开关和两个插座，上沿齐平距地850毫米；开关靠床边缘距床架侧边100毫米，插座向远离床的一侧排列。两盏阅读灯分别正对床头柜中心，上沿高1600毫米。主灯由门外右手墙、左右床头三处控制；每侧双开另一键仅控制本侧阅读灯。门外指站在走廊面向房门时右手墙；门外开关上沿距地1300毫米；器件外形尺寸为暂定示意。',en:'Each bedside has a two-gang switch and two unswitched sockets, with upper edges 850 mm above the finished floor. The switch edge is 100 mm from the bed side; sockets extend away from the bed. Reading lights are aligned above the nightstands with upper edges at 1600 mm. The main light is controlled at the outside entrance and both bedsides; each reading light has independent bedside control. The entrance switch is on the right-hand wall when facing the bedroom from outside. Its upper edge is 1300 mm above the finished floor. Product envelopes are provisional.'});
   plan.revision=9;doc.state.planRevision=9;
+}
+
+function syncBedroomBSwitchVisuals(s,plan){
+  for(const control of plan.bedroomBElectrical?.switches || []){
+    const f=s.furniture.find(f=>f.id===control.id);
+    if(f) f.switchStates=control.targets.map(target=>bedroomBTargetOn(s,target));
+  }
+}
+function upgradeBedroomBSwitchClicks(s,plan){
+  for(const f of s.furniture.filter(f=>f.type==='bedSocket')){
+    f.socketKind='five-hole';f.holeCount=5;f.name=f.name.replace('床头插座','床头五孔插座');
+  }
+  syncBedroomBSwitchVisuals(s,plan);
+}
+// 三个面板边缘相接，无预留缝；保持开关本身的位置与各器件上沿高度。
+function joinBedroomBPanels(s){
+  for(const [side,sign] of [['left',-1],['right',1]]){
+    const sw=s.furniture.find(f=>f.id==='bed-b-'+side+'-switch');if(!sw) continue;
+    let edge=sw.cx+sign*sw.w/2;
+    for(let i=1;i<=2;i++){
+      const socket=s.furniture.find(f=>f.id==='bed-b-'+side+'-socket-'+i);if(!socket) continue;
+      socket.cx=edge+sign*socket.w/2;edge=socket.cx+sign*socket.w/2;
+    }
+  }
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  plan.ceilingHeight=2.8;
+  joinBedroomBPanels(plan);joinBedroomBPanels(doc.state);
+  upgradeBedroomBSwitchClicks(plan,plan);upgradeBedroomBSwitchClicks(doc.state,plan);
+  Object.assign(plan.bedroomBElectrical,{panelGap:0,panelArrangement:'edge-touching',socketKind:'five-hole',directSwitchClick:true});
+  plan.notes.push({zh:'层高按用户确认改为2800毫米。左右床头开关与两个插座面板上沿均距地850毫米，三个面板边缘紧接、无间隙，四个插座均为五孔；三维开关可直接点按，按键状态与灯光同步；开关靠床边缘距床100毫米、阅读灯上沿1600毫米及门外开关上沿1300毫米保持不变。',en:'Ceiling height confirmed at 2800 mm. Each bedside switch and two sockets share an 850 mm upper edge and touch edge-to-edge with no gaps. Switch-to-bed edge clearance remains 100 mm; reading-light upper edges remain at 1600 mm and the outside switch upper edge at 1300 mm.'});
+  plan.revision=10;doc.state.planRevision=10;
 }
 
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
@@ -9128,6 +9162,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<6) upgradeBedroomBDoorRadiator(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<8) upgradeBedroomB180(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<9) upgradeBedroomBElectrical(s);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<10){joinBedroomBPanels(s);upgradeBedroomBSwitchClicks(s,activePlan);}
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -9328,10 +9363,10 @@ function furnSVG(t,w,d,c,options={}){
     case 'bedSwitch1': case 'bedSwitch2': {
       const n=t==='bedSwitch2'?2:1;
       let s=rc(x,y,w,d,c);
-      for(let i=1;i<n;i++) s+=ln(x+w*i/n,y,x+w*i/n,y+d);
+      for(let i=0;i<n;i++) s+=rc(x+w*i/n+3,y+1,w/n-6,d-2,options.switchStates?.[i]?'#88bba3':'#f5f3eb');
       return s;
     }
-    case 'bedSocket': return rc(x,y,w,d,c)+ln(x+w*.3,y,x+w*.3,y+d)+ln(x+w*.7,y,x+w*.7,y+d);
+    case 'bedSocket': return rc(x,y,w,d,c)+Array.from({length:5},(_,i)=>`<circle cx="${x+w*(i+1)/6}" cy="0" r="${Math.min(2,d/4)}" fill="#454944"/>`).join('');
     case 'bedReading': return rc(x,y,w,d,'#e2d6b9','rx="10"')+ec(0,d*.2,w*.35,d*.18,options.powered?'#ffe5a4':'#fbf8ef');
     case 'nightstand': return rc(x,y,w,d,c,'rx="30"') + `<circle r="${m*.24}" fill="#fff6dd" ${ST}/>` + `<circle r="${m*.08}" fill="${shade(c,.8)}" ${ST}/>`;
     case 'wardrobe': {
@@ -10618,12 +10653,13 @@ function init(){
     const tap = downAt && Math.hypot(e.clientX-downAt[0], e.clientY-downAt[1]) <= TAP;
     if (look?.id === e.pointerId){
       look = null;
-      if (tap){ const h = pick(e); if (h?.door && h.dist < 3.5) toggleDoor(h.door); }   // 漫游时点门开关
+      if (tap){ const h = pick(e); if(h?.bedSwitch && h.dist < 3.5) window.toggleBedroomBControl(h.bedSwitch.id,h.bedSwitch.key); else if (h?.door && h.dist < 3.5) toggleDoor(h.door); }   // 漫游时点门开关
       return;
     }
     if (anim || opt.mode !== 'orbit' || !tap) return;
     const h = pick(e);
-    if (h?.door) toggleDoor(h.door);
+    if(h?.bedSwitch){window.select({kind:'furn',id:h.bedSwitch.id});window.toggleBedroomBControl(h.bedSwitch.id,h.bedSwitch.key);}
+    else if (h?.door) toggleDoor(h.door);
     else if (h?.fid) window.select({kind:'furn', id:h.fid});
     else if (h?.room) window.select({kind:'room', id:h.room});
     else window.select(null);
@@ -10879,10 +10915,16 @@ function buildFurniture(f){
       const h=M(f.scanHeight || 86),plate=mat(c,{roughness:.35});
       g.add(rbox(w,h,d,plate,0,0,0,.004));
       if(f.type==='bedSocket'){
-        for(const [x,y] of [[-.02,h*.64],[.02,h*.64],[0,h*.35]]) g.add(box(.007,.016,.003,'#454944',x,y,d/2+.002));
+        for(const [x,y,angle] of [[-.016,h*.72,0],[.016,h*.72,0],[0,h*.49,0],[-.017,h*.26,-.55],[.017,h*.26,.55]]){
+          const hole=box(.005,.012,.003,'#454944',x,y,d/2+.002);hole.rotation.z=angle;hole.userData.socketHole=true;g.add(hole);
+        }
       }else{
         const n=f.type==='bedSwitch2'?2:1;
-        for(let i=0;i<n;i++) g.add(rbox(w/n-.008,h-.018,.004,mat('#faf9f3'),-w/2+w*(i+.5)/n,.009,d/2+.002,.002));
+        for(let i=0;i<n;i++){
+          const on=f.switchStates?.[i]===true;
+          const key=rbox(w/n-.008,h-.018,.004,mat(on?'#c6dfd2':'#faf9f3'),-w/2+w*(i+.5)/n,.009,d/2+.002,.002);
+          key.rotation.x=on?-.12:.12;key.userData.bedSwitchId=f.id;key.userData.bedSwitchKey=i;key.userData.pressed=on;g.add(key);
+        }
       }
       break;
     }
@@ -11650,6 +11692,7 @@ function pick(e){
     let o = h.object;
     if (!visibleMesh(o)) continue;
     if (o.material === glassMat) continue;
+    if(o.userData.bedSwitchId) return {bedSwitch:{id:o.userData.bedSwitchId,key:o.userData.bedSwitchKey},dist:h.distance};
     if (o.userData.door) return {door:o.userData.door, dist:h.distance};
     if (o.userData.room) return {room:o.userData.room};
     while (o && !o.userData.fid && o !== scene) o = o.parent;
@@ -11774,7 +11817,7 @@ function stepWalk(dt){
 addEventListener('keydown', e => {
   if (!active || e.target.matches('input,select,textarea')) return;
   keys[e.code] = true;
-  if (opt.mode === 'walk' && e.code === 'KeyE'){ const h = pick(); if (h?.door && h.dist < 2.5) toggleDoor(h.door); }
+  if (opt.mode === 'walk' && e.code === 'KeyE'){ const h = pick(); if(h?.bedSwitch && h.dist < 2.5) window.toggleBedroomBControl(h.bedSwitch.id,h.bedSwitch.key); else if (h?.door && h.dist < 2.5) toggleDoor(h.door); }
 });
 addEventListener('keyup', e => keys[e.code] = false);
 
@@ -11840,6 +11883,7 @@ window.View3D = {enter, exit, relang, resetPlan, sync:() => sync(), shot, ground
 </script>
 </body>
 </html>
+
 
 
 

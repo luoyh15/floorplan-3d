@@ -43,7 +43,7 @@ test('additional built-in preserves the uploaded geometry and complete saved arr
   assert.equal(saved.demolished.length,4);
   assert.equal(run('state.rooms.BATH_B.mat'),'tile800x400');
   assert.equal(run('state.rooms.KITCHEN.mat'),'tile800');
-  assert.equal(run('CEILING_HEIGHT'),3.3);
+  assert.equal(run('CEILING_HEIGHT'),2.8);
 });
 
 test('additional layout saves independently, restores edits, and keeps an immutable reset baseline',async()=>{

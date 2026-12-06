@@ -81,3 +81,25 @@ test('main-light switching affects bedroom B only and keeps other rooms lit',()=
   assert.match(html,/lamp\.userData\.room=r\.id/);assert.match(html,/pl\.userData\.room=r\.id/);
   lamps.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
 });
+
+test('socket geometry has five visible holes and physical switch keys have distinct click targets and pressed states',async()=>{
+  const build=await builder();
+  for(const f of doc.state.furniture.filter(f=>f.type==='bedSocket')){
+    const g=build(f),holes=[];g.traverse(o=>{if(o.userData.socketHole)holes.push(o);});assert.equal(holes.length,5);
+    g.traverse(o=>o.geometry?.dispose());
+  }
+  const original=doc.state.furniture.find(f=>f.id==='bed-b-left-switch');
+  for(const on of [false,true]){
+    const g=build({...original,switchStates:[on,!on]});g.position.set(0,0,0);g.rotation.set(0,0,0);g.updateMatrixWorld(true);
+    const keys=[];g.traverse(o=>{if(o.userData.bedSwitchId)keys.push(o);});assert.equal(keys.length,2);
+    for(let i=0;i<2;i++){
+      const key=keys[i],p=key.getWorldPosition(new THREE.Vector3());
+      assert.equal(key.userData.bedSwitchId,original.id);assert.equal(key.userData.bedSwitchKey,i);assert.equal(key.userData.pressed,i===0?on:!on);
+      assert.equal(key.rotation.x<0,key.userData.pressed);
+      const ray=new THREE.Raycaster(new THREE.Vector3(p.x,p.y,1),new THREE.Vector3(0,0,-1));
+      const hit=ray.intersectObject(g,true).find(h=>h.object.userData.bedSwitchId);
+      assert.equal(hit.object.userData.bedSwitchKey,i);
+    }
+    g.traverse(o=>o.geometry?.dispose());
+  }
+});
