@@ -9176,6 +9176,10 @@ function upgradeBedroomAPillarClearanceState(s,plan){
     if(f && target && ['cx','cy','rot'].every(k=>Math.abs(f[k]-old[k])<.000001)) for(const k of ['cx','cy','rot'])f[k]=target[k];
   }
 }
+function upgradeBedroomAWardrobeDepthState(s,plan){
+  const wardrobe=s.furniture.find(f=>f.id==='fmw3b6z61111');
+  if(wardrobe)Object.assign(wardrobe,{d:600,cy:plan.walls[48][3]-300});
+}
 function measuredBedroomADimensions(plan,furniture){
   if(!plan.bedroomASpec) return [];
   const spec=plan.bedroomASpec,door=plan.doors.find(d=>d.name==='卧室A门'),left=door.rect[2],post=plan.walls[48],pillar=plan.walls[50],pillarEnd=plan.walls[52][3],right=plan.walls[49][0],wardrobe=furniture.find(f=>f.id==='fmw3b6z61111');
@@ -9191,7 +9195,7 @@ function measuredBedroomADimensions(plan,furniture){
     dim('bed-a-pillar-left-window',[pillar[0],pillarEnd],[pillar[0],bedroomACurveInnerY(plan,pillar[0])],'柱左到窗 ',[pillar[0]-80,(pillarEnd+bedroomACurveInnerY(plan,pillar[0]))/2]),
     dim('bed-a-pillar-right-window',[right,pillarEnd],[right,bedroomACurveInnerY(plan,right)],'柱右到窗 ',[right-80,(pillarEnd+bedroomACurveInnerY(plan,right))/2])
   ];
-  if(wardrobe){const a=wardrobe.rot*Math.PI/180,front=wardrobe.cy+(Math.abs(Math.sin(a))*wardrobe.w+Math.abs(Math.cos(a))*wardrobe.d)/2;dimensions.push(dim('bed-a-wardrobe-pillar',[right-150,front],[right-150,pillar[1]],'柜到柱 ',[right-230,(front+pillar[1])/2]));}
+  if(wardrobe){const angle=wardrobe.rot*Math.PI/180,point=(x,y)=>[wardrobe.cx+x*Math.cos(angle)-y*Math.sin(angle),wardrobe.cy+x*Math.sin(angle)+y*Math.cos(angle)];dimensions.push(dim('bed-a-wardrobe-depth',point(-wardrobe.w/2+100,-wardrobe.d/2),point(-wardrobe.w/2+100,wardrobe.d/2),'柜深 ',point(-wardrobe.w/2+20,0)));const a=wardrobe.rot*Math.PI/180,front=wardrobe.cy+(Math.abs(Math.sin(a))*wardrobe.w+Math.abs(Math.cos(a))*wardrobe.d)/2;dimensions.push(dim('bed-a-wardrobe-pillar',[right-150,front],[right-150,pillar[1]],'柜到柱 ',[right-230,(front+pillar[1])/2]));}
   return dimensions;
 }
 {
@@ -9225,15 +9229,17 @@ function measuredBedroomADimensions(plan,furniture){
   room('BAL_A').poly=[[16149,14721],[20118,14721],[20118,14763],[20454,14763],...inner.filter(([x])=>x>=16149 && x<=20454).reverse()];
   const living=room('LIVING');living.poly=living.poly.flatMap(([x,y])=>{if(x===16149 && y===14574) return [[16149,pillarBottom-189],[16086,pillarBottom-189]];if((x===15498 && (y===14574 || y===13629)) || (x===16086 && y===13629))return [];return [[x,y]];});
   const desk=doc.state.furniture.find(f=>f.id==='fmw3b99fe112'),deskX=right-desk.w/2,deskY=curveY(right-desk.w)-100-desk.d/2;
-  plan.bedroomASpec={entryTop,entryWidth:1200,entryDepth:600,doorThickness:170,doorFrameProjectionMeasured:false,entryWallThickness:170,pillarLeftClearance:2770,pillarLeftClearanceApproximate:true,measurementUncertainty:{cause:'skirting-board-and-field-measurement',magnitude:'few-centimeters',skirtingThicknessMeasured:false,correctionApplied:false},wardrobeLength:2000,wardrobeEntryAlignment:'approximately-flush',wardrobeEntryOffsetMeasured:false,wardrobeBackWallId:'w47',shortWall:3600,wardrobeToPillar:1900,pillarLength:1500,pillarProjection:630,pillarLeftWindowClearance:1200,pillarRightWindowClearance:1250,measurementReference:'door-opening-edge-and-inner-window-face',curveMeasuredPoints:measuredPoints,curveFit:'circle-through-three-measured-inner-face-points',unmeasuredBalconyConnection:'smooth-estimate',pillarStructure:'unverified',
-    furnitureMoves:[{id:'fmw3b6z61111',before:{cx:14873,cy:10859,rot:0},after:{cx:right-1000,cy:closetFront-wardrobe.d/2,rot:0,w:2000}},{id:'source-furniture-03',before:{cx:14898,cy:12675,rot:90},after:{cx:right-1020,cy:pillarTop-765-100,rot:90}},{id:'fmw3b99fe112',before:{cx:15645,cy:15313,rot:90},after:{cx:deskX,cy:deskY,rot:180}}]};
+  plan.bedroomASpec={entryTop,entryWidth:1200,entryDepth:600,doorThickness:170,doorFrameProjectionMeasured:false,entryWallThickness:170,pillarLeftClearance:2770,pillarLeftClearanceApproximate:true,measurementUncertainty:{cause:'skirting-board-and-field-measurement',magnitude:'few-centimeters',skirtingThicknessMeasured:false,correctionApplied:false},wardrobeLength:2000,wardrobeDepth:600,wardrobePlanDimensionsMeasured:true,wardrobeEntryAlignment:'approximately-flush',wardrobeEntryOffsetMeasured:false,wardrobeBackWallId:'w47',shortWall:3600,wardrobeToPillar:1900,pillarLength:1500,pillarProjection:630,pillarLeftWindowClearance:1200,pillarRightWindowClearance:1250,measurementReference:'door-opening-edge-and-inner-window-face',curveMeasuredPoints:measuredPoints,curveFit:'circle-through-three-measured-inner-face-points',unmeasuredBalconyConnection:'smooth-estimate',pillarStructure:'unverified',
+    furnitureMoves:[{id:'fmw3b6z61111',before:{cx:14873,cy:10859,rot:0},after:{cx:right-1000,cy:closetFront-300,rot:0,w:2000,d:600}},{id:'source-furniture-03',before:{cx:14898,cy:12675,rot:90},after:{cx:right-1020,cy:pillarTop-765-100,rot:90}},{id:'fmw3b99fe112',before:{cx:15645,cy:15313,rot:90},after:{cx:deskX,cy:deskY,rot:180}}]};
   upgradeMeasuredBedroomAState(plan,plan);upgradeMeasuredBedroomAState(doc.state,plan);
   upgradeBedroomAEntryAlignmentState(plan,plan);upgradeBedroomAEntryAlignmentState(doc.state,plan);
+  upgradeBedroomAWardrobeDepthState(plan,plan);upgradeBedroomAWardrobeDepthState(doc.state,plan);
   plan.annotations=measuredDimensionAnnotations(plan,doc.state.furniture);
   plan.notes.push({zh:'卧室A实测：门洞处墙体厚170毫米，门框突出部分不计入墙厚、单独厚度尚未实测；入口小矩形左右长1200、上下深600毫米；靠卧室B的短墙从门洞靠窗边缘到窗内侧3600毫米。衣柜外沿到柱体1900毫米，柱体沿墙1500、向室内突出630毫米；柱体靠窗端左右角朝窗方向的净距分别1200、1250毫米。弧窗内侧通过三个测点拟合，尚未实测的阳台侧弧段平滑衔接作示意；柱体结构属性未确认。保留床和书桌的原示意尺寸，位置避开新校准柱体、书桌转向窗边，后续可按家具实测继续校准。',en:'Bedroom A measurements: 170 mm door-wall thickness excluding the unmeasured projecting door trim, 1200 by 600 mm entry nook, and 3600 mm from the window-side door-opening edge to the inner curved window along the short wall. Wardrobe-to-pillar clearance is 1900 mm. The pillar extends 1500 mm along the wall and projects 630 mm into the room, leaving 1200 and 1250 mm at its window-side left and right corners. The inner window curve fits three measured points; the unmeasured balcony continuation remains a smooth estimate. Furniture retains its illustrative dimensions and moves to clear the corrected pillar and glazing.'});
   plan.notes.push({zh:'卧室A更正：门洞墙体与入口短墙厚度均按170毫米，门框突出厚度单独处理。衣柜长2000毫米，柜门面按与入口短墙端头近似齐平定位，具体微小差值未实测；柜到柱1900及柱到窗净距联动保持。衣柜后墙恢复为实体可拆墙，使用实线，不标记拆除。',en:'Bedroom A correction: door wall and entry partition are 170 mm thick, excluding projecting trim. The 2000 mm wardrobe front is approximately flush with the entry partition end; the small actual offset is unmeasured. Measured pillar and window clearances are retained. The wall behind the wardrobe is restored as a solid, removable partition.'});
   plan.notes.push({zh:'卧室A柱体左侧到左墙的现场净距约2770毫米，按该数据校准横向比例。测量可能受踢脚线影响，存在厘米级差异；未提供踢脚线厚度，不反推或额外扣减。图中约值代表现场测量精度，弧线和未测连接位置仍为拟合示意。',en:'Bedroom A pillar-left to left-wall field clearance is approximately 2770 mm. Measurements may differ by a few centimeters due to skirting and field measurement. No unmeasured skirting thickness is inferred or deducted; the curve and unmeasured connections remain illustrative fits.'});
-  plan.revision=15;doc.state.planRevision=15;
+  plan.notes.push({zh:'卧室A衣柜实测平面尺寸2000×600毫米。柜背贴后墙内侧，柜门面与600毫米深的入口短墙端头齐平；柜到柱1900毫米等实测净距保持。',en:'Bedroom A wardrobe measured footprint is 2000 by 600 mm. Its back meets the rear inner wall and its door face is flush with the 600 mm entry partition end. The measured 1900 mm wardrobe-to-pillar clearance is retained.'});
+  plan.revision=16;doc.state.planRevision=16;
 }
 
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
@@ -9354,6 +9360,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<13) upgradeMeasuredBedroomAState(s,activePlan);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<14) upgradeBedroomAEntryAlignmentState(s,activePlan);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<15) upgradeBedroomAPillarClearanceState(s,activePlan);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<16) upgradeBedroomAWardrobeDepthState(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];

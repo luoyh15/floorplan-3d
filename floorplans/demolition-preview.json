@@ -3087,9 +3087,13 @@
       {
         "zh": "卧室A柱体左侧到左墙的现场净距约2770毫米，按该数据校准横向比例。测量可能受踢脚线影响，存在厘米级差异；未提供踢脚线厚度，不反推或额外扣减。图中约值代表现场测量精度，弧线和未测连接位置仍为拟合示意。",
         "en": "Bedroom A pillar-left to left-wall field clearance is approximately 2770 mm. Measurements may differ by a few centimeters due to skirting and field measurement. No unmeasured skirting thickness is inferred or deducted; the curve and unmeasured connections remain illustrative fits."
+      },
+      {
+        "zh": "卧室A衣柜实测平面尺寸2000×600毫米。柜背贴后墙内侧，柜门面与600毫米深的入口短墙端头齐平；柜到柱1900毫米等实测净距保持。",
+        "en": "Bedroom A wardrobe measured footprint is 2000 by 600 mm. Its back meets the rear inner wall and its door face is flush with the 600 mm entry partition end. The measured 1900 mm wardrobe-to-pillar clearance is retained."
       }
     ],
-    "revision": 15,
+    "revision": 16,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -3654,6 +3658,26 @@
         "fontSize": 70
       },
       {
+        "id": "bed-a-wardrobe-depth",
+        "type": "dimension",
+        "a": [
+          13943,
+          10668
+        ],
+        "b": [
+          13943,
+          11268
+        ],
+        "label": "柜深 600",
+        "labelAt": [
+          13863,
+          10968
+        ],
+        "labelRotation": -90,
+        "dashed": true,
+        "fontSize": 70
+      },
+      {
         "id": "bed-a-wardrobe-pillar",
         "type": "dimension",
         "a": [
@@ -3769,6 +3793,8 @@
         "correctionApplied": false
       },
       "wardrobeLength": 2000,
+      "wardrobeDepth": 600,
+      "wardrobePlanDimensionsMeasured": true,
       "wardrobeEntryAlignment": "approximately-flush",
       "wardrobeEntryOffsetMeasured": false,
       "wardrobeBackWallId": "w47",
@@ -3806,9 +3832,10 @@
           },
           "after": {
             "cx": 14843,
-            "cy": 10993,
+            "cy": 10968,
             "rot": 0,
-            "w": 2000
+            "w": 2000,
+            "d": 600
           }
         },
         {
@@ -3842,7 +3869,7 @@
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 15,
+    "planRevision": 16,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -4368,9 +4395,9 @@
         "type": "wardrobe",
         "name": "衣柜",
         "cx": 14843,
-        "cy": 10993,
+        "cy": 10968,
         "w": 2000,
-        "d": 550,
+        "d": 600,
         "rot": 0,
         "color": "#fff2d5"
       },
