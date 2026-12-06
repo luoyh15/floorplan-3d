@@ -14,9 +14,9 @@ async function builder(){
   vm.runInContext(html.slice(html.indexOf('const asMat ='),end),ctx);
   return f=>{ctx.item=f;return vm.runInContext('buildFurniture(item)',ctx);};
 }
-test('all 81 saved furniture models match their declared outer width, depth and center',async()=>{
+test('all 85 saved furniture models match their declared outer width, depth and center',async()=>{
   const build=await builder();
-  assert.equal(doc.state.furniture.length,81);
+  assert.equal(doc.state.furniture.length,85);
   for(const f of doc.state.furniture){
     const g=build(f);g.position.set(0,0,0);g.rotation.set(0,0,0);
     const b=new THREE.Box3().setFromObject(g,true),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
@@ -39,6 +39,19 @@ test('measured radiator is 1100 x 1020 x 150 mm and leaves 600 mm between its ex
   for(const [actual,expected] of [[size.x*1000,150],[size.y*1000,1020],[size.z*1000,1100],[wall-bed.max.x*1000,750],[(rad.min.x-bed.max.x)*1000,600],[(rad.min.x-cab.max.x)*1000,50],[rad.max.x*1000,wall]]) assert.ok(Math.abs(actual-expected)<.01,`${actual} vs ${expected}`);
   assert.ok(rad.min.z*1000>=doc.plan.bedroomBSpec.top);
   assert.ok(rad.max.z*1000<=doc.plan.walls[42][3]);
+});
+
+test('window chest and three sockets meet actual wall faces, floor and measured upper heights in 3D',async()=>{
+  const build=await builder(),{left,bottom}=doc.plan.bedroomBSpec;
+  for(const f of doc.state.furniture.filter(f=>f.id==='bed-b-window-chest' || f.id.startsWith('bed-b-corner-socket-'))){
+    const g=build(f);g.position.set(f.cx/1000,f.scanElevation/1000,f.cy/1000);g.rotation.set(0,-f.rot*Math.PI/180,0);
+    const b=new THREE.Box3().setFromObject(g,true),size=b.getSize(new THREE.Vector3());
+    assert.ok(Math.abs(b.min.x*1000-left)<.01,f.id+' wall contact');
+    if(f.id==='bed-b-window-chest'){
+      for(const [actual,expected] of [[size.x*1000,550],[size.z*1000,1100],[size.y*1000,930],[b.max.z*1000,bottom],[b.min.y*1000,0]])assert.ok(Math.abs(actual-expected)<.01,`${actual} vs ${expected}`);
+    }else{assert.ok(Math.abs(b.max.y*1000-370)<.01);assert.ok(b.max.z*1000<=bottom+.01);}
+    g.traverse(o=>o.geometry?.dispose());
+  }
 });
 
 test('all electrical fixtures use upper-edge heights, with 100 mm bedside switch clearances in 3D',async()=>{

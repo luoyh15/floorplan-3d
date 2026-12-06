@@ -12,7 +12,7 @@ function app(saved){
 }
 test('both bedsides have two sockets, one two-gang switch with upper edge at 850 mm and one reading light with upper edge at 1600 mm',()=>{
   const {plan,state}=doc,bed=state.furniture.find(f=>f.id==='source-furniture-02');
-  assert.equal(plan.bedroomBElectrical.fixtureIds.length,9);
+  assert.equal(plan.bedroomBElectrical.fixtureIds.length,12);
   for(const [side,sign,nightstandId] of [['left',-1,'source-furniture-06'],['right',1,'source-furniture-07']]){
     const f=state.furniture.filter(f=>f.id.startsWith('bed-b-'+side+'-'));
     const sw=f.find(f=>f.type==='bedSwitch2'),lamp=f.find(f=>f.type==='bedReading'),sockets=f.filter(f=>f.type==='bedSocket');
@@ -51,13 +51,34 @@ test('three switches control the same main light; reading lights are independent
   assert.deepEqual(run("state.furniture.filter(f=>f.type==='bedSocket')"),before);
   assert.equal(run("applyBedroomBSwitch(state,activePlan,'bed-b-entry-switch',1)"),false);
 });
-test('old saves gain nine electrical fixtures once without losing edited furniture or socket supply',()=>{
+test('old saves gain twelve electrical fixtures once without losing edited furniture or socket supply',()=>{
   const old=structuredClone(doc.state);old.planRevision=8;delete old.bedroomBMainOn;
   old.furniture=old.furniture.filter(f=>!f.electricalPoint);old.furniture[0].cx=12345;
   const run=app(old),saved=run('state');
-  assert.equal(saved.furniture.length,81);assert.equal(saved.furniture[0].cx,12345);
-  assert.equal(saved.furniture.filter(f=>f.electricalPoint).length,9);assert.equal(saved.planRevision,10);
+  assert.equal(saved.furniture.length,85);assert.equal(saved.furniture[0].cx,12345);
+  assert.equal(saved.furniture.filter(f=>f.electricalPoint).length,12);assert.equal(saved.planRevision,11);
   assert.deepEqual(app(saved)('state'),saved);
+});
+
+test('window-corner chest has its 1100 mm edge against the left inner wall and sockets line that wall beside the window',()=>{
+  const {plan,state}=doc,{left,bottom}=plan.bedroomBSpec,cab=state.furniture.find(f=>f.id==='bed-b-window-chest');
+  assert.deepEqual([cab.w,cab.d,cab.scanHeight,cab.rot],[1100,550,930,270]);
+  assert.equal(cab.cx-cab.d/2,left);assert.equal(cab.cy+cab.w/2,bottom);assert.equal(cab.scanElevation,0);assert.equal(cab.drawerOnly,true);
+  const win=plan.windows.find(w=>w.id==='W11_BED_B_SOUTH');assert.equal(win.sill,.88);assert.equal(cab.scanHeight-win.sill*1000,50);
+  const sockets=state.furniture.filter(f=>f.id.startsWith('bed-b-corner-socket-')).sort((a,b)=>a.cy-b.cy);
+  assert.equal(sockets.length,3);
+  for(const socket of sockets){assert.equal(socket.rot,270);assert.equal(socket.cx-socket.d/2,left);assert.equal(socket.scanElevation+socket.scanHeight,370);assert.equal(socket.heightReference,'top');assert.equal(socket.holeCount,5);assert.equal(socket.supply,'always-on');}
+  for(let i=1;i<sockets.length;i++)assert.equal(sockets[i-1].cy+sockets[i-1].w/2,sockets[i].cy-sockets[i].w/2);
+  assert.equal(sockets.at(-1).cy+sockets.at(-1).w/2,bottom);
+});
+test('revision 10 saves gain the corner layout once and later cabinet edits and removal persist',()=>{
+  const old=structuredClone(doc.state);old.planRevision=10;old.furniture=old.furniture.filter(f=>f.id!=='bed-b-window-chest' && !f.id.startsWith('bed-b-corner-socket-'));
+  old.furniture[0].cx+=123;old.bedroomBMainOn=false;
+  const saved=app(old)('state');assert.equal(saved.furniture.length,85);assert.equal(saved.planRevision,11);assert.equal(saved.furniture[0].cx,old.furniture[0].cx);assert.equal(saved.bedroomBMainOn,false);
+  assert.deepEqual(app(saved)('state'),saved);
+  saved.furniture.find(f=>f.id==='bed-b-window-chest').cx+=50;
+  assert.deepEqual(app(saved)('state'),saved);
+  saved.furniture=saved.furniture.filter(f=>f.id!=='bed-b-window-chest');assert.deepEqual(app(saved)('state'),saved);
 });
 
 test('ceiling is 2800 mm and bedside switch/socket panels touch edge-to-edge without changing installation heights',()=>{
@@ -77,7 +98,7 @@ test('revision 9 closes panel gaps while preserving light state, switch position
     const sw=old.furniture.find(f=>f.id==='bed-b-'+side+'-switch');
     for(let i=1;i<=2;i++)old.furniture.find(f=>f.id==='bed-b-'+side+'-socket-'+i).cx=sw.cx+sign*116*i;
   }
-  const saved=app(old)('state');assert.equal(saved.planRevision,10);assert.equal(saved.bedroomBMainOn,false);
+  const saved=app(old)('state');assert.equal(saved.planRevision,11);assert.equal(saved.bedroomBMainOn,false);
   assert.equal(saved.furniture.find(f=>f.id==='bed-b-left-reading').powered,true);
   for(const f of saved.furniture){
     const expected=doc.state.furniture.find(n=>n.id===f.id);
@@ -86,10 +107,10 @@ test('revision 9 closes panel gaps while preserving light state, switch position
   assert.deepEqual(app(saved)('state'),saved);
 });
 
-test('all four sockets are five-hole and switch visual state follows the assigned lights',()=>{
+test('all seven sockets are five-hole and switch visual state follows the assigned lights',()=>{
   const sockets=doc.state.furniture.filter(f=>f.type==='bedSocket');
-  assert.equal(sockets.length,4);
-  for(const f of sockets){assert.equal(f.socketKind,'five-hole');assert.equal(f.holeCount,5);assert.match(f.name,/五孔/);assert.equal(f.scanElevation+f.scanHeight,850);}
+  assert.equal(sockets.length,7);
+  for(const f of sockets){assert.equal(f.socketKind,'five-hole');assert.equal(f.holeCount,5);assert.match(f.name,/五孔/);assert.equal(f.scanElevation+f.scanHeight,f.id.startsWith('bed-b-corner-')?370:850);}
   const run=app();run("applyBedroomBSwitch(state,activePlan,'bed-b-left-switch',0)");
   for(const id of ['bed-b-left-switch','bed-b-right-switch','bed-b-entry-switch'])assert.equal(run(`state.furniture.find(f=>f.id==='${id}').switchStates[0]`),false);
   run("applyBedroomBSwitch(state,activePlan,'bed-b-left-switch',1)");

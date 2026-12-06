@@ -9002,6 +9002,13 @@ function bedroomBElectricalPanel(id){
   const switches=scheme.switches.filter(s=>!id || s.id===id).map(s=>`<div class="actions">${s.targets.map((target,key)=>`<button type="button" class="btn" data-bed-b-switch="${esc(s.id)}" data-bed-b-key="${key}">${esc(s.label)} · ${target==='main'?'主灯':target.includes('left')?'左阅读灯':'右阅读灯'}：${bedroomBTargetOn(state,target)?'开':'关'}</button>`).join('')}</div>`).join('');
   return `<section><h3>卧室B灯控与点位</h3><p>主灯：门外、左右床头三处控制。阅读灯：左右独立。插座不受灯控开关影响。</p><p class="muted">三维视图可直接点按开关键；双开左键控制主灯，右键控制本侧阅读灯。</p>${switches}<table><thead><tr><th>点位</th><th>高度基准 / 边缘定位</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">床头开关及插座上沿距地 85 cm；阅读灯上沿距地 160 cm；门外开关上沿距地 130 cm。产品外形为可调整示意。</p></section>`;
 }
+function bedroomBWindowCornerPanel(id){
+  if(!activePlan.bedroomBSpec?.cornerCabinetWidth || (id && id!=='bed-b-window-chest' && !id.startsWith('bed-b-corner-socket-'))) return '';
+  const cabinet=state.furniture.find(f=>f.id==='bed-b-window-chest'),win=activePlan.windows.find(w=>w.id==='W11_BED_B_SOUTH');
+  if(!cabinet || !win) return '';
+  const height=cabinet.scanHeight || 930,sill=Math.round(win.sill*1000),difference=(cabinet.scanElevation || 0)+height-sill;
+  return `<section><h3>卧室B窗边角落</h3><p>斗柜 ${cabinet.w} × ${cabinet.d} × ${height} mm；窗台离地 ${sill} mm。柜顶${difference>=0?'高于':'低于'}窗台 ${Math.abs(difference)} mm。</p><p>左侧内墙设三个并排五孔插座，上沿离地 370 mm；面板相接，靠窗墙排列。</p></section>`;
+}
 function bindBedroomBControls(){
   if(!activePlan.bedroomBElectrical) return;
   document.querySelectorAll('#panel [data-bed-b-key]').forEach(button=>button.onclick=()=>toggleBedroomBControl(button.dataset.bedBSwitch,Number(button.dataset.bedBKey)));
@@ -9048,6 +9055,28 @@ function joinBedroomBPanels(s){
   Object.assign(plan.bedroomBElectrical,{panelGap:0,panelArrangement:'edge-touching',socketKind:'five-hole',directSwitchClick:true});
   plan.notes.push({zh:'层高按用户确认改为2800毫米。左右床头开关与两个插座面板上沿均距地850毫米，三个面板边缘紧接、无间隙，四个插座均为五孔；三维开关可直接点按，按键状态与灯光同步；开关靠床边缘距床100毫米、阅读灯上沿1600毫米及门外开关上沿1300毫米保持不变。',en:'Ceiling height confirmed at 2800 mm. Each bedside switch and two sockets share an 850 mm upper edge and touch edge-to-edge with no gaps. Switch-to-bed edge clearance remains 100 mm; reading-light upper edges remain at 1600 mm and the outside switch upper edge at 1300 mm.'});
   plan.revision=10;doc.state.planRevision=10;
+}
+
+// 窗边斗柜长边贴西侧内墙、下端贴窗墙；三个五孔插座同在内墙、紧靠窗墙并排安装。
+function bedroomBWindowCornerFurniture(plan){
+  const {left,bottom}=plan.bedroomBSpec,panel=86;
+  return [
+    {id:'bed-b-window-chest',type:'cabinet',name:'窗边斗柜',cx:left+275,cy:bottom-550,w:1100,d:550,rot:270,color:'#dfc9ab',scanHeight:930,scanElevation:0,drawerOnly:true,bareTop:true},
+    ...Array.from({length:3},(_,i)=>({id:'bed-b-corner-socket-'+(i+1),type:'bedSocket',name:'窗角五孔插座'+(i+1),cx:left+6,cy:bottom-panel*(i+.5),w:panel,d:12,rot:270,color:'#f5f3eb',scanHeight:panel,scanElevation:370-panel,electricalPoint:true,heightReference:'top',requestedMountHeight:370,requestedCenterHeight:370-panel/2,supply:'always-on',socketKind:'five-hole',holeCount:5}))
+  ];
+}
+function upgradeBedroomBWindowCorner(s,plan){
+  for(const f of bedroomBWindowCornerFurniture(plan)) if(!s.furniture.some(old=>old.id===f.id)) s.furniture.push(copyData(f));
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  plan.windows.find(w=>w.id==='W11_BED_B_SOUTH').sill=.88;
+  upgradeBedroomBWindowCorner(plan,plan);upgradeBedroomBWindowCorner(doc.state,plan);
+  Object.assign(plan.bedroomBSpec,{windowSillHeight:880,cornerCabinetWidth:1100,cornerCabinetDepth:550,cornerCabinetHeight:930,cornerCabinetLongEdgeWall:'west-inner-wall'});
+  Object.assign(plan.bedroomBElectrical,{cornerSocketTopHeight:370,cornerSocketWall:'west-inner-wall',cornerSocketCount:3});
+  plan.bedroomBElectrical.fixtureIds=doc.state.furniture.filter(f=>f.electricalPoint).map(f=>f.id);
+  plan.notes.push({zh:'卧室B左侧内墙与窗墙交角新增斗柜，1100毫米长边贴左侧内墙、550毫米深向右伸入室内，下端贴窗墙，柜高930毫米。窗台离地880毫米，柜顶比窗台高50毫米。三个五孔插座在左侧内墙上，面板并排无缝、紧贴窗墙，按上沿离地370毫米定位。',en:'Bedroom B has an 1100 by 550 by 930 mm drawer chest in the southwest corner, with its long edge against the west inner wall and its end against the window wall. The window sill is 880 mm above the floor, 50 mm below the cabinet top. Three adjacent five-hole sockets are on the west inner wall next to the window wall, with upper edges at 370 mm.'});
+  plan.revision=11;doc.state.planRevision=11;
 }
 
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
@@ -9163,6 +9192,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<8) upgradeBedroomB180(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<9) upgradeBedroomBElectrical(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<10){joinBedroomBPanels(s);upgradeBedroomBSwitchClicks(s,activePlan);}
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<11) upgradeBedroomBWindowCorner(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -9330,6 +9360,7 @@ const DASH = 'stroke-dasharray="4 3"';
 function furnSVG(t,w,d,c,options={}){
   const x = -w/2, y = -d/2, m = Math.min(w,d);
   if(t==='nightstand' && options.bareTop) return rc(x,y,w,d,c,'rx="30"');
+  if(t==='cabinet' && options.drawerOnly) return rc(x,y,w,d,c,'rx="12"')+ln(x+30,y+d-25,x+w-30,y+d-25)+ln(-w*.15,y+d-45,w*.15,y+d-45);
   switch (t){
     case 'bed': {
       let s = rc(x,y,w,d,'#fbf8f2','rx="30"') + rc(x,y,w,Math.min(90,d*.05),shade(c,.62),'rx="20"');
@@ -9844,7 +9875,7 @@ function roomPanel(r){
     <div class="total"><span>${tr('材料估价','Estimated cost')}</span><b>¥${Math.round(a*MATS[st.mat].price*1.05).toLocaleString()}</b></div></section>
   <section><h3>${tr('房间内家具','Furniture in room')} <small>${tr(`${inside.length} 件`, `${inside.length} items`)}</small></h3>
     <table>${inside.map(f => `<tr class="click" data-fid="${f.id}"><td>${esc(nm(f.name))}</td><td class="r muted">${f.w}×${f.d}</td></tr>`).join('') || `<tr><td class="muted">${tr('暂无','None')}</td></tr>`}</table>
-    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`+(r.id==='BED_B'?bedroomBElectricalPanel():'');
+    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`+(r.id==='BED_B'?bedroomBElectricalPanel()+bedroomBWindowCornerPanel():'');
 }
 function bindRoomPanel(){
   bindBedroomBControls();
@@ -9872,7 +9903,7 @@ function furnPanel(f){
       <button class="btn" id="aTop">${tr('置于顶层','Bring to front')}</button><button class="btn" id="aBot">${tr('置于底层','Send to back')}</button>
       <button class="btn danger" id="aDel">${tr('删除','Delete')}</button><button class="btn" id="back">${tr('← 返回','← Back')}</button>
     </div></section>
-  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id);
+  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id)+bedroomBWindowCornerPanel(f.id);
 }
 function bindFurnPanel(f){
   bindBedroomBControls();
@@ -10965,6 +10996,14 @@ function buildFurniture(f){
     }
     case 'wardrobe': case 'cabinet': case 'shoecab': {
       const cm = mat(c, {roughness:.55}), fz = d/2 - .02;
+      if(f.drawerOnly){
+        const h=M(f.scanHeight || 930),foot=.06;
+        legs(g,w-.02,d-.02,foot,woodM('#5a4a3b'),.04,.014);
+        g.add(box(w-.02,h-foot-.025,d-.02,cm,0,foot,-.01));
+        fronts(g,-w/2+.01,foot+.01,w-.02,h-foot-.045,fz,1,4,cm,'bar');
+        g.add(rbox(w,.025,d,woodM(c),0,h-.025,0,.006));
+        break;
+      }
       if (f.type === 'wardrobe'){
         const h = 2.2, n = Math.max(1, Math.round(w/.5));
         g.add(box(w - .02, .08, d - .06, '#4a4641', 0, 0, -.03), box(w, h - .08, d - .02, cm, 0, .08, -.01));

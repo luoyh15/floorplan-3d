@@ -39,7 +39,7 @@ test('additional built-in preserves the uploaded geometry and complete saved arr
   assert.equal(await run(`switchPlan('${addedID}')`),true);
   const saved=JSON.parse(run('JSON.stringify(exportPlanDocument().state)'));
   for(const key of Object.keys(addedDocument.state)) assert.deepEqual(saved[key],plain(addedDocument.state[key]));
-  assert.equal(saved.furniture.length,81);
+  assert.equal(saved.furniture.length,85);
   assert.equal(saved.demolished.length,4);
   assert.equal(run('state.rooms.BATH_B.mat'),'tile800x400');
   assert.equal(run('state.rooms.KITCHEN.mat'),'tile800');

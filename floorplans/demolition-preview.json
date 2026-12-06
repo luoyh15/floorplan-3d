@@ -681,7 +681,7 @@
           14170
         ],
         "t": 252,
-        "sill": 0.6,
+        "sill": 0.88,
         "head": 2.4
       },
       {
@@ -3057,6 +3057,81 @@
         "switchStates": [
           true
         ]
+      },
+      {
+        "id": "bed-b-window-chest",
+        "type": "cabinet",
+        "name": "窗边斗柜",
+        "cx": 7318,
+        "cy": 13494,
+        "w": 1100,
+        "d": 550,
+        "rot": 270,
+        "color": "#dfc9ab",
+        "scanHeight": 930,
+        "scanElevation": 0,
+        "drawerOnly": true,
+        "bareTop": true
+      },
+      {
+        "id": "bed-b-corner-socket-1",
+        "type": "bedSocket",
+        "name": "窗角五孔插座1",
+        "cx": 7049,
+        "cy": 14001,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 284,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 370,
+        "requestedCenterHeight": 327,
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
+      },
+      {
+        "id": "bed-b-corner-socket-2",
+        "type": "bedSocket",
+        "name": "窗角五孔插座2",
+        "cx": 7049,
+        "cy": 13915,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 284,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 370,
+        "requestedCenterHeight": 327,
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
+      },
+      {
+        "id": "bed-b-corner-socket-3",
+        "type": "bedSocket",
+        "name": "窗角五孔插座3",
+        "cx": 7049,
+        "cy": 13829,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 284,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 370,
+        "requestedCenterHeight": 327,
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       }
     ],
     "unverified": false,
@@ -3148,9 +3223,13 @@
       {
         "zh": "层高按用户确认改为2800毫米。左右床头开关与两个插座面板上沿均距地850毫米，三个面板边缘紧接、无间隙，四个插座均为五孔；三维开关可直接点按，按键状态与灯光同步；开关靠床边缘距床100毫米、阅读灯上沿1600毫米及门外开关上沿1300毫米保持不变。",
         "en": "Ceiling height confirmed at 2800 mm. Each bedside switch and two sockets share an 850 mm upper edge and touch edge-to-edge with no gaps. Switch-to-bed edge clearance remains 100 mm; reading-light upper edges remain at 1600 mm and the outside switch upper edge at 1300 mm."
+      },
+      {
+        "zh": "卧室B左侧内墙与窗墙交角新增斗柜，1100毫米长边贴左侧内墙、550毫米深向右伸入室内，下端贴窗墙，柜高930毫米。窗台离地880毫米，柜顶比窗台高50毫米。三个五孔插座在左侧内墙上，面板并排无缝、紧贴窗墙，按上沿离地370毫米定位。",
+        "en": "Bedroom B has an 1100 by 550 by 930 mm drawer chest in the southwest corner, with its long edge against the west inner wall and its end against the window wall. The window sill is 880 mm above the floor, 50 mm below the cabinet top. Three adjacent five-hole sockets are on the west inner wall next to the window wall, with upper edges at 370 mm."
       }
     ],
-    "revision": 10,
+    "revision": 11,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -3174,7 +3253,12 @@
       "windowWidth": 4000,
       "windowWidthMeasured": false,
       "bedWidth": 1800,
-      "bedLeftClearance": 950
+      "bedLeftClearance": 950,
+      "windowSillHeight": 880,
+      "cornerCabinetWidth": 1100,
+      "cornerCabinetDepth": 550,
+      "cornerCabinetHeight": 930,
+      "cornerCabinetLongEdgeWall": "west-inner-wall"
     },
     "annotations": [
       {
@@ -3448,7 +3532,10 @@
         "bed-b-right-socket-1",
         "bed-b-right-socket-2",
         "bed-b-right-reading",
-        "bed-b-entry-switch"
+        "bed-b-entry-switch",
+        "bed-b-corner-socket-1",
+        "bed-b-corner-socket-2",
+        "bed-b-corner-socket-3"
       ],
       "switches": [
         {
@@ -3484,12 +3571,15 @@
       "panelGap": 0,
       "panelArrangement": "edge-touching",
       "socketKind": "five-hole",
-      "directSwitchClick": true
+      "directSwitchClick": true,
+      "cornerSocketTopHeight": 370,
+      "cornerSocketWall": "west-inner-wall",
+      "cornerSocketCount": 3
     }
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 10,
+    "planRevision": 11,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -4465,6 +4555,81 @@
         "switchStates": [
           true
         ]
+      },
+      {
+        "id": "bed-b-window-chest",
+        "type": "cabinet",
+        "name": "窗边斗柜",
+        "cx": 7318,
+        "cy": 13494,
+        "w": 1100,
+        "d": 550,
+        "rot": 270,
+        "color": "#dfc9ab",
+        "scanHeight": 930,
+        "scanElevation": 0,
+        "drawerOnly": true,
+        "bareTop": true
+      },
+      {
+        "id": "bed-b-corner-socket-1",
+        "type": "bedSocket",
+        "name": "窗角五孔插座1",
+        "cx": 7049,
+        "cy": 14001,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 284,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 370,
+        "requestedCenterHeight": 327,
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
+      },
+      {
+        "id": "bed-b-corner-socket-2",
+        "type": "bedSocket",
+        "name": "窗角五孔插座2",
+        "cx": 7049,
+        "cy": 13915,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 284,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 370,
+        "requestedCenterHeight": 327,
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
+      },
+      {
+        "id": "bed-b-corner-socket-3",
+        "type": "bedSocket",
+        "name": "窗角五孔插座3",
+        "cx": 7049,
+        "cy": 13829,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 284,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 370,
+        "requestedCenterHeight": 327,
+        "supply": "always-on",
+        "socketKind": "five-hole",
+        "holeCount": 5
       }
     ],
     "rooms": {
