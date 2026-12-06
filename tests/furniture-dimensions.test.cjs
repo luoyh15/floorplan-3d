@@ -14,9 +14,9 @@ async function builder(){
   vm.runInContext(html.slice(html.indexOf('const asMat ='),end),ctx);
   return f=>{ctx.item=f;return vm.runInContext('buildFurniture(item)',ctx);};
 }
-test('all 72 saved furniture models match their declared outer width, depth and center',async()=>{
+test('all 81 saved furniture models match their declared outer width, depth and center',async()=>{
   const build=await builder();
-  assert.equal(doc.state.furniture.length,72);
+  assert.equal(doc.state.furniture.length,81);
   for(const f of doc.state.furniture){
     const g=build(f);g.position.set(0,0,0);g.rotation.set(0,0,0);
     const b=new THREE.Box3().setFromObject(g,true),size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());
@@ -39,4 +39,45 @@ test('measured radiator is 1100 x 1020 x 150 mm and leaves 600 mm between its ex
   for(const [actual,expected] of [[size.x*1000,150],[size.y*1000,1020],[size.z*1000,1100],[wall-bed.max.x*1000,750],[(rad.min.x-bed.max.x)*1000,600],[(rad.min.x-cab.max.x)*1000,50],[rad.max.x*1000,wall]]) assert.ok(Math.abs(actual-expected)<.01,`${actual} vs ${expected}`);
   assert.ok(rad.min.z*1000>=doc.plan.bedroomBSpec.top);
   assert.ok(rad.max.z*1000<=doc.plan.walls[42][3]);
+});
+
+test('all electrical fixtures use upper-edge heights, with 100 mm bedside switch clearances in 3D',async()=>{
+  const build=await builder(),bed=doc.state.furniture.find(f=>f.id==='source-furniture-02');
+  for(const f of doc.state.furniture.filter(f=>f.electricalPoint)){
+    const g=build(f);g.position.set(f.cx/1000,f.scanElevation/1000,f.cy/1000);g.rotation.set(0,-f.rot*Math.PI/180,0);
+    const b=new THREE.Box3().setFromObject(g,true),center=b.getCenter(new THREE.Vector3());
+    assert.ok(Math.abs(center.y*1000-f.requestedCenterHeight)<.01,f.id);
+    assert.ok(Math.abs(b.max.y*1000-f.requestedMountHeight)<.01,`${f.id}: upper edge`);
+    if(f.type==='bedSwitch2'){
+      const edge=f.cx<bed.cx?b.max.x*1000:b.min.x*1000;
+      const bedEdge=f.cx<bed.cx?bed.cx-bed.w/2:bed.cx+bed.w/2;
+      assert.ok(Math.abs(Math.abs(edge-bedEdge)-100)<.01);
+    }
+    g.traverse(o=>o.geometry?.dispose());
+  }
+});
+test('each reading light emits only when its own powered flag is enabled',async()=>{
+  const build=await builder(),f=doc.state.furniture.find(f=>f.id==='bed-b-left-reading');
+  for(const powered of [false,true]){
+    const g=build({...f,powered}),lights=[];g.traverse(o=>{if(o.isPointLight)lights.push(o);});
+    assert.equal(lights.length,1);assert.equal(lights[0].intensity>0,powered);
+    g.traverse(o=>o.geometry?.dispose());
+  }
+});
+
+test('main-light switching affects bedroom B only and keeps other rooms lit',()=>{
+  const lamps=new THREE.Group();
+  for(const room of ['BED_B','LIVING']){
+    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.02),new THREE.MeshStandardMaterial({emissive:'#fff2d6'})),light=new THREE.PointLight();
+    mesh.userData.room=light.userData.room=room;lamps.add(mesh,light);
+  }
+  const state={bedroomBMainOn:false},ctx=vm.createContext({THREE,lampG:lamps,state,activePlan:doc.plan,opt:{hour:10,night:true},sun:new THREE.DirectionalLight(),hemi:new THREE.HemisphereLight(),scene:{},ground:new THREE.Mesh(new THREE.PlaneGeometry(),new THREE.MeshStandardMaterial()),renderer:{},matCache:new Map(),envK:1,$:()=>({})});
+  const start=html.indexOf('function applyLight(){'),end=html.indexOf('\n}',start)+2;
+  vm.runInContext(html.slice(start,end),ctx);vm.runInContext('applyLight()',ctx);
+  assert.equal(lamps.children[1].intensity,0);assert.equal(lamps.children[0].material.emissiveIntensity,0);
+  assert.equal(lamps.children[3].intensity,6);
+  state.bedroomBMainOn=true;vm.runInContext('applyLight()',ctx);
+  assert.equal(lamps.children[1].intensity,6);assert.equal(lamps.children[3].intensity,6);
+  assert.match(html,/lamp\.userData\.room=r\.id/);assert.match(html,/pl\.userData\.room=r\.id/);
+  lamps.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
 });

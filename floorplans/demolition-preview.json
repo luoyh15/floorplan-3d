@@ -2708,7 +2708,8 @@
         "w": 550,
         "d": 400,
         "rot": 0,
-        "color": "#e8dccb"
+        "color": "#e8dccb",
+        "bareTop": true
       },
       {
         "id": "source-furniture-07",
@@ -2719,7 +2720,8 @@
         "w": 550,
         "d": 400,
         "rot": 0,
-        "color": "#e8dccb"
+        "color": "#e8dccb",
+        "bareTop": true
       },
       {
         "id": "source-furniture-08",
@@ -2876,6 +2878,166 @@
         "color": "#f2f2ed",
         "scanHeight": 1020,
         "scanElevation": 150
+      },
+      {
+        "id": "bed-b-left-switch",
+        "type": "bedSwitch2",
+        "name": "左床头双开开关",
+        "cx": 7850,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807
+      },
+      {
+        "id": "bed-b-left-socket-1",
+        "type": "bedSocket",
+        "name": "左床头插座1",
+        "cx": 7734,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-left-socket-2",
+        "type": "bedSocket",
+        "name": "左床头插座2",
+        "cx": 7618,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-left-reading",
+        "type": "bedReading",
+        "name": "左床头阅读灯",
+        "cx": 7718,
+        "cy": 10884,
+        "w": 120,
+        "d": 180,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 230,
+        "scanElevation": 1370,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1600,
+        "requestedCenterHeight": 1485,
+        "powered": false
+      },
+      {
+        "id": "bed-b-right-switch",
+        "type": "bedSwitch2",
+        "name": "右床头双开开关",
+        "cx": 9936,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807
+      },
+      {
+        "id": "bed-b-right-socket-1",
+        "type": "bedSocket",
+        "name": "右床头插座1",
+        "cx": 10052,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-right-socket-2",
+        "type": "bedSocket",
+        "name": "右床头插座2",
+        "cx": 10168,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-right-reading",
+        "type": "bedReading",
+        "name": "右床头阅读灯",
+        "cx": 10068,
+        "cy": 10884,
+        "w": 120,
+        "d": 180,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 230,
+        "scanElevation": 1370,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1600,
+        "requestedCenterHeight": 1485,
+        "powered": false
+      },
+      {
+        "id": "bed-b-entry-switch",
+        "type": "bedSwitch1",
+        "name": "门外右手墙主灯开关",
+        "cx": 10801,
+        "cy": 11600,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "requestedCenterHeight": 1257,
+        "heightProvisional": false
       }
     ],
     "unverified": false,
@@ -2959,9 +3121,13 @@
       {
         "zh": "卧室B床宽按用户确认改为1800毫米。主矩形净宽3500减床宽1800及门侧到墙750，左侧过道净宽950毫米；门侧扣除暖气片后净距仍为600毫米。",
         "en": "Bedroom B bed width confirmed at 1800 mm. The 3500 mm clear main width minus 1800 mm bed and 750 mm door-side wall clearance leaves 950 mm on the left; radiator-side clear passage remains 600 mm."
+      },
+      {
+        "zh": "卧室B两侧床头：各一组双开开关和两个插座，上沿齐平距地850毫米；开关靠床边缘距床架侧边100毫米，插座向远离床的一侧排列。两盏阅读灯分别正对床头柜中心，上沿高1600毫米。主灯由门外右手墙、左右床头三处控制；每侧双开另一键仅控制本侧阅读灯。门外指站在走廊面向房门时右手墙；门外开关上沿距地1300毫米；器件外形尺寸为暂定示意。",
+        "en": "Each bedside has a two-gang switch and two unswitched sockets, with upper edges 850 mm above the finished floor. The switch edge is 100 mm from the bed side; sockets extend away from the bed. Reading lights are aligned above the nightstands with upper edges at 1600 mm. The main light is controlled at the outside entrance and both bedsides; each reading light has independent bedside control. The entrance switch is on the right-hand wall when facing the bedroom from outside. Its upper edge is 1300 mm above the finished floor. Product envelopes are provisional."
       }
     ],
-    "revision": 8,
+    "revision": 9,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -3228,11 +3394,63 @@
         "labelEn": "Approx. window width 4000",
         "labelRotation": 0
       }
-    ]
+    ],
+    "bedroomBMainOn": true,
+    "bedroomBElectrical": {
+      "version": 1,
+      "bedsidePanelTopHeight": 850,
+      "readingTopHeight": 1600,
+      "switchBedEdgeClearance": 100,
+      "doorSwitchTopHeight": 1300,
+      "doorSwitchHeightMeasured": true,
+      "productDimensionsMeasured": false,
+      "fixtureIds": [
+        "bed-b-left-switch",
+        "bed-b-left-socket-1",
+        "bed-b-left-socket-2",
+        "bed-b-left-reading",
+        "bed-b-right-switch",
+        "bed-b-right-socket-1",
+        "bed-b-right-socket-2",
+        "bed-b-right-reading",
+        "bed-b-entry-switch"
+      ],
+      "switches": [
+        {
+          "id": "bed-b-entry-switch",
+          "label": "门外右手墙",
+          "targets": [
+            "main"
+          ]
+        },
+        {
+          "id": "bed-b-left-switch",
+          "label": "左床头双开",
+          "targets": [
+            "main",
+            "bed-b-left-reading"
+          ]
+        },
+        {
+          "id": "bed-b-right-switch",
+          "label": "右床头双开",
+          "targets": [
+            "main",
+            "bed-b-right-reading"
+          ]
+        }
+      ],
+      "mainFixture": {
+        "roomId": "BED_B",
+        "source": "existing-room-ceiling-light"
+      },
+      "doorSwitchLocation": "outside-entry-facing-door-right",
+      "socketSupply": "always-on"
+    }
   },
   "state": {
     "planId": "import-mw37nmuk-pyvja",
-    "planRevision": 8,
+    "planRevision": 9,
     "furniture": [
       {
         "id": "fmw3cx47q62",
@@ -3331,7 +3549,8 @@
         "w": 550,
         "d": 400,
         "rot": 0,
-        "color": "#e8dccb"
+        "color": "#e8dccb",
+        "bareTop": true
       },
       {
         "id": "source-furniture-07",
@@ -3342,7 +3561,8 @@
         "w": 550,
         "d": 400,
         "rot": 0,
-        "color": "#e8dccb"
+        "color": "#e8dccb",
+        "bareTop": true
       },
       {
         "id": "source-furniture-08",
@@ -4027,6 +4247,166 @@
         "color": "#f2f2ed",
         "scanHeight": 1020,
         "scanElevation": 150
+      },
+      {
+        "id": "bed-b-left-switch",
+        "type": "bedSwitch2",
+        "name": "左床头双开开关",
+        "cx": 7850,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807
+      },
+      {
+        "id": "bed-b-left-socket-1",
+        "type": "bedSocket",
+        "name": "左床头插座1",
+        "cx": 7734,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-left-socket-2",
+        "type": "bedSocket",
+        "name": "左床头插座2",
+        "cx": 7618,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-left-reading",
+        "type": "bedReading",
+        "name": "左床头阅读灯",
+        "cx": 7718,
+        "cy": 10884,
+        "w": 120,
+        "d": 180,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 230,
+        "scanElevation": 1370,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1600,
+        "requestedCenterHeight": 1485,
+        "powered": false
+      },
+      {
+        "id": "bed-b-right-switch",
+        "type": "bedSwitch2",
+        "name": "右床头双开开关",
+        "cx": 9936,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807
+      },
+      {
+        "id": "bed-b-right-socket-1",
+        "type": "bedSocket",
+        "name": "右床头插座1",
+        "cx": 10052,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-right-socket-2",
+        "type": "bedSocket",
+        "name": "右床头插座2",
+        "cx": 10168,
+        "cy": 10800,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 764,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 850,
+        "requestedCenterHeight": 807,
+        "supply": "always-on"
+      },
+      {
+        "id": "bed-b-right-reading",
+        "type": "bedReading",
+        "name": "右床头阅读灯",
+        "cx": 10068,
+        "cy": 10884,
+        "w": 120,
+        "d": 180,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 230,
+        "scanElevation": 1370,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1600,
+        "requestedCenterHeight": 1485,
+        "powered": false
+      },
+      {
+        "id": "bed-b-entry-switch",
+        "type": "bedSwitch1",
+        "name": "门外右手墙主灯开关",
+        "cx": 10801,
+        "cy": 11600,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "requestedCenterHeight": 1257,
+        "heightProvisional": false
       }
     ],
     "rooms": {
@@ -4097,6 +4477,7 @@
       "w15",
       "w16"
     ],
-    "measures": []
+    "measures": [],
+    "bedroomBMainOn": true
   }
 }

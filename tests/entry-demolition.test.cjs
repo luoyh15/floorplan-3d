@@ -26,7 +26,7 @@ test('the demolition preview removes the entry partitions and inner doors in its
   }
   assert.equal(run("DOORS.some(d=>d.name.startsWith('入户内门'))"),false);
   assert.equal(run("DOORS.filter(d=>d.name.startsWith('入户外门')).length"),2);
-  assert.equal(run('state.furniture.length'),72);
+  assert.equal(run('state.furniture.length'),81);
   assert.deepEqual(run('state.furniture'),doc.state.furniture);
 });
 test('existing saves migrate wall references once and preserve furniture, finishes and measurements',()=>{
@@ -38,7 +38,7 @@ test('existing saves migrate wall references once and preserve furniture, finish
   saved.measures=[{a:{x:0,y:0},b:{x:1000,y:0}}];
   const run=app(saved),migrated=run('state');
   assert.deepEqual(migrated.demolished,['w47','w58']);
-  assert.equal(migrated.planRevision,8);
+  assert.equal(migrated.planRevision,9);
   assert.deepEqual(migrated.furniture,saved.furniture);
   assert.deepEqual(migrated.rooms,saved.rooms);
   assert.deepEqual(migrated.measures,saved.measures);
@@ -54,7 +54,7 @@ test('revision 2 saves resize every nightstand without moving furniture or chang
   const migrated=app(saved)('state');
   assert.deepEqual(migrated.furniture,expected);
   assert.equal(migrated.furniture.filter(f=>f.type==='nightstand').length,4);
-  assert.equal(migrated.planRevision,8);
+  assert.equal(migrated.planRevision,9);
   assert.deepEqual(app(migrated)('state'),migrated);
 });
 test('floor polygons cover the former entry walls without moving the dining room',()=>{

@@ -2501,6 +2501,7 @@ const MATS = {
 };
 // 家具库：[类型, 名称, 宽, 深, 颜色]
 const LIB = [
+  {cat:'床头电气',items:[['bedSwitch1','单开主灯开关',86,12,'#f5f3eb'],['bedSwitch2','双开床头开关',86,12,'#f5f3eb'],['bedSocket','床头插座',86,12,'#f5f3eb'],['bedReading','阅读灯',120,180,'#f5f3eb']]},
   {cat:'卧室', items:[
     ['bed','双人床 1.8m',1800,2000,'#c9d6df'],['bed','双人床 1.5m',1500,2000,'#d8c7dc'],['bed','单人床',1200,2000,'#e8d5b5'],
     ['crib','婴儿床',1250,700,'#efe3d0'],['nightstand','床头柜',450,400,'#e8dccb'],['wardrobe','衣柜',2000,600,'#efe6d8'],
@@ -8948,6 +8949,73 @@ function upgradeBedroomB180(s){
   plan.revision=8;doc.state.planRevision=8;
 }
 
+// 开关插座按面板上沿距地 850 mm，门外开关上沿 1300 mm；阅读灯上沿高1600 mm。
+function bedroomBElectricalFixtures(furniture){
+  const bed=furniture.find(f=>f.id==='source-furniture-02');if(!bed) return [];
+  const fixtures=[],wallY=10794,panel=86,pitch=116;
+  const add=(id,type,name,cx,cy,w,d,h,level,rot=0,extra={})=>{
+    const centerReference=false,bottom=level-h;
+    fixtures.push({id,type,name,cx,cy,w,d,rot,color:'#f5f3eb',scanHeight:h,scanElevation:bottom,electricalPoint:true,heightReference:centerReference?'center':'top',requestedMountHeight:level,requestedCenterHeight:bottom+h/2,...extra});
+  };
+  for(const [side,sign,nightstandId] of [['left',-1,'source-furniture-06'],['right',1,'source-furniture-07']]){
+    const label=side==='left'?'左':'右',cab=furniture.find(f=>f.id===nightstandId),edge=bed.cx+sign*bed.w/2;
+    const switchX=edge+sign*(100+panel/2);
+    add('bed-b-'+side+'-switch','bedSwitch2',label+'床头双开开关',switchX,wallY+6,86,12,86,850);
+    for(let i=1;i<=2;i++) add('bed-b-'+side+'-socket-'+i,'bedSocket',label+'床头插座'+i,switchX+sign*pitch*i,wallY+6,86,12,86,850,0,{supply:'always-on'});
+    add('bed-b-'+side+'-reading','bedReading',label+'床头阅读灯',cab?.cx || switchX,wallY+90,120,180,230,1600,0,{powered:false});
+  }
+  // 从走廊面向房门，右手墙是平面图西侧墙的走廊面，朝东安装。
+  add('bed-b-entry-switch','bedSwitch1','门外右手墙主灯开关',10801,11600,86,12,86,1300,270,{heightProvisional:false});
+  return fixtures;
+}
+function upgradeBedroomBElectrical(s){
+  s.furniture.filter(f=>['source-furniture-06','source-furniture-07'].includes(f.id)).forEach(f=>f.bareTop=true);
+  for(const f of bedroomBElectricalFixtures(s.furniture)) if(!s.furniture.some(old=>old.id===f.id)) s.furniture.push(f);
+  if(typeof s.bedroomBMainOn!=='boolean') s.bedroomBMainOn=true;
+}
+function bedroomBSwitchTarget(plan,id,key){
+  if(!Number.isInteger(key) || key<0) return null;
+  return plan.bedroomBElectrical?.switches.find(s=>s.id===id)?.targets[key] || null;
+}
+function bedroomBTargetOn(s,target){return target==='main' ? s.bedroomBMainOn!==false : s.furniture.find(f=>f.id===target)?.powered===true;}
+function applyBedroomBSwitch(s,plan,id,key){
+  const target=bedroomBSwitchTarget(plan,id,key);if(!target) return false;
+  if(target==='main') s.bedroomBMainOn=!bedroomBTargetOn(s,target);
+  else {const lamp=s.furniture.find(f=>f.id===target);if(!lamp || lamp.type!=='bedReading') return false;lamp.powered=!lamp.powered;}
+  return true;
+}
+function toggleBedroomBControl(id,key){
+  if(!bedroomBSwitchTarget(activePlan,id,key)) return;
+  mutate(()=>applyBedroomBSwitch(state,activePlan,id,key));
+}
+function bedroomBElectricalPanel(id){
+  const scheme=activePlan.bedroomBElectrical;if(!scheme) return '';
+  const points=state.furniture.filter(f=>scheme.fixtureIds.includes(f.id));
+  if(id && !points.some(f=>f.id===id)) return '';
+  const rows=(id?points.filter(f=>f.id===id):points).map(f=>{
+    const centerReference=f.heightReference==='center',level=(f.scanElevation || 0)+(f.scanHeight ?? (centerReference?230:86))*(centerReference?.5:1);
+    const bed=state.furniture.find(f=>f.id==='source-furniture-02');
+    const gap=f.type==='bedSwitch2' && bed ? Math.abs(f.cx-bed.cx)-bed.w/2-f.w/2 : null;
+    return `<tr><td>${esc(f.name)}${f.heightProvisional?'（高度暂定）':''}</td><td>${centerReference?'中心':'上沿'} ${Math.round(level)} mm${gap!==null?` · 距床边 ${Math.round(gap)} mm`:''}</td></tr>`;
+  }).join('');
+  const switches=scheme.switches.filter(s=>!id || s.id===id).map(s=>`<div class="actions">${s.targets.map((target,key)=>`<button type="button" class="btn" data-bed-b-switch="${esc(s.id)}" data-bed-b-key="${key}">${esc(s.label)} · ${target==='main'?'主灯':target.includes('left')?'左阅读灯':'右阅读灯'}：${bedroomBTargetOn(state,target)?'开':'关'}</button>`).join('')}</div>`).join('');
+  return `<section><h3>卧室B灯控与点位</h3><p>主灯：门外、左右床头三处控制。阅读灯：左右独立。插座不受灯控开关影响。</p>${switches}<table><thead><tr><th>点位</th><th>高度基准 / 边缘定位</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">床头开关及插座上沿距地 85 cm；阅读灯上沿距地 160 cm；门外开关上沿距地 130 cm。产品外形为可调整示意。</p></section>`;
+}
+function bindBedroomBControls(){
+  if(!activePlan.bedroomBElectrical) return;
+  document.querySelectorAll('#panel [data-bed-b-key]').forEach(button=>button.onclick=()=>toggleBedroomBControl(button.dataset.bedBSwitch,Number(button.dataset.bedBKey)));
+}
+{
+  const doc=DEMOLITION_PREVIEW_DOCUMENT,plan=doc.plan;
+  upgradeBedroomBElectrical(plan);upgradeBedroomBElectrical(doc.state);
+  plan.bedroomBElectrical={version:1,bedsidePanelTopHeight:850,readingTopHeight:1600,switchBedEdgeClearance:100,doorSwitchTopHeight:1300,doorSwitchHeightMeasured:true,productDimensionsMeasured:false,
+    fixtureIds:doc.state.furniture.filter(f=>f.electricalPoint).map(f=>f.id),
+    switches:[{id:'bed-b-entry-switch',label:'门外右手墙',targets:['main']},{id:'bed-b-left-switch',label:'左床头双开',targets:['main','bed-b-left-reading']},{id:'bed-b-right-switch',label:'右床头双开',targets:['main','bed-b-right-reading']}],
+    mainFixture:{roomId:'BED_B',source:'existing-room-ceiling-light'},doorSwitchLocation:'outside-entry-facing-door-right',socketSupply:'always-on'};
+  plan.notes.push({zh:'卧室B两侧床头：各一组双开开关和两个插座，上沿齐平距地850毫米；开关靠床边缘距床架侧边100毫米，插座向远离床的一侧排列。两盏阅读灯分别正对床头柜中心，上沿高1600毫米。主灯由门外右手墙、左右床头三处控制；每侧双开另一键仅控制本侧阅读灯。门外指站在走廊面向房门时右手墙；门外开关上沿距地1300毫米；器件外形尺寸为暂定示意。',en:'Each bedside has a two-gang switch and two unswitched sockets, with upper edges 850 mm above the finished floor. The switch edge is 100 mm from the bed side; sockets extend away from the bed. Reading lights are aligned above the nightstands with upper edges at 1600 mm. The main light is controlled at the outside entrance and both bedsides; each reading light has independent bedside control. The entrance switch is on the right-hand wall when facing the bedroom from outside. Its upper edge is 1300 mm above the finished floor. Product envelopes are provisional.'});
+  plan.revision=9;doc.state.planRevision=9;
+}
+
 const BUILTIN_INITIAL_STATES = {[DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state};
 const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
@@ -9059,6 +9127,7 @@ function fixState(s){
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<5) upgradeBedroomBBedAndWindow(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<6) upgradeBedroomBDoorRadiator(s);
   if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<8) upgradeBedroomB180(s);
+  if(PLAN_ID===DEMOLITION_PREVIEW_DOCUMENT.plan.id && oldRevision<9) upgradeBedroomBElectrical(s);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -9225,6 +9294,7 @@ const DASH = 'stroke-dasharray="4 3"';
 
 function furnSVG(t,w,d,c,options={}){
   const x = -w/2, y = -d/2, m = Math.min(w,d);
+  if(t==='nightstand' && options.bareTop) return rc(x,y,w,d,c,'rx="30"');
   switch (t){
     case 'bed': {
       let s = rc(x,y,w,d,'#fbf8f2','rx="30"') + rc(x,y,w,Math.min(90,d*.05),shade(c,.62),'rx="20"');
@@ -9255,6 +9325,14 @@ function furnSVG(t,w,d,c,options={}){
       for(let i=1;i<n;i++) s+=ln(x+w*i/n,y+12,x+w*i/n,y+d-12);
       return s;
     }
+    case 'bedSwitch1': case 'bedSwitch2': {
+      const n=t==='bedSwitch2'?2:1;
+      let s=rc(x,y,w,d,c);
+      for(let i=1;i<n;i++) s+=ln(x+w*i/n,y,x+w*i/n,y+d);
+      return s;
+    }
+    case 'bedSocket': return rc(x,y,w,d,c)+ln(x+w*.3,y,x+w*.3,y+d)+ln(x+w*.7,y,x+w*.7,y+d);
+    case 'bedReading': return rc(x,y,w,d,'#e2d6b9','rx="10"')+ec(0,d*.2,w*.35,d*.18,options.powered?'#ffe5a4':'#fbf8ef');
     case 'nightstand': return rc(x,y,w,d,c,'rx="30"') + `<circle r="${m*.24}" fill="#fff6dd" ${ST}/>` + `<circle r="${m*.08}" fill="${shade(c,.8)}" ${ST}/>`;
     case 'wardrobe': {
       let s = rc(x,y,w,d,c) + ln(x+50,0,x+w-50,0);
@@ -9543,7 +9621,7 @@ function renderSel(){
 }
 
 function renderAll(){
-  renderGrid(); renderRooms(); renderFurn(); renderWalls(); renderLabels(); renderMeasure(); renderSel(); renderPanel(); updateHeader();
+  renderGrid(); renderRooms(); renderFurn(); renderWalls(); renderDims(); renderLabels(); renderMeasure(); renderSel(); renderPanel(); updateHeader();
   window.View3D?.sync();
 }
 
@@ -9714,9 +9792,10 @@ function roomPanel(r){
     <div class="total"><span>${tr('材料估价','Estimated cost')}</span><b>¥${Math.round(a*MATS[st.mat].price*1.05).toLocaleString()}</b></div></section>
   <section><h3>${tr('房间内家具','Furniture in room')} <small>${tr(`${inside.length} 件`, `${inside.length} items`)}</small></h3>
     <table>${inside.map(f => `<tr class="click" data-fid="${f.id}"><td>${esc(nm(f.name))}</td><td class="r muted">${f.w}×${f.d}</td></tr>`).join('') || `<tr><td class="muted">${tr('暂无','None')}</td></tr>`}</table>
-    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`;
+    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`+(r.id==='BED_B'?bedroomBElectricalPanel():'');
 }
 function bindRoomPanel(){
+  bindBedroomBControls();
   const id = ui.sel.id;
   $('#rName').onchange = e => mutate(() => state.rooms[id].name = e.target.value.trim() || state.rooms[id].name);
   document.querySelectorAll('#panel [data-mat]').forEach(b => b.onclick = () => mutate(() => state.rooms[id].mat = b.dataset.mat));
@@ -9741,9 +9820,10 @@ function furnPanel(f){
       <button class="btn" id="aTop">${tr('置于顶层','Bring to front')}</button><button class="btn" id="aBot">${tr('置于底层','Send to back')}</button>
       <button class="btn danger" id="aDel">${tr('删除','Delete')}</button><button class="btn" id="back">${tr('← 返回','← Back')}</button>
     </div></section>
-  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`;
+  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id);
 }
 function bindFurnPanel(f){
+  bindBedroomBControls();
   const upd = (fn) => mutate(() => { const g = getF(f.id); if (g) fn(g); });
   const num = (id, fn) => $(id).onchange = e => { const v = parseFloat(e.target.value); if (!isNaN(v)) upd(g => fn(g, v)); };
   $('#fName').onchange = e => upd(g => g.name = e.target.value.trim() || g.name);
@@ -10795,12 +10875,32 @@ function buildFurniture(f){
       for(let i=0;i<Math.max(4,Math.round(w/.07));i++) g.add(rbox(rib-.009,.52,d-.02,enamel,-w/2+rib*(i+.5),.04,0,.008));
       break;
     }
+    case 'bedSwitch1': case 'bedSwitch2': case 'bedSocket': {
+      const h=M(f.scanHeight || 86),plate=mat(c,{roughness:.35});
+      g.add(rbox(w,h,d,plate,0,0,0,.004));
+      if(f.type==='bedSocket'){
+        for(const [x,y] of [[-.02,h*.64],[.02,h*.64],[0,h*.35]]) g.add(box(.007,.016,.003,'#454944',x,y,d/2+.002));
+      }else{
+        const n=f.type==='bedSwitch2'?2:1;
+        for(let i=0;i<n;i++) g.add(rbox(w/n-.008,h-.018,.004,mat('#faf9f3'),-w/2+w*(i+.5)/n,.009,d/2+.002,.002));
+      }
+      break;
+    }
+    case 'bedReading': {
+      const metal=mat(c,{roughness:.35}),on=f.powered===true;
+      g.add(rbox(w,.23,.02,metal,0,0,bz+.01,.005));
+      g.add(rod([0,.12,bz+.02],[0,.12,.055],.009,metal));
+      g.add(rbox(.10,.07,.06,metal,0,.08,.06,.01));
+      g.add(box(.08,.045,.004,mat(on?'#fff1c8':'#e9e6db',{emissive:'#ffd991',emissiveIntensity:on?1.8:0}),0,.0925,.092));
+      const light=new THREE.PointLight(0xffdb9c,on?.7:0,2.8,2);light.position.set(0,.11,.18);g.add(light);
+      break;
+    }
     case 'nightstand': {
       const wm = woodM(c);
       legs(g, w, d, .1, woodM('#5a4a3b'), .04, .014);
       g.add(rbox(w, .4, d - .02, wm, 0, .1, -.01, .012));
       fronts(g, -w/2 + .02, .12, w - .04, .36, d/2 - .02, 1, 2, wm, 'bar');
-      tableLamp(g, -w*.12, .5, -d*.12);
+      if(!f.bareTop) tableLamp(g, -w*.12, .5, -d*.12);
       g.add(box(.16, .025, .22, '#2f5d62', w*.24, .5, .04), box(.14, .02, .2, '#e6dccd', w*.24, .525, .04));
       break;
     }
@@ -11309,8 +11409,8 @@ function buildArch(){
     const ceil = new THREE.Mesh(cg, mat('#fbfaf7', {roughness:1})); ceil.position.y = H; ceil.visible = top >= H; archUp.add(ceil);
     if (r.at){
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .02, 32), new THREE.MeshStandardMaterial({color:'#fff', emissive:'#fff2d6', emissiveIntensity:.3}));
-      lamp.position.set(wx(r.at[0]), H - .012, wz(r.at[1])); lamp.visible = top >= H; lampG.add(lamp);
-      const pl = new THREE.PointLight(0xffd9a8, 0, 7, 1.6); pl.position.set(wx(r.at[0]), H - .25, wz(r.at[1])); lampG.add(pl);
+      lamp.position.set(wx(r.at[0]), H - .012, wz(r.at[1])); lamp.visible = top >= H; lamp.userData.room=r.id; lampG.add(lamp);
+      const pl = new THREE.PointLight(0xffd9a8, 0, 7, 1.6); pl.position.set(wx(r.at[0]), H - .25, wz(r.at[1])); pl.userData.room=r.id; lampG.add(pl);
     }
   });
   (activePlan.pipes || []).forEach(pipe=>{
@@ -11422,7 +11522,7 @@ function buildLabels(){
 // 只重建变化的部分
 function sync(force){
   if (!inited || (!active && !force)) return;
-  const a = JSON.stringify([state.rooms, state.demolished, opt.cut]), f = JSON.stringify(state.furniture), l = JSON.stringify([state.rooms, opt.cut]);
+  const a = JSON.stringify([state.rooms, state.demolished, opt.cut, state.bedroomBMainOn]), f = JSON.stringify(state.furniture), l = JSON.stringify([state.rooms, opt.cut]);
   if (force || a !== sigArch){ sigArch = a; buildArch(); }
   if (force || f !== sigFurn){ sigFurn = f; buildFurn(); }
   if (force || l !== sigLabels){ sigLabels = l; buildLabels(); }
@@ -11446,7 +11546,7 @@ function applyLight(){
   hemi.intensity = opt.night ? .12 : 1.1;
   scene.background = new THREE.Color(opt.night ? 0x1c2130 : 0xf7f4ee);
   ground.material.color.set(opt.night ? 0x2a2e38 : 0xf2eee7);
-  lampG.children.forEach(o => { if (o.isPointLight) o.intensity = opt.night ? 6 : 0; else o.material.emissiveIntensity = opt.night ? 2 : .3; });
+  lampG.children.forEach(o => { const on=!activePlan.bedroomBElectrical || o.userData.room!=='BED_B' || state.bedroomBMainOn!==false; if (o.isPointLight) o.intensity = on && opt.night ? 6 : 0; else o.material.emissiveIntensity = on ? (opt.night ? 2 : .3) : 0; });
   renderer.toneMappingExposure = opt.night ? 1.25 : 1.05;
   envK = opt.night ? .15 : 1; matCache.forEach(m => { if (m.envMap) m.envMapIntensity = m.userData.env*envK; });
   const h = Math.floor(opt.hour), m = Math.round((opt.hour - h)*60);
@@ -11740,6 +11840,7 @@ window.View3D = {enter, exit, relang, resetPlan, sync:() => sync(), shot, ground
 </script>
 </body>
 </html>
+
 
 
 
