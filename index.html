@@ -18744,6 +18744,27 @@ function upgradeBalconyB56(s,plan){
   p.notes.push({zh:'阳台B按已确认净宽1300毫米校准：右侧墙与卫生间A墙同厚200毫米、内外表面完全共线，两段窗洞边带也按200毫米对齐；右墙固定，左侧外窗及墙内表面向内调整。保留卫生间A窗位和窗宽，下侧窗间墙接头避让窗洞。靠外窗的左台改为洗衣机，右台为烘干机，两台平面尺寸均600×800毫米，背靠下侧墙，两侧各留25、中间50毫米，合计余量100毫米。',en:'Balcony B is calibrated to the confirmed 1300 mm clear width. Its east wall and bathroom A wall share 200 mm thickness and aligned inner/outer faces; both window bands follow the same thickness. Keep the east wall fixed and move the west glazing/wall face inward. Preserve bathroom A window placement and width, fitting the lower pier around its opening. The left/outside unit becomes a washer and the right remains a dryer; each footprint is 600 by 800 mm, against the south wall, with 25 mm side gaps and 50 mm between units, totaling 100 mm spare width.'});
   p.revision=56;doc.state.planRevision=56;
 }
+// Revision 57: concise component names; identifiers, geometry and controls stay intact.
+function simpleComponentName(f){
+  const basic={bed:'床',wardrobe:'衣柜',nightstand:'床头柜',vanity:'洗手池',toilet:'马桶',shower:'淋浴房',bathtub:'浴缸',ksink:'水槽',fridge:'冰箱',radiator:'暖气片'};
+  if(basic[f.type])return basic[f.type];
+  if(f.type==='counter')return f.includesWallCabinets?'台面+吊柜':'台面';
+  if(f.type==='cabinet'&&f.drawerOnly)return '斗柜';
+  return f.name.replace(/^(?:卧室[ABC]|卫生间[ABC]|卫[ABC]|阳台[ABC]|过道[ABC]|主卧|客厅|餐厅|厨房)/,'').replace(/（[^）]*(?:cm|毫米|厘米|示意|约)[^）]*）/gi,'').trim() || f.name;
+}
+function upgradeComponentNames57(s,plan){
+  for(const change of plan.componentNamingSpec.renames){const f=s.furniture.find(f=>f.id===change.id);if(f&&f.name===change.before)f.name=change.name;}
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,renames=doc.state.furniture.map(f=>({id:f.id,before:f.name,name:simpleComponentName(f)})).filter(c=>c.before!==c.name);
+  p.componentNamingSpec={revision:57,renames};
+  upgradeComponentNames57(doc.state,p);
+  const byId=new Map(renames.map(c=>[c.id,c]));
+  function updatePresets(value){if(!value||typeof value!=='object')return;const change=byId.get(value.id);if(change&&value.name===change.before)value.name=change.name;for(const child of Object.values(value))if(child&&typeof child==='object')updatePresets(child);}
+  for(const [key,value] of Object.entries(p))if(key!=='componentNamingSpec')updatePresets(value);
+  p.notes.push({zh:'组件名称统一精简：普通家具使用床、衣柜、床头柜、洗手池、马桶等通用名称，去掉房间前缀、重复描述和名称中的尺寸。开关插座等保留必要的用途、位置与编号。组件ID、尺寸、位置、房间关联、门窗和控制关系保持；本次未移动卫生间A窗户。',en:'Use concise component names such as bed, wardrobe, nightstand, basin and toilet, removing room prefixes, redundant descriptions and size text. Electrical points retain useful purpose, position and numbering. IDs, dimensions, positions, room associations, openings and controls remain unchanged; bathroom A window is not moved.'});
+  p.revision=57;doc.state.planRevision=57;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19131,6 +19152,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<54) upgradeWardrobeTemplate54(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<55) fitBedroomBWardrobe55(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<56) upgradeBalconyB56(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<57) upgradeComponentNames57(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -20247,6 +20269,7 @@ function pushOut(f){
 }
 function addItem(it, x, y){ if(!ui.editing || (SERVICE_SYSTEM[it[0]] && !canEditMep())) return;
   const [type,name,w,d,color] = it, f = F(type,name,Math.round(x/10)*10,Math.round(y/10)*10,w,d,0,color);
+  if(activePlan.componentNamingSpec)f.name=simpleComponentName(f);
   pushOut(f);
   ui.sel = {kind:'furn', id:f.id};
   mutate(() => type==='rug' ? state.furniture.unshift(f) : state.furniture.push(f));
