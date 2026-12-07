@@ -6,6 +6,8 @@
 
 新增「我的户型 · 可拆效果测试版」（`floorplans/demolition-preview.json`），可从顶部户型列表切换。首次打开使用上传文件中最终保存的 71 件家具、8 段拆墙标记、房间地面材料与测量记录；之后的编辑独立保存，恢复默认也回到这份完整方案。现有户型继续保留。
 
+新增「我家-装修版」（`floorplans/home-renovation.json`），来自 `codex/web-floorplan-measurements` 分支的实测户型 revision 45，包含 138 件家具、灯控、暖通出风口和局部吊顶。它以独立户型加入，原有四个户型和保存键继续保留；可从顶部户型列表切换，各自编辑、保存、恢复默认和导入导出互不覆盖。装修版使用 `home-renovation` 标识和 `huxing-design-home-renovation-v1` 保存键。
+
 ## 当前户型：2026-11-05 新户型图
 
 “我的户型”已替换为最新图片的四室两厅四卫模型：增加厨房旁卫浴、独立生活阳台和入户玄关；南侧弧形外沿贯穿卧室与景观阳台，取消原主卧南侧小阳台。层高沿用已确认的 3.3 m，北侧套房保留为保姆房，主卧侧窗保留两扇外开窗。原图标注模糊，平面按清晰轮廓约 20 mm/像素估算；墙厚、门窗及家具采用暂定尺寸，面积按当前轮廓计算，需实测复核。
@@ -24,7 +26,7 @@
 
 户型坐标单位为 mm，原点取左侧主卧外墙中心线与最北侧墙中心线的交点。`WALLS` 的可选第六项是斜墙多边形；`WINS` 使用 `{a, b, t, sill, head}` 定义中心线端点、厚度（mm）及窗台/窗顶高度（m）。弧窗由连续窗段组成。
 
-验证：`node --test tests/*.test.cjs`。
+验证：先运行 `npm ci --prefix tests/geometry-runtime --ignore-scripts`，再运行 `node --test tests/*.test.cjs`。
 
 ## iPhone 扫描建模
 
@@ -100,7 +102,7 @@ python3 -m http.server 8000
 
 ## 从 GitHub 部署到 Netlify
 
-仓库根目录的 `netlify.toml` 已配置构建与发布目录。Netlify 连接 GitHub 仓库后会自动读取配置：构建命令为 `mkdir -p dist && cp index.html dist/index.html`，发布目录为 `dist`。仅发布网站所需的 `index.html`，无需安装依赖。
+仓库根目录的 `netlify.toml` 已配置构建与发布目录。Netlify 连接 GitHub 仓库后会自动读取配置：构建命令为 `node scripts/build-web.mjs`，发布目录为 `dist`。发布网页、3D 显示模块及户型 JSON，无需安装运行时依赖。
 
 在 Netlify 导入 GitHub 仓库并选择部署分支；若要保留已有网址，请在原项目中连接仓库。连接完成后，向所选分支推送新提交即可自动更新网站。浏览器本地保存的个人布置仍需另行导出 JSON 备份。
 
