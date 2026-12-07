@@ -606,6 +606,20 @@
         7315,
         8224,
         "e"
+      ],
+      [
+        15393,
+        1365,
+        16380,
+        1987,
+        "e"
+      ],
+      [
+        15593,
+        1987,
+        16380,
+        2609,
+        "e"
       ]
     ],
     "windows": [
@@ -2330,11 +2344,15 @@
             1365
           ],
           [
-            16380,
-            1365
+            15393,
+            1987
           ],
           [
-            16380,
+            15593,
+            1987
+          ],
+          [
+            15593,
             2609
           ],
           [
@@ -2364,8 +2382,8 @@
         ],
         "mat": "wood",
         "at": [
-          15456,
-          2016
+          15040,
+          2100
         ]
       },
       {
@@ -2745,13 +2763,16 @@
       {
         "id": "source-furniture-19",
         "type": "ksink",
-        "name": "水槽",
-        "cx": 12681.5,
-        "cy": 3702,
-        "w": 1020,
+        "name": "水槽（约80cm）",
+        "cx": 13503,
+        "cy": 5394,
+        "w": 800,
         "d": 410,
-        "rot": 270,
-        "color": "#e1e6ea"
+        "rot": 180,
+        "color": "#e1e6ea",
+        "roomId": "KITCHEN",
+        "leftWallEdgeClearance": 600,
+        "widthApproximate": true
       },
       {
         "id": "source-furniture-20",
@@ -4856,6 +4877,155 @@
         "routeLength": 1530,
         "routeConfirmed": true,
         "ceilingTopClearanceIllustrative": 25
+      },
+      {
+        "id": "fmw38rtkf68",
+        "type": "counter",
+        "name": "厨房上墙台面+吊柜",
+        "cx": 13425.5,
+        "cy": 1665,
+        "w": 1845,
+        "d": 600,
+        "rot": 0,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "kitchen-west-counter",
+        "type": "counter",
+        "name": "厨房左墙上段台面+吊柜",
+        "cx": 12803,
+        "cy": 2620.5,
+        "w": 1311,
+        "d": 600,
+        "rot": 270,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true,
+        "hoodOpening": {
+          "start": 476,
+          "width": 800
+        }
+      },
+      {
+        "id": "kitchen-south-sink-counter",
+        "type": "counter",
+        "name": "厨房下墙水槽台面+吊柜",
+        "cx": 13203,
+        "cy": 5394,
+        "w": 1400,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "kitchen-dishwasher-counter",
+        "type": "counter",
+        "name": "洗碗机上方台面+吊柜",
+        "cx": 14173,
+        "cy": 5394,
+        "w": 540,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true,
+        "openBase": true
+      },
+      {
+        "id": "kitchen-south-end-counter",
+        "type": "counter",
+        "name": "厨房下墙门左台面+吊柜",
+        "cx": 14623,
+        "cy": 5394,
+        "w": 360,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "kitchen-east-counter",
+        "type": "counter",
+        "name": "厨房右墙台面+吊柜",
+        "cx": 16080,
+        "cy": 4406.5,
+        "w": 1375,
+        "d": 600,
+        "rot": 90,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "kitchen-southeast-counter",
+        "type": "counter",
+        "name": "厨房下墙门右台面+吊柜",
+        "cx": 16041.5,
+        "cy": 5394,
+        "w": 677,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "fmw392nr875",
+        "type": "stove",
+        "name": "燃气灶",
+        "cx": 12803,
+        "cy": 2400,
+        "w": 750,
+        "d": 450,
+        "rot": 270,
+        "color": "#dcdcdc",
+        "roomId": "KITCHEN",
+        "wallReference": "storage-shared-wall"
+      },
+      {
+        "id": "fmw38w8k474",
+        "type": "fridge",
+        "name": "对开门冰箱",
+        "cx": 16030,
+        "cy": 3264,
+        "w": 910,
+        "d": 700,
+        "rot": 90,
+        "color": "#c9ced3",
+        "roomId": "KITCHEN",
+        "backWall": "east"
+      },
+      {
+        "id": "fmw38shgv70",
+        "type": "dishwasher",
+        "name": "洗碗机",
+        "cx": 14173,
+        "cy": 5394,
+        "w": 540,
+        "d": 530,
+        "rot": 180,
+        "color": "#c9ced3",
+        "roomId": "KITCHEN",
+        "scanHeight": 820
       }
     ],
     "unverified": false,
@@ -5099,9 +5269,13 @@
       {
         "zh": "卫生间A窗户在上一位置基础上向左平移50毫米，马桶中心同步向左平移50毫米，仍与窗户中心对齐；窗宽、窗台高度以及马桶前后位置不变。",
         "en": "Bathroom A window shifts 50 mm left from revision 47. The toilet center follows 50 mm left and remains centered below the window. Window width, sill height and toilet depth position remain unchanged."
+      },
+      {
+        "zh": "厨房整理：复原厨房与过道C之间的竖墙和带门洞横墙；过道C右侧两管道井按现有边界定位，上井左缘对齐上方墙端，下井紧邻上井、右墙及下墙，两井Y向等长，下井X向窄200毫米。两井各深622毫米、上井宽987毫米、下井宽787毫米为根据原图墙线推定，尚未实测。移除厨房岛台、配套吧椅和右侧高柜，改为四周台面+吊柜；灶靠储藏室共墙，水槽左缘距左墙600毫米、宽约800毫米，冰箱背靠右墙且上端贴过道C隔墙下沿。洗碗机保留并放入水槽旁的台面下方。台面深600毫米、吊柜和电器外形沿用示意。",
+        "en": "Kitchen partitions are restored. Two stacked shafts occupy corridor C east: upper left aligns with the north wall end, lower touches the upper shaft and east/south walls, both have equal Y depth and lower is 200 mm narrower. Their inferred dimensions are 987/787 mm widths and 622 mm depths, pending measurement. Islands, stools and the east tall unit are replaced by perimeter counters and wall cabinets. Stove uses the storage shared wall; sink starts 600 mm from the west wall and is about 800 mm wide. Fridge backs east and touches the corridor partition below. Dishwasher remains under the counter beside the sink. Cabinet and appliance dimensions remain illustrative."
       }
     ],
-    "revision": 48,
+    "revision": 49,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -6533,6 +6707,28 @@
         ],
         "label": "柱 600×1000",
         "fontSize": 58,
+        "color": "#ffffff"
+      },
+      {
+        "id": "pass-c-shaft-upper-label",
+        "type": "text",
+        "at": [
+          15886.5,
+          1676
+        ],
+        "label": "管道井 1",
+        "fontSize": 64,
+        "color": "#ffffff"
+      },
+      {
+        "id": "pass-c-shaft-lower-label",
+        "type": "text",
+        "at": [
+          15986.5,
+          2298
+        ],
+        "label": "管道井 2",
+        "fontSize": 64,
         "color": "#ffffff"
       }
     ],
@@ -10577,23 +10773,235 @@
       ],
       "fixtureDimensionsMeasured": false,
       "showerSegmentsMeasured": true
+    },
+    "kitchenLayoutSpec": {
+      "revision": 49,
+      "units": "mm",
+      "restoredWallIds": [
+        "w14",
+        "w15",
+        "w16"
+      ],
+      "restoredWallGroups": [
+        [
+          "w14"
+        ],
+        [
+          "w15",
+          "w16"
+        ]
+      ],
+      "shafts": [
+        {
+          "id": "pass-c-shaft-upper",
+          "rect": [
+            15393,
+            1365,
+            16380,
+            1987
+          ],
+          "wallIndex": 65
+        },
+        {
+          "id": "pass-c-shaft-lower",
+          "rect": [
+            15593,
+            1987,
+            16380,
+            2609
+          ],
+          "wallIndex": 66
+        }
+      ],
+      "shaftWidthDifference": 200,
+      "shaftDepth": 622,
+      "shaftAlignmentReference": "upper-left edge aligned with north-wall left end; lower touches upper, east and south walls",
+      "shaftDimensionsMeasured": false,
+      "counterDepth": 600,
+      "cabinetDimensionsMeasured": false,
+      "sinkLeftEdgeOffset": 600,
+      "sinkWidthApproximate": 800,
+      "removedFurnitureIds": [
+        "fmw3bsyth126",
+        "fmw397t3d76",
+        "fmw3cjfvn59",
+        "fmw3cr4fi61",
+        "fmw3e4wo072",
+        "fmw39aw1e77",
+        "fmw39fow681",
+        "fmw3ckesr60"
+      ],
+      "fixtures": [
+        {
+          "id": "fmw38rtkf68",
+          "type": "counter",
+          "name": "厨房上墙台面+吊柜",
+          "cx": 13425.5,
+          "cy": 1665,
+          "w": 1845,
+          "d": 600,
+          "rot": 0,
+          "color": "#e9e5de",
+          "roomId": "KITCHEN",
+          "bareTop": true,
+          "hideLabel": true,
+          "includesWallCabinets": true
+        },
+        {
+          "id": "kitchen-west-counter",
+          "type": "counter",
+          "name": "厨房左墙上段台面+吊柜",
+          "cx": 12803,
+          "cy": 2620.5,
+          "w": 1311,
+          "d": 600,
+          "rot": 270,
+          "color": "#e9e5de",
+          "roomId": "KITCHEN",
+          "bareTop": true,
+          "hideLabel": true,
+          "includesWallCabinets": true,
+          "hoodOpening": {
+            "start": 476,
+            "width": 800
+          }
+        },
+        {
+          "id": "kitchen-south-sink-counter",
+          "type": "counter",
+          "name": "厨房下墙水槽台面+吊柜",
+          "cx": 13203,
+          "cy": 5394,
+          "w": 1400,
+          "d": 600,
+          "rot": 180,
+          "color": "#e9e5de",
+          "roomId": "KITCHEN",
+          "bareTop": true,
+          "hideLabel": true,
+          "includesWallCabinets": true
+        },
+        {
+          "id": "kitchen-dishwasher-counter",
+          "type": "counter",
+          "name": "洗碗机上方台面+吊柜",
+          "cx": 14173,
+          "cy": 5394,
+          "w": 540,
+          "d": 600,
+          "rot": 180,
+          "color": "#e9e5de",
+          "roomId": "KITCHEN",
+          "bareTop": true,
+          "hideLabel": true,
+          "includesWallCabinets": true,
+          "openBase": true
+        },
+        {
+          "id": "kitchen-south-end-counter",
+          "type": "counter",
+          "name": "厨房下墙门左台面+吊柜",
+          "cx": 14623,
+          "cy": 5394,
+          "w": 360,
+          "d": 600,
+          "rot": 180,
+          "color": "#e9e5de",
+          "roomId": "KITCHEN",
+          "bareTop": true,
+          "hideLabel": true,
+          "includesWallCabinets": true
+        },
+        {
+          "id": "kitchen-east-counter",
+          "type": "counter",
+          "name": "厨房右墙台面+吊柜",
+          "cx": 16080,
+          "cy": 4406.5,
+          "w": 1375,
+          "d": 600,
+          "rot": 90,
+          "color": "#e9e5de",
+          "roomId": "KITCHEN",
+          "bareTop": true,
+          "hideLabel": true,
+          "includesWallCabinets": true
+        },
+        {
+          "id": "kitchen-southeast-counter",
+          "type": "counter",
+          "name": "厨房下墙门右台面+吊柜",
+          "cx": 16041.5,
+          "cy": 5394,
+          "w": 677,
+          "d": 600,
+          "rot": 180,
+          "color": "#e9e5de",
+          "roomId": "KITCHEN",
+          "bareTop": true,
+          "hideLabel": true,
+          "includesWallCabinets": true
+        },
+        {
+          "id": "fmw392nr875",
+          "type": "stove",
+          "name": "燃气灶",
+          "cx": 12803,
+          "cy": 2400,
+          "w": 750,
+          "d": 450,
+          "rot": 270,
+          "color": "#dcdcdc",
+          "roomId": "KITCHEN",
+          "wallReference": "storage-shared-wall"
+        },
+        {
+          "id": "source-furniture-19",
+          "type": "ksink",
+          "name": "水槽（约80cm）",
+          "cx": 13503,
+          "cy": 5394,
+          "w": 800,
+          "d": 410,
+          "rot": 180,
+          "color": "#e1e6ea",
+          "roomId": "KITCHEN",
+          "leftWallEdgeClearance": 600,
+          "widthApproximate": true
+        },
+        {
+          "id": "fmw38w8k474",
+          "type": "fridge",
+          "name": "对开门冰箱",
+          "cx": 16030,
+          "cy": 3264,
+          "w": 910,
+          "d": 700,
+          "rot": 90,
+          "color": "#c9ced3",
+          "roomId": "KITCHEN",
+          "backWall": "east"
+        },
+        {
+          "id": "fmw38shgv70",
+          "type": "dishwasher",
+          "name": "洗碗机",
+          "cx": 14173,
+          "cy": 5394,
+          "w": 540,
+          "d": 530,
+          "rot": 180,
+          "color": "#c9ced3",
+          "roomId": "KITCHEN",
+          "scanHeight": 820
+        }
+      ]
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 48,
+    "planRevision": 49,
     "furniture": [
-      {
-        "id": "fmw3bsyth126",
-        "type": "island",
-        "name": "岛台",
-        "cx": 12766.5,
-        "cy": 3515,
-        "w": 3260,
-        "d": 580,
-        "rot": 270,
-        "color": "#e9e5de"
-      },
       {
         "id": "source-furniture-01",
         "type": "bed",
@@ -10678,13 +11086,16 @@
       {
         "id": "source-furniture-19",
         "type": "ksink",
-        "name": "水槽",
-        "cx": 12681.5,
-        "cy": 3702,
-        "w": 1020,
+        "name": "水槽（约80cm）",
+        "cx": 13503,
+        "cy": 5394,
+        "w": 800,
         "d": 410,
-        "rot": 270,
-        "color": "#e1e6ea"
+        "rot": 180,
+        "color": "#e1e6ea",
+        "roomId": "KITCHEN",
+        "leftWallEdgeClearance": 600,
+        "widthApproximate": true
       },
       {
         "id": "fmw38ma0665",
@@ -10712,78 +11123,55 @@
         "id": "fmw38w8k474",
         "type": "fridge",
         "name": "对开门冰箱",
-        "cx": 15925,
-        "cy": 1715,
+        "cx": 16030,
+        "cy": 3264,
         "w": 910,
         "d": 700,
-        "rot": 0,
-        "color": "#c9ced3"
+        "rot": 90,
+        "color": "#c9ced3",
+        "roomId": "KITCHEN",
+        "backWall": "east"
       },
       {
         "id": "fmw38shgv70",
         "type": "dishwasher",
         "name": "洗碗机",
-        "cx": 12741.5,
-        "cy": 4575,
+        "cx": 14173,
+        "cy": 5394,
         "w": 540,
         "d": 530,
-        "rot": 270,
-        "color": "#c9ced3"
+        "rot": 180,
+        "color": "#c9ced3",
+        "roomId": "KITCHEN",
+        "scanHeight": 820
       },
       {
         "id": "fmw38rtkf68",
         "type": "counter",
-        "name": "厨房台面",
-        "cx": 13459.5,
-        "cy": 1690,
-        "w": 2260,
-        "d": 650,
+        "name": "厨房上墙台面+吊柜",
+        "cx": 13425.5,
+        "cy": 1665,
+        "w": 1845,
+        "d": 600,
         "rot": 0,
-        "color": "#e9e5de"
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
       },
       {
         "id": "fmw392nr875",
         "type": "stove",
         "name": "燃气灶",
-        "cx": 13660,
-        "cy": 1590,
+        "cx": 12803,
+        "cy": 2400,
         "w": 750,
         "d": 450,
-        "rot": 0,
-        "color": "#dcdcdc"
-      },
-      {
-        "id": "fmw397t3d76",
-        "type": "island",
-        "name": "岛台",
-        "cx": 14240,
-        "cy": 3475,
-        "w": 1300,
-        "d": 790,
-        "rot": 90,
-        "color": "#e9e5de"
-      },
-      {
-        "id": "fmw39aw1e77",
-        "type": "barstool",
-        "name": "吧椅",
-        "cx": 14960,
-        "cy": 3830,
-        "w": 420,
-        "d": 420,
-        "rot": 345,
-        "color": "#6b5d4c"
-      },
-      {
-        "id": "fmw39fow681",
-        "type": "barstool",
-        "name": "吧椅",
-        "cx": 14950,
-        "cy": 3270,
-        "w": 420,
-        "d": 420,
-        "rot": 0,
-        "color": "#6b5d4c"
+        "rot": 270,
+        "color": "#dcdcdc",
+        "roomId": "KITCHEN",
+        "wallReference": "storage-shared-wall"
       },
       {
         "id": "fmw39kja583",
@@ -10999,50 +11387,6 @@
         "d": 700,
         "rot": 0,
         "color": "#9dbb8c"
-      },
-      {
-        "id": "fmw3cjfvn59",
-        "type": "island",
-        "name": "岛台",
-        "cx": 16190,
-        "cy": 3570,
-        "w": 1460,
-        "d": 380,
-        "rot": 90,
-        "color": "#e9e5de"
-      },
-      {
-        "id": "fmw3ckesr60",
-        "type": "ovencol",
-        "name": "蒸烤箱高柜",
-        "cx": 16080,
-        "cy": 4400,
-        "w": 600,
-        "d": 600,
-        "rot": 90,
-        "color": "#efe6d8"
-      },
-      {
-        "id": "fmw3cr4fi61",
-        "type": "island",
-        "name": "岛台",
-        "cx": 16085,
-        "cy": 5500.5,
-        "w": 1100,
-        "d": 590,
-        "rot": 90,
-        "color": "#e9e5de"
-      },
-      {
-        "id": "fmw3e4wo072",
-        "type": "island",
-        "name": "岛台",
-        "cx": 13581.5,
-        "cy": 5465.5,
-        "w": 2120,
-        "d": 510,
-        "rot": 180,
-        "color": "#e9e5de"
       },
       {
         "id": "bed-b-radiator",
@@ -13136,6 +13480,101 @@
         "routeLength": 1530,
         "routeConfirmed": true,
         "ceilingTopClearanceIllustrative": 25
+      },
+      {
+        "id": "kitchen-west-counter",
+        "type": "counter",
+        "name": "厨房左墙上段台面+吊柜",
+        "cx": 12803,
+        "cy": 2620.5,
+        "w": 1311,
+        "d": 600,
+        "rot": 270,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true,
+        "hoodOpening": {
+          "start": 476,
+          "width": 800
+        }
+      },
+      {
+        "id": "kitchen-south-sink-counter",
+        "type": "counter",
+        "name": "厨房下墙水槽台面+吊柜",
+        "cx": 13203,
+        "cy": 5394,
+        "w": 1400,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "kitchen-dishwasher-counter",
+        "type": "counter",
+        "name": "洗碗机上方台面+吊柜",
+        "cx": 14173,
+        "cy": 5394,
+        "w": 540,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true,
+        "openBase": true
+      },
+      {
+        "id": "kitchen-south-end-counter",
+        "type": "counter",
+        "name": "厨房下墙门左台面+吊柜",
+        "cx": 14623,
+        "cy": 5394,
+        "w": 360,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "kitchen-east-counter",
+        "type": "counter",
+        "name": "厨房右墙台面+吊柜",
+        "cx": 16080,
+        "cy": 4406.5,
+        "w": 1375,
+        "d": 600,
+        "rot": 90,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
+      },
+      {
+        "id": "kitchen-southeast-counter",
+        "type": "counter",
+        "name": "厨房下墙门右台面+吊柜",
+        "cx": 16041.5,
+        "cy": 5394,
+        "w": 677,
+        "d": 600,
+        "rot": 180,
+        "color": "#e9e5de",
+        "roomId": "KITCHEN",
+        "bareTop": true,
+        "hideLabel": true,
+        "includesWallCabinets": true
       }
     ],
     "rooms": {
@@ -13204,11 +13643,7 @@
         "mat": "tile600"
       }
     },
-    "demolished": [
-      "w14",
-      "w15",
-      "w16"
-    ],
+    "demolished": [],
     "measures": [],
     "mep": {
       "version": 1,
