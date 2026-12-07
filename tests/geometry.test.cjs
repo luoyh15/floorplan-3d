@@ -77,7 +77,7 @@ test('staff room labels migrate without discarding customized names or furniture
 
 test('door picking ignores invisible geometry and outlines while respecting solid walls',()=>{
   const ctx=vm.createContext({});
-  vm.runInContext(`const scene={},camera={},glassMat={},furnG={},archUp={},archFloor={},opt={furn:true};
+  vm.runInContext(`const scene={},camera={},glassMat={},furnG={},mepG={},archUp={},archFloor={},opt={furn:true};
     const renderer={domElement:{getBoundingClientRect:()=>({left:0,top:0,width:600,height:600})}};
     let hits=[];const ptr={set(){}},ray={setFromCamera(){},intersectObjects:()=>hits};
     const door={open:true},leaf={isMesh:true,visible:true,material:{},userData:{door}};
