@@ -18578,6 +18578,43 @@ function upgradeBathroomAWindowToilet(s,plan){
   p.notes.push({zh:'卫生间A窗户在上一位置基础上向左平移50毫米，马桶中心同步向左平移50毫米，仍与窗户中心对齐；窗宽、窗台高度以及马桶前后位置不变。',en:'Bathroom A window shifts 50 mm left from revision 47. The toilet center follows 50 mm left and remains centered below the window. Window width, sill height and toilet depth position remain unchanged.'});
   spec.revision=48;p.revision=48;doc.state.planRevision=48;
 }
+// Revision 49: restore kitchen partitions, corridor shafts and perimeter cabinetry.
+function upgradeKitchenLayout(s,plan){
+  const spec=plan.kitchenLayoutSpec;
+  s.demolished=(s.demolished || []).filter(id=>!spec.restoredWallIds.includes(id));
+  s.furniture=s.furniture.filter(f=>!spec.removedFurnitureIds.includes(f.id) && !(f.type==='island' && f.cx>=12503 && f.cx<=16380 && f.cy>=1365 && f.cy<=5694));
+  for(const target of spec.fixtures){
+    const f=s.furniture.find(f=>f.id===target.id);
+    if(f)Object.assign(f,copyData(target));else s.furniture.push(copyData(target));
+  }
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,north=1365,south=2609,right=16380,mid=(north+south)/2,upperLeft=p.walls[13][0],lowerLeft=upperLeft+200;
+  const shafts=[{id:'pass-c-shaft-upper',rect:[upperLeft,north,right,mid]},{id:'pass-c-shaft-lower',rect:[lowerLeft,mid,right,south]}];
+  for(const shaft of shafts){shaft.wallIndex=p.walls.length;p.walls.push([...shaft.rect,'e']);}
+  const corridor=p.rooms.find(r=>r.id==='PASS_C');
+  corridor.poly=corridor.poly.flatMap(([x,y])=>x===right&&y===north?[[upperLeft,north],[upperLeft,mid],[lowerLeft,mid],[lowerLeft,south]]:x===right&&y===south?[]:[[x,y]]).filter((v,i,a)=>!i||v[0]!==a[i-1][0]||v[1]!==a[i-1][1]);corridor.at=[15040,2100];
+  const roomId='KITCHEN',color='#e9e5de',counter=(id,name,x0,y0,x1,y1,rot,extra={})=>({id,type:'counter',name,cx:(x0+x1)/2,cy:(y0+y1)/2,w:rot%180?y1-y0:x1-x0,d:600,rot,color,roomId,bareTop:true,hideLabel:true,includesWallCabinets:true,...extra});
+  const fixtures=[
+    counter('fmw38rtkf68','厨房上墙台面+吊柜',12503,1365,14348,1965,0),
+    counter('kitchen-west-counter','厨房左墙上段台面+吊柜',12503,1965,13103,3276,270,{hoodOpening:{start:476,width:800}}),
+    counter('kitchen-south-sink-counter','厨房下墙水槽台面+吊柜',12503,5094,13903,5694,180),
+    counter('kitchen-dishwasher-counter','洗碗机上方台面+吊柜',13903,5094,14443,5694,180,{openBase:true}),
+    counter('kitchen-south-end-counter','厨房下墙门左台面+吊柜',14443,5094,14803,5694,180),
+    counter('kitchen-east-counter','厨房右墙台面+吊柜',15780,3719,16380,5094,90),
+    counter('kitchen-southeast-counter','厨房下墙门右台面+吊柜',15703,5094,16380,5694,180),
+    {id:'fmw392nr875',type:'stove',name:'燃气灶',cx:12803,cy:2400,w:750,d:450,rot:270,color:'#dcdcdc',roomId,wallReference:'storage-shared-wall'},
+    {id:'source-furniture-19',type:'ksink',name:'水槽（约80cm）',cx:13503,cy:5394,w:800,d:410,rot:180,color:'#e1e6ea',roomId,leftWallEdgeClearance:600,widthApproximate:true},
+    {id:'fmw38w8k474',type:'fridge',name:'对开门冰箱',cx:16030,cy:3264,w:910,d:700,rot:90,color:'#c9ced3',roomId,backWall:'east'},
+    {id:'fmw38shgv70',type:'dishwasher',name:'洗碗机',cx:14173,cy:5394,w:540,d:530,rot:180,color:'#c9ced3',roomId,scanHeight:820}
+  ];
+  p.kitchenLayoutSpec={revision:49,units:'mm',restoredWallIds:['w14','w15','w16'],restoredWallGroups:[['w14'],['w15','w16']],shafts,shaftWidthDifference:200,shaftDepth:(south-north)/2,shaftAlignmentReference:'upper-left edge aligned with north-wall left end; lower touches upper, east and south walls',shaftDimensionsMeasured:false,counterDepth:600,cabinetDimensionsMeasured:false,sinkLeftEdgeOffset:600,sinkWidthApproximate:800,removedFurnitureIds:['fmw3bsyth126','fmw397t3d76','fmw3cjfvn59','fmw3cr4fi61','fmw3e4wo072','fmw39aw1e77','fmw39fow681','fmw3ckesr60'],fixtures};
+  upgradeKitchenLayout(doc.state,p);
+  const initial={furniture:p.furniture,demolished:[]};upgradeKitchenLayout(initial,p);p.furniture=initial.furniture;
+  p.annotations.push(...shafts.map((shaft,i)=>({id:shaft.id+'-label',type:'text',at:[(shaft.rect[0]+shaft.rect[2])/2,(shaft.rect[1]+shaft.rect[3])/2],label:'管道井 '+(i+1),fontSize:64,color:'#ffffff'})));
+  p.notes.push({zh:'厨房整理：复原厨房与过道C之间的竖墙和带门洞横墙；过道C右侧两管道井按现有边界定位，上井左缘对齐上方墙端，下井紧邻上井、右墙及下墙，两井Y向等长，下井X向窄200毫米。两井各深622毫米、上井宽987毫米、下井宽787毫米为根据原图墙线推定，尚未实测。移除厨房岛台、配套吧椅和右侧高柜，改为四周台面+吊柜；灶靠储藏室共墙，水槽左缘距左墙600毫米、宽约800毫米，冰箱背靠右墙且上端贴过道C隔墙下沿。洗碗机保留并放入水槽旁的台面下方。台面深600毫米、吊柜和电器外形沿用示意。',en:'Kitchen partitions are restored. Two stacked shafts occupy corridor C east: upper left aligns with the north wall end, lower touches the upper shaft and east/south walls, both have equal Y depth and lower is 200 mm narrower. Their inferred dimensions are 987/787 mm widths and 622 mm depths, pending measurement. Islands, stools and the east tall unit are replaced by perimeter counters and wall cabinets. Stove uses the storage shared wall; sink starts 600 mm from the west wall and is about 800 mm wide. Fridge backs east and touches the corridor partition below. Dishwasher remains under the counter beside the sink. Cabinet and appliance dimensions remain illustrative.'});
+  p.revision=49;doc.state.planRevision=49;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -18956,6 +18993,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<46) upgradeBathroomLayout(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<47) upgradeBathroomCorrections(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<48) upgradeBathroomAWindowToilet(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<49) upgradeKitchenLayout(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -21311,14 +21349,22 @@ function buildFurniture(f){
     case 'counter': {
       const cm = mat(c, {roughness:.45}), stone = mat('#dcd7cf', {roughness:.22}), n = Math.max(1, Math.round(w/.6)), fz = d/2 - .04;
       if(f.topOnly){ g.add(rbox(w, .04, d, stone, 0, 0, 0, .004)); break; }
+      if(!f.openBase){
       g.add(box(w - .01, .1, d - .1, '#4a4641', 0, 0, -.05), box(w, .72, d - .04, cm, 0, .1, -.02));
       fronts(g, -w/2, .64, w, .18, fz, n, 1, cm, 'bar'); fronts(g, -w/2, .1, w, .54, fz, n, 1, cm, 'bar', .56);
+      }
       g.add(rbox(w + .01, .04, d, stone, 0, .82, 0, .004));
       if(f.baseOnly) break;
       g.add(box(w, .62, .01, mat('#efece6', {roughness:.3}), 0, .86, bz + .005));
-      g.add(box(w, .7, .33, cm, 0, 1.48, bz + .165)); fronts(g, -w/2, 1.48, w, .7, bz + .33, n, 1, cm, 'bar', 1.56);
-      g.add(box(w - .04, .01, .02, glowMat('#fff7e6', '#ffe9c4', .8), 0, 1.47, bz + .29));
-      if (w >= .8){
+      const opening=f.hoodOpening,validOpening=opening && Number.isFinite(opening.start) && Number.isFinite(opening.width) && opening.start>=0 && opening.width>0 && opening.start+opening.width<=f.w;
+      const spans=validOpening?[[0,M(opening.start)],[M(opening.start+opening.width),w]]:[[0,w]];
+      for(const [start,end] of spans){
+        const cw=end-start;if(cw<.1)continue;
+        const unit=new THREE.Group(),cx=-w/2+(start+end)/2,cn=Math.max(1,Math.round(cw/.6));unit.userData.wallCabinet=true;
+        unit.add(box(cw,.7,.33,cm,cx,1.48,bz+.165));fronts(unit,-w/2+start,1.48,cw,.7,bz+.33,cn,1,cm,'bar',1.56);
+        unit.add(box(cw-.04,.01,.02,glowMat('#fff7e6','#ffe9c4',.8),cx,1.47,bz+.29));g.add(unit);
+      }
+      if (w >= .8 && !f.bareTop){
         g.add(rbox(.36, .018, .25, woodM('#c9a27a'), -w/2 + .3, .86, .0, .005));
         [.07, .06, .05].forEach((r, i) => g.add(cyl(r, r, .16 - i*.03, mat(['#e9e2d6', '#d6cfc3', '#bfb6a8'][i], {roughness:.4}), w/2 - .15 - i*.15, .86, bz + .1, 24)));
         g.add(cyl(.05, .045, .14, ceramic({roughness:.3}), w/2 - .6, .86, bz + .1, 20));
