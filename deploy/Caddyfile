@@ -1,0 +1,8 @@
+{$SITE_ADDRESS} {
+	root * /srv
+	encode zstd gzip
+	header X-Content-Type-Options nosniff
+	@entry path / /index.html
+	header @entry Cache-Control "no-cache"
+	file_server
+}

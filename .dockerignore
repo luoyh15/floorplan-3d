@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+deploy/.env
+node_modules
+dist
+tests
+ios
+design
+*.log
