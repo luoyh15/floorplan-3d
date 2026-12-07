@@ -52,3 +52,11 @@ ICP_NUMBER='实际备案号' npm run build
 - https://help.aliyun.com/zh/simple-application-server/user-guide/
 - https://docs.docker.com/engine/install/ubuntu/
 - https://caddyserver.com/docs/automatic-https
+
+## 首屏与静态资源缓存
+
+自托管构建会把样式、2D 编辑器和 3D 引擎分别打包到带内容哈希的 `assets/` 文件，附带 gzip 预压缩文件和 `asset-manifest.json`。首页先加载 2D，首次切换到 3D 时再下载引擎，加载失败可重试；源文件中的开发与 iOS 入口保持可用。
+
+Nginx 可采用 `deploy/nginx-site.conf`：HTML 每次校验更新，带哈希的资源使用一年不可变缓存，并通过 `gzip_static` 发送预压缩内容。修改配置后先运行 `nginx -t`，再重新加载服务。
+
+发布新版本时，需要将当前版本的 `assets/` 中尚未存在的文件复制到新版本，保留旧资源。这让已经打开的页面在部署后仍能按旧地址加载 3D 引擎。不要覆盖相同哈希文件；切换版本应继续使用原子软链接，并在检查失败时回退。

@@ -6,12 +6,20 @@ on:
       - 'ios/**'
       - 'index.html'
       - 'tests/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'deploy/**'
       - '.github/workflows/ios-build.yml'
   pull_request:
     paths:
       - 'ios/**'
       - 'index.html'
       - 'tests/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'deploy/**'
       - '.github/workflows/ios-build.yml'
   workflow_dispatch:
 
@@ -44,5 +52,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci --ignore-scripts
       - run: npm ci --prefix tests/geometry-runtime --ignore-scripts
       - run: node --test tests/*.test.cjs
