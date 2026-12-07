@@ -2,5 +2,8 @@
   "name": "floorplan-geometry-tests",
   "private": true,
   "version": "1.0.0",
-  "devDependencies": { "three": "0.160.0" }
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "three": "0.160.0"
+  }
 }

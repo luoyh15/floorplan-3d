@@ -348,7 +348,7 @@ test('App v3 exports import through the file input and preserve the edited layou
        edited.state.rooms['scan-room-0'].mat='marble';
        edited.state.mep={version:1,devices:[],routes:[],connections:[],systems:[],circuits:[],controls:[],zones:[]};`);
   run(classic.slice(classic.indexOf("$('#fileIn').onchange ="),classic.indexOf("$('#reset').onclick")));
-  const fileInput=doc=>run(`$('#fileIn').onchange({target:{value:'fake.json',files:[{text:async()=>JSON.stringify(${doc})}]}})`);
+  const fileInput=doc=>{run('ui.editing=true');return run(`$('#fileIn').onchange({target:{value:'fake.json',files:[{text:async()=>JSON.stringify(${doc})}]}})`);};
   await fileInput('edited');
   assert.equal(run('PLAN_ID'),'scan-'+scan.id);
   assert.equal(run('WINS.length'),1);
