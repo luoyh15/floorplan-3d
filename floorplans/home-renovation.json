@@ -87,11 +87,11 @@
             3192
           ],
           [
-            10815,
+            11003,
             3192
           ],
           [
-            10815,
+            11003,
             3087
           ],
           [
@@ -116,18 +116,44 @@
         "e"
       ],
       [
-        10668,
+        10835,
         3108,
-        10836,
+        11003,
         3234,
         "e"
       ],
       [
-        10668,
+        10835,
         6909,
-        10836,
+        11003,
         7203,
-        "e"
+        "e",
+        [
+          [
+            10835,
+            6909
+          ],
+          [
+            11003,
+            6909
+          ],
+          [
+            11003,
+            6944
+          ],
+          [
+            10965,
+            6944
+          ],
+          [
+            10965,
+            7203
+          ],
+          [
+            10835,
+            7203
+          ]
+        ]
       ],
       [
         12455.5,
@@ -654,11 +680,11 @@
       {
         "id": "W03_BALCONY_B_WEST",
         "a": [
-          10752,
+          10929.5,
           3192
         ],
         "b": [
-          10752,
+          10929.5,
           6944
         ],
         "t": 147,
@@ -675,7 +701,7 @@
           12403,
           5145
         ],
-        "t": 105,
+        "t": 200,
         "sill": 0.9,
         "head": 2.4
       },
@@ -689,7 +715,7 @@
           12403,
           6944
         ],
-        "t": 105,
+        "t": 200,
         "sill": 0.9,
         "head": 2.4
       },
@@ -2105,14 +2131,6 @@
             6944
           ],
           [
-            12455.5,
-            6944
-          ],
-          [
-            12455.5,
-            6044
-          ],
-          [
             12503,
             6044
           ]
@@ -2188,14 +2206,6 @@
             5145
           ],
           [
-            12455.5,
-            5145
-          ],
-          [
-            12455.5,
-            4305
-          ],
-          [
             12503,
             4305
           ],
@@ -2227,7 +2237,7 @@
         "name": "阳台B",
         "poly": [
           [
-            10815,
+            11003,
             3087
           ],
           [
@@ -2268,64 +2278,16 @@
           ],
           [
             12303,
-            4305
-          ],
-          [
-            12350.5,
-            4305
-          ],
-          [
-            12350.5,
-            5145
-          ],
-          [
-            12303,
-            5145
-          ],
-          [
-            12303,
-            6044
-          ],
-          [
-            12350.5,
-            6044
-          ],
-          [
-            12350.5,
             6944
           ],
           [
-            12303,
+            11003,
             6944
-          ],
-          [
-            12303,
-            6944
-          ],
-          [
-            10825.5,
-            6944
-          ],
-          [
-            10825.5,
-            3234
-          ],
-          [
-            10836,
-            3234
-          ],
-          [
-            10836,
-            3108
-          ],
-          [
-            10815,
-            3108
           ]
         ],
         "mat": "tile600",
         "at": [
-          11466,
+          11653,
           5355
         ]
       },
@@ -5066,6 +5028,32 @@
         "dimensionsMeasured": false,
         "dimensionReference": "existing-entry-recess",
         "frontFlush": true
+      },
+      {
+        "color": "#e6ebee",
+        "id": "fmw38ma0665",
+        "type": "washer",
+        "name": "洗衣机",
+        "cx": 11328,
+        "cy": 6544,
+        "w": 600,
+        "d": 800,
+        "rot": 180,
+        "roomId": "BAL_B",
+        "footprintMeasured": true
+      },
+      {
+        "color": "#e6ebee",
+        "id": "fmw38puxz67",
+        "type": "dryer",
+        "name": "烘干机",
+        "cx": 11978,
+        "cy": 6544,
+        "w": 600,
+        "d": 800,
+        "rot": 180,
+        "roomId": "BAL_B",
+        "footprintMeasured": true
       }
     ],
     "unverified": false,
@@ -5347,9 +5335,13 @@
       {
         "zh": "卧室B嵌入式衣柜按现有三侧墙面填满凹位：长度由2000调整为2150毫米，深600毫米；北端贴上侧墙下沿11894，南端贴南墙内沿14044，柜背贴右墙内面12243，柜门面仍为11643。取消两端原13及137毫米间隙；柜前1100毫米通道、房间实测尺寸、墙体、门窗及衣柜模板保持。2150毫米取现有模型凹位跨度，现场定制前待复核。",
         "en": "Bedroom B built-in wardrobe fills the existing three-wall recess: length changes from 2000 to 2150 mm, depth stays 600 mm. Ends meet Y=11894 and Y=14044, back meets X=12243, and front remains X=11643. Former 13 and 137 mm end gaps are removed. The 1100 mm front clearance, measured room dimensions, walls, openings and wardrobe template stay fixed. The 2150 mm length follows the current modeled recess and requires site verification before fabrication."
+      },
+      {
+        "zh": "阳台B按已确认净宽1300毫米校准：右侧墙与卫生间A墙同厚200毫米、内外表面完全共线，两段窗洞边带也按200毫米对齐；右墙固定，左侧外窗及墙内表面向内调整。保留卫生间A窗位和窗宽，下侧窗间墙接头避让窗洞。靠外窗的左台改为洗衣机，右台为烘干机，两台平面尺寸均600×800毫米，背靠下侧墙，两侧各留25、中间50毫米，合计余量100毫米。",
+        "en": "Balcony B is calibrated to the confirmed 1300 mm clear width. Its east wall and bathroom A wall share 200 mm thickness and aligned inner/outer faces; both window bands follow the same thickness. Keep the east wall fixed and move the west glazing/wall face inward. Preserve bathroom A window placement and width, fitting the lower pier around its opening. The left/outside unit becomes a washer and the right remains a dryer; each footprint is 600 by 800 mm, against the south wall, with 25 mm side gaps and 50 mm between units, totaling 100 mm spare width."
       }
     ],
-    "revision": 55,
+    "revision": 56,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -6806,6 +6798,25 @@
         "label": "管道井 2",
         "fontSize": 64,
         "color": "#ffffff"
+      },
+      {
+        "id": "balcony-b-net-width",
+        "type": "dimension",
+        "a": [
+          11003,
+          5000
+        ],
+        "b": [
+          12303,
+          5000
+        ],
+        "label": "阳台B净宽 1300",
+        "labelEn": "Balcony B clear width 1300",
+        "labelAt": [
+          11653,
+          4880
+        ],
+        "fontSize": 70
       }
     ],
     "bedroomBMainOn": true,
@@ -11192,11 +11203,64 @@
       },
       "lengthMeasured": false,
       "dimensionReference": "existing-wall-recess"
+    },
+    "balconyBSpec": {
+      "revision": 56,
+      "units": "mm",
+      "netWidth": 1300,
+      "widthMeasured": true,
+      "widthReference": "inner-west-face-to-inner-east-face",
+      "left": 11003,
+      "right": 12303,
+      "wallThickness": 200,
+      "alignedWallIds": [
+        "w7",
+        "w20",
+        "w21",
+        "w22"
+      ],
+      "westGlazingShift": 177.5,
+      "westPierShift": 167,
+      "fixtureSize": [
+        600,
+        800
+      ],
+      "sideGaps": [
+        25,
+        25
+      ],
+      "betweenAppliances": 50,
+      "fixtures": [
+        {
+          "id": "fmw38ma0665",
+          "type": "washer",
+          "name": "洗衣机",
+          "cx": 11328,
+          "cy": 6544,
+          "w": 600,
+          "d": 800,
+          "rot": 180,
+          "roomId": "BAL_B",
+          "footprintMeasured": true
+        },
+        {
+          "id": "fmw38puxz67",
+          "type": "dryer",
+          "name": "烘干机",
+          "cx": 11978,
+          "cy": 6544,
+          "w": 600,
+          "d": 800,
+          "rot": 180,
+          "roomId": "BAL_B",
+          "footprintMeasured": true
+        }
+      ]
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 55,
+    "planRevision": 56,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -11295,25 +11359,29 @@
       },
       {
         "id": "fmw38ma0665",
-        "type": "dryer",
-        "name": "烘干机",
-        "cx": 11136,
-        "cy": 6644,
+        "type": "washer",
+        "name": "洗衣机",
+        "cx": 11328,
+        "cy": 6544,
         "w": 600,
-        "d": 600,
+        "d": 800,
         "rot": 180,
-        "color": "#e6ebee"
+        "color": "#e6ebee",
+        "roomId": "BAL_B",
+        "footprintMeasured": true
       },
       {
         "id": "fmw38puxz67",
         "type": "dryer",
         "name": "烘干机",
-        "cx": 11896.5,
-        "cy": 6644,
+        "cx": 11978,
+        "cy": 6544,
         "w": 600,
-        "d": 600,
+        "d": 800,
         "rot": 180,
-        "color": "#e6ebee"
+        "color": "#e6ebee",
+        "roomId": "BAL_B",
+        "footprintMeasured": true
       },
       {
         "id": "fmw38w8k474",
