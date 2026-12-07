@@ -293,7 +293,7 @@
       [
         5880,
         9494,
-        7943,
+        8043,
         9694,
         "n"
       ],
@@ -319,7 +319,7 @@
         "n"
       ],
       [
-        11643,
+        11543,
         9494,
         12503,
         9694,
@@ -1214,7 +1214,7 @@
       {
         "name": "卫生间B门",
         "rect": [
-          7943,
+          8043,
           9494,
           8843,
           9694
@@ -1231,14 +1231,14 @@
           0,
           -1
         ],
-        "len": 900
+        "len": 800
       },
       {
         "name": "卫生间A门",
         "rect": [
           10743,
           9494,
-          11643,
+          11543,
           9694
         ],
         "h": [
@@ -1253,7 +1253,7 @@
           0,
           -1
         ],
-        "len": 900
+        "len": 800
       },
       {
         "name": "卧室C门",
@@ -1265,28 +1265,6 @@
         ],
         "h": [
           10643,
-          10594
-        ],
-        "c": [
-          0,
-          -1
-        ],
-        "o": [
-          -1,
-          0
-        ],
-        "len": 900
-      },
-      {
-        "name": "过道B—餐厅门",
-        "rect": [
-          12303,
-          9694,
-          12503,
-          10594
-        ],
-        "h": [
-          12403,
           9694
         ],
         "c": [
@@ -1297,7 +1275,8 @@
           -1,
           0
         ],
-        "len": 900
+        "len": 900,
+        "handingConfirmed": true
       },
       {
         "name": "卧室B门",
@@ -1308,18 +1287,19 @@
           11894
         ],
         "h": [
-          10743,
+          11643,
           11794
         ],
         "c": [
-          1,
+          -1,
           0
         ],
         "o": [
           0,
           1
         ],
-        "len": 900
+        "len": 900,
+        "handingConfirmed": true
       },
       {
         "name": "卧室A门",
@@ -1449,6 +1429,32 @@
         ],
         "len": 700,
         "openingDirectionMeasured": false
+      },
+      {
+        "id": "kitchen-balcony-b-door",
+        "name": "厨房—阳台B门（上半玻璃）",
+        "rect": [
+          12303,
+          3276,
+          12503,
+          4179
+        ],
+        "h": [
+          12403,
+          3276
+        ],
+        "c": [
+          0,
+          1
+        ],
+        "o": [
+          -1,
+          0
+        ],
+        "len": 903,
+        "glazing": "upper-half",
+        "openingDirectionMeasured": false,
+        "widthMeasured": false
       }
     ],
     "slides": [],
@@ -1478,11 +1484,11 @@
             9694
           ],
           [
-            7943,
+            8043,
             9694
           ],
           [
-            7943,
+            8043,
             9594
           ],
           [
@@ -1783,11 +1789,11 @@
             9594
           ],
           [
-            7943,
+            8043,
             9594
           ],
           [
-            7943,
+            8043,
             9494
           ],
           [
@@ -1850,11 +1856,11 @@
             9494
           ],
           [
-            11643,
+            11543,
             9494
           ],
           [
-            11643,
+            11543,
             9594
           ],
           [
@@ -1885,11 +1891,11 @@
             9594
           ],
           [
-            11643,
+            11543,
             9594
           ],
           [
-            11643,
+            11543,
             9694
           ],
           [
@@ -5026,6 +5032,19 @@
         "color": "#c9ced3",
         "roomId": "KITCHEN",
         "scanHeight": 820
+      },
+      {
+        "color": "#ffffff",
+        "id": "fmw3a8qbz92",
+        "type": "toilet",
+        "name": "卫C马桶",
+        "cx": 8855,
+        "cy": 2569,
+        "w": 400,
+        "d": 700,
+        "rot": 180,
+        "roomId": "WC_C",
+        "backWall": "south"
       }
     ],
     "unverified": false,
@@ -5074,7 +5093,17 @@
         9923.322049051756
       ]
     },
-    "lintels": [],
+    "lintels": [
+      {
+        "rect": [
+          12303,
+          9694,
+          12503,
+          10594
+        ],
+        "height": 2.1
+      }
+    ],
     "iso": [
       10,
       27,
@@ -5273,9 +5302,13 @@
       {
         "zh": "厨房整理：复原厨房与过道C之间的竖墙和带门洞横墙；过道C右侧两管道井按现有边界定位，上井左缘对齐上方墙端，下井紧邻上井、右墙及下墙，两井Y向等长，下井X向窄200毫米。两井各深622毫米、上井宽987毫米、下井宽787毫米为根据原图墙线推定，尚未实测。移除厨房岛台、配套吧椅和右侧高柜，改为四周台面+吊柜；灶靠储藏室共墙，水槽左缘距左墙600毫米、宽约800毫米，冰箱背靠右墙且上端贴过道C隔墙下沿。洗碗机保留并放入水槽旁的台面下方。台面深600毫米、吊柜和电器外形沿用示意。",
         "en": "Kitchen partitions are restored. Two stacked shafts occupy corridor C east: upper left aligns with the north wall end, lower touches the upper shaft and east/south walls, both have equal Y depth and lower is 200 mm narrower. Their inferred dimensions are 987/787 mm widths and 622 mm depths, pending measurement. Islands, stools and the east tall unit are replaced by perimeter counters and wall cabinets. Stove uses the storage shared wall; sink starts 600 mm from the west wall and is about 800 mm wide. Fridge backs east and touches the corridor partition below. Dishwasher remains under the counter beside the sink. Cabinet and appliance dimensions remain illustrative."
+      },
+      {
+        "zh": "门与房间修正：卧室B门改为右侧铰链，卧室C门改为上侧铰链，两门仍向卧室内开。餐厅至过道B保留原通道、无门扇。厨房至阳台B补上上半玻璃门，门洞沿用现有903毫米示意尺寸，开向阳台一侧暂作示意。卫生间A/B门净宽均按800毫米：A保持左侧铰链、右墙向左补100毫米；B保持右侧铰链、左墙向右补100毫米，相邻房间边界同步调整。储藏室移除床。卫C马桶转向朝上，背靠最下侧墙，保留原示意尺寸。",
+        "en": "Bedroom B hinges move right and bedroom C hinges move to the upper jamb; both doors still open inward. Dining to corridor B remains an open passage without a leaf. Kitchen to balcony B gains an upper-half-glazed door in the existing illustrative 903 mm opening, provisionally opening into the balcony. Bathroom A/B openings are 800 mm: A keeps its left hinge and extends the right jamb 100 mm; B keeps its right hinge and extends the left jamb 100 mm. Adjacent room polygons follow the adjusted jambs. The storage bed is removed. WC C toilet backs onto the south wall and faces north; its dimensions remain illustrative."
       }
     ],
-    "revision": 49,
+    "revision": 50,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -7089,6 +7122,10 @@
       "wallThicknessOverrides": {
         "w33": 224,
         "w45": 260
+      },
+      "doorClearWidthOverrides": {
+        "BATH_A": 800,
+        "BATH_B": 800
       }
     },
     "dimensionPolicy": {
@@ -10996,11 +11033,52 @@
           "scanHeight": 820
         }
       ]
+    },
+    "doorRoomSpec": {
+      "revision": 50,
+      "units": "mm",
+      "handing": "hinges switched, still opening into bedrooms",
+      "handedDoorNames": [
+        "卧室B门",
+        "卧室C门"
+      ],
+      "bathroomWidths": {
+        "BATH_A": 800,
+        "BATH_B": 800
+      },
+      "openPassages": [
+        {
+          "name": "餐厅—过道B无门通道",
+          "rect": [
+            12303,
+            9694,
+            12503,
+            10594
+          ],
+          "height": 2.1
+        }
+      ],
+      "balconyDoorId": "kitchen-balcony-b-door",
+      "removedFurnitureIds": [
+        "fmw3a6e0890"
+      ],
+      "wcToilet": {
+        "id": "fmw3a8qbz92",
+        "type": "toilet",
+        "name": "卫C马桶",
+        "cx": 8855,
+        "cy": 2569,
+        "w": 400,
+        "d": 700,
+        "rot": 180,
+        "roomId": "WC_C",
+        "backWall": "south"
+      }
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 49,
+    "planRevision": 50,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -11273,26 +11351,17 @@
         "roomId": "BATH_B"
       },
       {
-        "id": "fmw3a6e0890",
-        "type": "bed",
-        "name": "卧室A床",
-        "cx": 11624,
-        "cy": 1132,
-        "w": 1490,
-        "d": 1760,
-        "rot": 0,
-        "color": "#d5c6b6"
-      },
-      {
         "id": "fmw3a8qbz92",
         "type": "toilet",
-        "name": "马桶",
+        "name": "卫C马桶",
         "cx": 8855,
-        "cy": 2550,
+        "cy": 2569,
         "w": 400,
         "d": 700,
-        "rot": 270,
-        "color": "#ffffff"
+        "rot": 180,
+        "color": "#ffffff",
+        "roomId": "WC_C",
+        "backWall": "south"
       },
       {
         "id": "fmw3aadzj93",

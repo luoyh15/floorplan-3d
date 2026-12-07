@@ -215,3 +215,7 @@ test('failed browsing light saves restore prior state and editing light changes 
   const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");a.run("select({kind:'furn',id:'bed-b-left-switch'})");const before=a.run('JSON.stringify(state)');Object.defineProperty(a.w.Storage.prototype,'setItem',{configurable:true,value(){throw Error('Storage unavailable');}});a.w.document.querySelector('#panel [data-preview-light-key="0"]').click();assert.equal(a.run('JSON.stringify(state)'),before);assert.match(a.w.document.getElementById('toast').textContent,/保存失败/);assert.equal(a.run('ui.editing'),false);
   const b=app();t.after(b.close);await b.run("switchPlan('home-renovation')");b.click('editLayout');b.click('confirmEdit');const old=b.run('state.bedroomBMainOn');b.run("toggleBedroomBControl('bed-b-left-switch',0)");assert.equal(b.run('state.bedroomBMainOn'),!old);b.key('z',{ctrlKey:true});assert.equal(b.run('state.bedroomBMainOn'),old);
 });
+
+test('2D door display identifies upper-half glazing and leaves dining to corridor B without a door leaf',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");const glass=a.w.document.querySelector('#gOpen [data-door-glazing="upper-half"]');assert.ok(glass);assert.match(glass.querySelector('title').textContent,/上半玻璃/);assert.equal(a.w.document.querySelector('#gOpen [data-door-name="过道B—餐厅门"]'),null);const solid=a.w.document.querySelector('#gOpen [data-door-glazing="solid"]');assert.notEqual(glass.getAttribute('fill'),solid.getAttribute('fill'));
+});
