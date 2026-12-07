@@ -92,6 +92,10 @@ tr.click:hover td{background:#faf5ee}
 .form input[type=color]{padding:2px;height:30px}
 .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .actions .btn{border:1px solid var(--line);background:#fff}
+.actions .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.actions .btn.primary:hover{background:#24513f;border-color:#24513f;color:#fff}
+.actions .btn.primary:focus-visible{outline:3px solid #90bda5;outline-offset:2px}
+.component-fields{border:0;padding:0;margin:0;min-width:0}
 .mats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mat{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;cursor:pointer;text-align:left}
 .mat.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
@@ -2541,7 +2545,7 @@ const MATS = {
 };
 // 家具库：[类型, 名称, 宽, 深, 颜色]
 const LIB = [
-  {cat:'床头电气',items:[['bedSwitch1','单开主灯开关',86,12,'#f5f3eb'],['bedSwitch2','双开床头开关',86,12,'#f5f3eb'],['bedSocket','床头五孔插座',86,12,'#f5f3eb'],['bedReading','阅读灯',120,180,'#f5f3eb'],['bedNetwork','无线网络模块',86,12,'#f5f3eb'],['bedData','有线网络插口',86,12,'#f5f3eb'],['bedSwitch3','三开灯控开关',86,12,'#f5f3eb'],['powerTrack','轨道插座',600,12,'#f5f3eb'],['hvacControl','空调控制面板',86,12,'#f5f3eb'],['hvacVent','空调出风口',1200,12,'#dce8e8'],['sensorNightLight','感应夜灯',86,12,'#f5f3eb']]},
+  {cat:'床头电气',mep:true,items:[['bedSwitch1','单开主灯开关',86,12,'#f5f3eb'],['bedSwitch2','双开床头开关',86,12,'#f5f3eb'],['bedSocket','床头五孔插座',86,12,'#f5f3eb'],['bedReading','阅读灯',120,180,'#f5f3eb'],['bedNetwork','无线网络模块',86,12,'#f5f3eb'],['bedData','有线网络插口',86,12,'#f5f3eb'],['bedSwitch3','三开灯控开关',86,12,'#f5f3eb'],['powerTrack','轨道插座',600,12,'#f5f3eb'],['hvacControl','空调控制面板',86,12,'#f5f3eb'],['hvacVent','空调出风口',1200,12,'#dce8e8'],['sensorNightLight','感应夜灯',86,12,'#f5f3eb']]},
   {cat:'卧室', items:[
     ['bed','双人床 1.8m',1800,2000,'#c9d6df'],['bed','双人床 1.5m',1500,2000,'#d8c7dc'],['bed','单人床',1200,2000,'#e8d5b5'],
     ['crib','婴儿床',1250,700,'#efe3d0'],['nightstand','床头柜',450,400,'#e8dccb'],['wardrobe','衣柜',2000,600,'#efe6d8'],
@@ -18540,6 +18544,18 @@ const MEP_CATALOG = {
   manifold:{zh:'地暖分集水器',en:'Heating manifold',system:'heating',prefix:'MF',symbol:'MF',mount:'wall',w:600,d:120,h:400,z:600,ports:[{id:'supply',system:'heatingSupply',at:[-200,0,0]},{id:'return',system:'heatingReturn',at:[200,0,0]}]},
   thermostat:{zh:'地暖温控器',en:'Heating thermostat',system:'heating',prefix:'TH',symbol:'T',mount:'wall',w:86,d:20,h:86,z:1300,ports:[{id:'control',system:'heatingControl',at:[0,0,0]}]}
 };
+// Existing fixture IDs and storage stay intact; the library and MEP layers share this classification.
+const SERVICE_SYSTEM={bedSwitch1:'power',bedSwitch2:'power',bedSwitch3:'power',bedSocket:'power',bedReading:'power',powerTrack:'power',sensorNightLight:'power',bedNetwork:'data',bedData:'data',hvacControl:'hvac',hvacVent:'hvac'};
+const serviceSystem=f=>f && SERVICE_SYSTEM[f.type] || null;
+const serviceFurniture=()=>state.furniture.filter(f=>serviceSystem(f));
+const mepPointCount=()=>state.mep.devices.length+serviceFurniture().length;
+function furnitureVisible(f,ordinaryVisible=ui.layers.furn){const system=serviceSystem(f);return system?ui.mepVisible[system]!==false:ordinaryVisible;}
+function canEditFurniture(f){return !!f && ui.editing && (!serviceSystem(f) || canEditMep());}
+function serviceLibraryItems(system){return LIB.flatMap((c,ci)=>c.mep?c.items.map((it,ii)=>({it,key:ci+':'+ii})):[]).filter(({it})=>SERVICE_SYSTEM[it[0]]===system);}
+function serviceHeight(f){return Number.isFinite(f.scanHeight)?Math.round((f.scanElevation || 0)+f.scanHeight/2):null;}
+function serviceLibraryCards(system){
+  return serviceLibraryItems(system).map(({it,key})=>'<button type="button" class="item mep-item" data-key="'+key+'" data-service-type="'+it[0]+'" data-service-system="'+system+'" '+(ui.mepLocked?'disabled':'')+'><svg viewBox="'+(-it[2]/2-10)+' '+(-it[3]/2-10)+' '+(it[2]+20)+' '+(it[3]+20)+'" aria-hidden="true">'+furnSVG(it[0],it[2],it[3],it[4])+'</svg><b>'+esc(nm(it[1]))+'</b><small>'+tr('床头 / 墙面设备','Bedside / wall device')+'</small></button>').join('');
+}
 function emptyMep(){ return {version:1,devices:[],routes:[],connections:[],systems:[],circuits:[],controls:[],zones:[]}; }
 function upgradeLegacyBathroomDrain(plan){
   const pipe=plan.pipes?.find(p=>p.id==='wc-drain' && p.height===0);
@@ -19237,8 +19253,8 @@ function renderRooms(){
 
 function renderFurn(){
   const g = $('#gFurn');
-  g.setAttribute('display', ui.layers.furn ? 'inline' : 'none');
-  g.innerHTML = state.furniture.map(f => {
+  g.setAttribute('display','inline');
+  g.innerHTML = state.furniture.filter(f=>furnitureVisible(f)).map(f => {
     const fs = Math.max(80, Math.min(170, Math.min(f.w,f.d)*.2));
     const label = (Math.min(f.w,f.d) >= 380 || f.radiatorLabel || f.ventLabel) && !NOLABEL.includes(f.type) && !f.hideLabel
       ? `<text transform="rotate(${(f.radiatorLabel || f.ventLabel) && Math.abs(f.rot%180)>.001 ? -f.rot-90 : -f.rot})" font-size="${fs}" text-anchor="middle" dominant-baseline="central" fill="#4a443c" opacity=".8" pointer-events="none">${esc(f.radiatorLabel || f.ventLabel || nm(f.name))}</text>` : '';
@@ -19424,13 +19440,13 @@ function renderSel(){
   const k = 1/view.s; let s = '';
   if (ui.sel?.kind === 'furn'){
     const f = getF(ui.sel.id);
-    if (f){
+    if (f && furnitureVisible(f)){
       // 触屏上手柄更大、离家具更远，并各带一圈透明的大热区
       const p = 5*k, A = 'stroke="#b5653a" vector-effect="non-scaling-stroke"', hs = COARSE ? 1.7 : 1, ro = (COARSE ? 40 : 26)*k, hit = (COARSE ? 24 : 11)*k;
       const sx = f.w/2+p, sy = f.d/2+p;
       s += `<g transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">
         <rect x="${-f.w/2-p}" y="${-f.d/2-p}" width="${f.w+2*p}" height="${f.d+2*p}" fill="none" ${A} stroke-width="1.5" stroke-dasharray="5 3" pointer-events="none"/>
-        ${ui.editing?`<line x1="0" y1="${-f.d/2-p}" x2="0" y2="${-f.d/2-ro}" ${A} stroke-width="1" pointer-events="none"/>
+        ${ui.editing && (!serviceSystem(f) || !ui.mepLocked)?`<line x1="0" y1="${-f.d/2-p}" x2="0" y2="${-f.d/2-ro}" ${A} stroke-width="1" pointer-events="none"/>
         <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${hit}" fill="transparent"/>
         <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${6*hs*k}" fill="#fff" ${A} stroke-width="1.5"><title>${tr('拖动旋转（Shift 自由角度）','Drag to rotate (Shift for free angle)')}</title></circle>
         <circle data-handle="size" cx="${sx}" cy="${sy}" r="${hit}" fill="transparent"/>
@@ -19492,19 +19508,20 @@ function buildMepLibrary(){
   $('#lib').hidden=ui.libraryMode==='mep';$('#mepLibrary').hidden=ui.libraryMode!=='mep';
   document.querySelectorAll('[data-library]').forEach(b=>{b.classList.toggle('on',b.dataset.library===ui.libraryMode);b.setAttribute('aria-pressed',String(b.dataset.library===ui.libraryMode));});
   $('#mepLibrary').innerHTML=`<div class="mep-settings">
-    <button class="btn" id="mepList">${tr('点位清单','Point schedule')} (${state.mep.devices.length})</button>
+    <button class="btn" id="mepList">${tr('点位清单','Point schedule')} (${mepPointCount()})</button>
     <label><input type="checkbox" id="mepLock" ${ui.mepLocked?'checked':''}> ${tr('锁定机电点位','Lock MEP points')}</label>
     <label><input type="checkbox" id="mepLabels" ${ui.mepLabels?'checked':''}> ${tr('显示编号 / 高度','Show codes / heights')}</label>
     <div class="mep-filters">${Object.entries(MEP_SYSTEMS).map(([k,s])=>`<button class="btn chip ${ui.mepVisible[k]?'on':''}" data-mep-layer="${k}" aria-pressed="${ui.mepVisible[k]}"><span class="sw" style="background:${s.color}"></span>${tr(s.zh,s.en)}</button>`).join('')}</div>
   </div>`+Object.entries(MEP_SYSTEMS).map(([key,system])=>`<h4>${tr(system.zh,system.en)}</h4><div class="lib-grid">${Object.entries(MEP_CATALOG).filter(([,d])=>d.system===key).map(([type,d])=>`<button type="button" class="item mep-item" data-mep-type="${type}" ${ui.mepLocked?'disabled':''}>
-    <svg viewBox="-24 -22 48 44" aria-hidden="true">${mepSymbol(d,system.color)}</svg><b>${tr(d.zh,d.en)}</b><small>${mepMountName(d.mount)} · ${d.mount==='ceiling'?tr('随层高','At ceiling'):'H '+d.z+' mm'}</small></button>`).join('')}</div>`).join('')+
+    <svg viewBox="-24 -22 48 44" aria-hidden="true">${mepSymbol(d,system.color)}</svg><b>${tr(d.zh,d.en)}</b><small>${mepMountName(d.mount)} · ${d.mount==='ceiling'?tr('随层高','At ceiling'):'H '+d.z+' mm'}</small></button>`).join('')}${serviceLibraryCards(key)}</div>`).join('')+
     `<div class="hint">${tr('选构件后点击平面图放置，拖动可移动，靠近实墙自动贴齐。H 为中心距完成地面的高度。选中点位可查看定位尺寸；属性可精确修改尺寸与标高。','Choose a component, then click the plan to place it. Drag to move and snap to solid walls. H is the center height above the finished floor. Select a point for dimensions and precise editing.')}</div>`;
+  bindFurnitureLibrary('#mepLibrary');
   $('#mepList').onclick=()=>{select(null);drawer('panel',true);};
   $('#mepLock').onchange=e=>{ui.mepLocked=e.target.checked;if(ui.mepLocked && ui.tool==='mepPlace') setTool('select');buildMepLibrary();renderAll();};
   $('#mepLabels').onchange=e=>{ui.mepLabels=e.target.checked;renderAll();};
   document.querySelectorAll('[data-mep-layer]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.mepLayer;ui.mepVisible[k]=!ui.mepVisible[k];
-    if(ui.sel?.kind==='mep' && !mepVisible(getMep(ui.sel.id))) select(null);
+    if((ui.sel?.kind==='mep' && !mepVisible(getMep(ui.sel.id))) || (ui.sel?.kind==='furn' && !furnitureVisible(getF(ui.sel.id)))) select(null);
     buildMepLibrary();renderAll();
   });
   document.querySelectorAll('[data-mep-type]').forEach(b=>b.onclick=async()=>{
@@ -19543,13 +19560,15 @@ function renderMep(){
   }).join('');
 }
 function mepOverview(){
-  if(!state.mep.devices.length && ui.libraryMode!=='mep') return '';
+  const fixtures=serviceFurniture();
+  if(!state.mep.devices.length && !fixtures.length && ui.libraryMode!=='mep') return '';
   const list=state.mep.devices;
-  return `<section><h3>${tr('机电点位清单','MEP point schedule')} <small>${list.length} ${tr('个','points')}</small></h3>
+  return `<section><h3>${tr('机电点位清单','MEP point schedule')} <small>${list.length+fixtures.length} ${tr('个','points')}</small></h3>
     <div class="muted">${tr('H = 中心距完成地面高度，单位 mm','H = center height above finished floor, mm')}</div>
-    <div class="mep-schedule">${list.length?`<table><thead><tr><td>${tr('编号 / 名称','Code / name')}</td><td class="r">H (mm)</td></tr></thead><tbody>${list.map(d=>`<tr><td><button class="mep-list-point" data-mep-select="${d.id}"><span class="sw" style="background:${MEP_SYSTEMS[MEP_CATALOG[d.type].system].color}"></span>${esc(d.code)}<small>${esc(mepName(d))}${!mepVisible(d)?' · '+tr('已隐藏','Hidden'):''}${d.mount==='wall'&&!d.anchor?' · '+tr('未贴墙','Detached'):''}</small></button></td><td class="r">${Math.round(d.z)}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${tr('在左侧「水电暖通」中选择构件，再点击平面图放置。','Choose a component in MEP points, then click the plan to place it.')}</p>`}</div></section>`;
+    <div class="mep-schedule">${list.length+fixtures.length?`<table><thead><tr><td>${tr('编号 / 名称','Code / name')}</td><td class="r">H (mm)</td></tr></thead><tbody>${list.map(d=>`<tr><td><button class="mep-list-point" data-mep-select="${d.id}"><span class="sw" style="background:${MEP_SYSTEMS[MEP_CATALOG[d.type].system].color}"></span>${esc(d.code)}<small>${esc(mepName(d))}${!mepVisible(d)?' · '+tr('已隐藏','Hidden'):''}${d.mount==='wall'&&!d.anchor?' · '+tr('未贴墙','Detached'):''}</small></button></td><td class="r">${Math.round(d.z)}</td></tr>`).join('')}${fixtures.map(f=>`<tr><td><button class="mep-list-point" data-service-select="${esc(f.id)}"><span class="sw" style="background:${MEP_SYSTEMS[serviceSystem(f)].color}"></span>${esc(nm(f.name))}<small>${tr(MEP_SYSTEMS[serviceSystem(f)].zh,MEP_SYSTEMS[serviceSystem(f)].en)}${!furnitureVisible(f)?' · '+tr('已隐藏','Hidden'):''}</small></button></td><td class="r">${serviceHeight(f)??'—'}</td></tr>`).join('')}</tbody></table>`:`<p class="muted">${tr('在左侧「水电暖通」中选择构件，再点击平面图放置。','Choose a component in MEP points, then click the plan to place it.')}</p>`}</div></section>`;
 }
 function bindMepOverview(){
+  document.querySelectorAll('[data-service-select]').forEach(b=>b.onclick=()=>{const f=getF(b.dataset.serviceSelect);if(!f)return;ui.mepVisible[serviceSystem(f)]=true;buildMepLibrary();select({kind:'furn',id:f.id});window.View3D?.sync();});
   document.querySelectorAll('[data-mep-select]').forEach(b=>b.onclick=()=>{
     const d=getMep(b.dataset.mepSelect);ui.mepVisible[MEP_CATALOG[d.type].system]=true;buildMepLibrary();select({kind:'mep',id:d.id});window.View3D?.sync();
   });
@@ -19635,12 +19654,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 function browsePanel(){
   const selected=ui.sel, rows=[];let title=tr('浏览户型','Browse layout');
   if(selected?.kind==='furn'){
-    const f=getF(selected.id);if(f){title=nm(f.name);rows.push([tr('尺寸（宽 × 深）','Size (width × depth)'),f.w+' × '+f.d+' mm'],[tr('中心位置','Center position'),Math.round(f.cx)+' / '+Math.round(f.cy)+' mm'],[tr('旋转角度','Rotation'),f.rot+'°']);}
+    const f=getF(selected.id);if(f){title=nm(f.name);const system=serviceSystem(f);if(system) rows.push([tr('分类','Category'),tr('水电暖通','MEP')+' · '+tr(MEP_SYSTEMS[system].zh,MEP_SYSTEMS[system].en)]);rows.push([tr('尺寸（宽 × 深）','Size (width × depth)'),f.w+' × '+f.d+' mm'],[tr('中心位置','Center position'),Math.round(f.cx)+' / '+Math.round(f.cy)+' mm'],[tr('旋转角度','Rotation'),f.rot+'°']);}
   }else if(selected?.kind==='mep'){
     const d=getMep(selected.id);if(d){title=d.code+' · '+mepName(d);rows.push([tr('尺寸（宽 × 深 × 高）','Size (W × D × H)'),d.w+' × '+d.d+' × '+d.h+' mm'],[tr('中心标高','Center height'),Math.round(d.z)+' mm']);}
   }else if(selected?.kind==='room'){
     const r=ROOMS.find(r=>r.id===selected.id);if(r){title=nm(state.rooms[r.id].name);rows.push([tr('使用面积','Floor area'),fmt(area(r.poly))+' m²'],[tr('地面材料','Flooring'),nm(MATS[state.rooms[r.id].mat].name)]);}
-  }else rows.push([tr('当前户型','Current layout'),tr(activePlan.name,activePlan.nameEn||activePlan.name)],[tr('家具 / 设备','Furniture / devices'),state.furniture.length+' / '+state.mep.devices.length]);
+  }else rows.push([tr('当前户型','Current layout'),tr(activePlan.name,activePlan.nameEn||activePlan.name)],[tr('家具 / 设备','Furniture / devices'),state.furniture.filter(f=>!serviceSystem(f)).length+' / '+mepPointCount()]);
   return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，构件不会被拖动或修改。确认后进入编辑界面。','Browsing only: components cannot be moved or changed. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>';
 }
 
@@ -19679,7 +19698,7 @@ function overviewPanel(){
   ${(activePlan.notes || []).map(n=>`<section class="muted">${esc(tr(n.zh,n.en))}</section>`).join('')}
   <section><h3>${tr('户型依据','Plan Reference')}</h3><div class="muted">${esc(tr(activePlan.name,activePlan.nameEn || activePlan.name))} · ${tr('层高','Ceiling')} ${CEILING_HEIGHT} m。${activePlan.unverified ? tr('墙体结构属性待核实。','Wall structure is unverified.') : tr('原项目内置户型。','Original built-in layout.')}</div></section>
   <section><h3>${tr('方案统计','Plan Stats')}</h3>
-    <div class="stats"><div><small>${tr('家具数量','Furniture')}</small><span class="big">${state.furniture.length}</span></div>
+    <div class="stats"><div><small>${tr('家具数量','Furniture')}</small><span class="big">${state.furniture.filter(f=>!serviceSystem(f)).length}</span></div>
       <div><small>${tr('拆除墙体','Walls removed')}</small><span class="big">${fmt(demLen,1)}</span> m</div></div>
     <div class="actions"><button class="btn" id="clearMeasure">${tr('清除测量','Clear measures')} (${state.measures.length})</button>
       <button class="btn danger" id="clearFurn">${tr('清空布置','Clear layout')}</button></div></section>
@@ -19732,10 +19751,10 @@ function renderFab(){
 }
 
 function clearLayout(){ if(!ui.editing) return;
-  const n = state.furniture.length;
+  const n = state.furniture.filter(f=>!serviceSystem(f)).length;
   if (!n) return toast(tr('当前没有布置任何家具', 'There is no furniture to clear'));
-  if (!confirm(tr(`确定清空全部 ${n} 件家具 / 家电吗？\n墙体、地面材料和测量线会保留，可点「撤销」恢复。`, `Remove all ${n} furniture / appliance items?\nWalls, flooring and measurements are kept. You can Undo this.`))) return;
-  ui.sel = null; mutate(() => state.furniture = []);
+  if (!confirm(tr(`确定清空全部 ${n} 件家具 / 家电吗？\n水电暖通点位、墙体、地面材料和测量线会保留，可点「撤销」恢复。`, `Remove all ${n} furniture / appliance items?\nMEP points, walls, flooring and measurements are kept. You can Undo this.`))) return;
+  ui.sel = null; mutate(() => state.furniture = state.furniture.filter(f=>serviceSystem(f)));
   toast(tr('已清空布置，可点「撤销」恢复', 'Layout cleared — Undo to restore'));
 }
 
@@ -19787,7 +19806,7 @@ function syncPaneBtns(){
 function closeDrawers(){ if (narrow()){ drawer(null);setMobileTools(false); } }
 
 function roomPanel(r){
-  const st = state.rooms[r.id], a = area(r.poly), [x0,y0,x1,y1] = bbox(r.poly), inside = state.furniture.filter(f => pointInPoly(f.cx,f.cy,r.poly));
+  const st = state.rooms[r.id], a = area(r.poly), [x0,y0,x1,y1] = bbox(r.poly), inside = state.furniture.filter(f => !serviceSystem(f) && pointInPoly(f.cx,f.cy,r.poly));
   const mats = Object.entries(MATS).map(([k,m]) => `<button class="mat ${k===st.mat?'on':''}" data-mat="${k}"><i style="background:${m.sw}"></i><span>${nm(m.name)}<small>¥${m.price}/m²</small></span></button>`).join('');
   return `<section><h3>${tr('房间','Room')}</h3>
     <div class="form"><label class="full">${tr('名称','Name')}<input id="rName" value="${esc(nm(st.name))}"></label></div>
@@ -19813,9 +19832,10 @@ function bindRoomPanel(){
 }
 
 function furnPanel(f){
-  const types=[...new Map(LIB.flatMap(c=>c.items).map(it=>[it[0],it[1]])).entries()];
-  return `<section><h3>${tr('家具属性','Furniture')}</h3>
-    <div class="form">
+  const system=serviceSystem(f),types=[...new Map(LIB.filter(c=>!!c.mep===!!system).flatMap(c=>c.items).map(it=>[it[0],it[1]])).entries()];
+  return `<section><h3>${system?tr('水电暖通设备','MEP device'):tr('家具属性','Furniture')}</h3>
+    ${system?`<p class="muted">${tr(MEP_SYSTEMS[system].zh,MEP_SYSTEMS[system].en)}${ui.mepLocked?' · '+tr('已锁定','Locked'):''}</p>`:''}
+    <fieldset class="component-fields" ${system && ui.mepLocked?'disabled':''}><div class="form">
       <label class="full">${tr('名称','Name')}<input id="fName" value="${esc(nm(f.name))}"></label>
       <label class="full">${tr('类型','Type')}<select id="fType">${types.map(([type,name])=>`<option value="${esc(type)}"${type===f.type?' selected':''}>${esc(nm(name))}</option>`).join('')}</select></label>
       <label>${tr('宽','Width')} (mm)<input type="number" id="fW" value="${f.w}" min="50" step="10"></label>
@@ -19832,15 +19852,15 @@ function furnPanel(f){
       <button class="btn" id="aRot">${tr('旋转 90°','Rotate 90°')}</button><button class="btn" id="aDup">${tr('复制','Duplicate')}</button>
       <button class="btn" id="aTop">${tr('置于顶层','Bring to front')}</button><button class="btn" id="aBot">${tr('置于底层','Send to back')}</button>
       <button class="btn danger" id="aDel">${tr('删除','Delete')}</button><button class="btn" id="back">${tr('← 返回','← Back')}</button>
-    </div></section>
+    </div></fieldset></section>
   <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id)+bedroomBWindowCornerPanel(f.id)+bedroomCElectricalPanel(f.id)+supplementalElectricalPanel(f.id)+roomRadiatorPanel(f.id)+socialElectricalPanel(f.id)+livingAdditionalPanel(f.id)+roomAirOutletPanel(f.id);
 }
 function bindFurnPanel(f){
   bindBedroomBControls();
-  const upd = (fn) => mutate(() => { const g = getF(f.id); if (g) fn(g); });
+  const upd = (fn) => {if(canEditFurniture(getF(f.id))) mutate(() => { const g = getF(f.id); if (g) fn(g); });};
   const num = (id, fn) => $(id).onchange = e => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) upd(g => fn(g, v)); };
   $('#fName').onchange = e => upd(g => g.name = e.target.value.trim() || g.name);
-  $('#fType').onchange = e => { if(LIB.some(c=>c.items.some(it=>it[0]===e.target.value))) upd(g=>g.type=e.target.value); };
+  $('#fType').onchange = e => { if(LIB.some(c=>!!c.mep===!!serviceSystem(f) && c.items.some(it=>it[0]===e.target.value))) upd(g=>g.type=e.target.value); };
   num('#fW', (g,v) => g.w = Math.max(50, Math.round(v)));
   num('#fD', (g,v) => g.d = Math.max(50, Math.round(v)));
   $('#fH').onchange = e => {
@@ -19855,16 +19875,16 @@ function bindFurnPanel(f){
   $('#aRot').onclick = () => rotateSel(90);
   $('#aDup').onclick = duplicateSel;
   $('#aDel').onclick = deleteSel;
-  $('#aTop').onclick = () => mutate(() => { const i = state.furniture.findIndex(g => g.id===f.id); state.furniture.push(...state.furniture.splice(i,1)); });
-  $('#aBot').onclick = () => mutate(() => { const i = state.furniture.findIndex(g => g.id===f.id); state.furniture.unshift(...state.furniture.splice(i,1)); });
+  $('#aTop').onclick = () => canEditFurniture(getF(f.id)) && mutate(() => { const i = state.furniture.findIndex(g => g.id===f.id); state.furniture.push(...state.furniture.splice(i,1)); });
+  $('#aBot').onclick = () => canEditFurniture(getF(f.id)) && mutate(() => { const i = state.furniture.findIndex(g => g.id===f.id); state.furniture.unshift(...state.furniture.splice(i,1)); });
   $('#back').onclick = () => select(null);
 }
 
 /* ======================= 操作 ======================= */
-function select(sel){ ui.sel = sel; renderSel(); renderMep(); renderPanel(); if(!ui.editing && sel) drawer('panel',true); }
-function rotateSel(d){ if(ui.sel?.kind==='mep'){ rotateMep(d);return; } if (ui.sel?.kind==='furn') mutate(() => { const f = getF(ui.sel.id); f.rot = norm(f.rot + d); }); }
-function deleteSel(){ if(!ui.editing) return; if(ui.sel?.kind==='mep'){ deleteMep();return; } if (ui.sel?.kind==='furn'){ const id = ui.sel.id; ui.sel = null; mutate(() => state.furniture = state.furniture.filter(f => f.id !== id)); } }
-function duplicateSel(){ if(!ui.editing) return;
+function select(sel){ ui.sel = sel; if(sel?.kind==='furn' && serviceSystem(getF(sel.id))){ui.libraryMode='mep';buildMepLibrary();} renderSel(); renderMep(); renderPanel(); if(!ui.editing && sel) drawer('panel',true); }
+function rotateSel(d){ if(ui.sel?.kind==='furn' && !canEditFurniture(getF(ui.sel.id))) return; if(ui.sel?.kind==='mep'){ rotateMep(d);return; } if (ui.sel?.kind==='furn') mutate(() => { const f = getF(ui.sel.id); f.rot = norm(f.rot + d); }); }
+function deleteSel(){ if(!ui.editing || (ui.sel?.kind==='furn' && !canEditFurniture(getF(ui.sel.id)))) return; if(ui.sel?.kind==='mep'){ deleteMep();return; } if (ui.sel?.kind==='furn'){ const id = ui.sel.id; ui.sel = null; mutate(() => state.furniture = state.furniture.filter(f => f.id !== id)); } }
+function duplicateSel(){ if(!ui.editing || (ui.sel?.kind==='furn' && !canEditFurniture(getF(ui.sel.id)))) return;
   if(ui.sel?.kind==='mep'){ duplicateMep();return; }
   if (ui.sel?.kind !== 'furn') return;
   const f = getF(ui.sel.id), n = {...f, id:uid(), cx:f.cx+200, cy:f.cy+200};
@@ -19884,7 +19904,7 @@ function pushOut(f){
     if (!moved) return;
   }
 }
-function addItem(it, x, y){ if(!ui.editing) return;
+function addItem(it, x, y){ if(!ui.editing || (SERVICE_SYSTEM[it[0]] && !canEditMep())) return;
   const [type,name,w,d,color] = it, f = F(type,name,Math.round(x/10)*10,Math.round(y/10)*10,w,d,0,color);
   pushOut(f);
   ui.sel = {kind:'furn', id:f.id};
@@ -20041,12 +20061,14 @@ svg.addEventListener('pointerdown', e => {
   }
   const h = t.closest('[data-handle]');
   if (h && ui.sel?.kind === 'furn'){
+    if(!canEditFurniture(getF(ui.sel.id))) return;
     drag = {kind:h.dataset.handle, id:ui.sel.id, sx:e.clientX, sy:e.clientY, before:snap(), moved:false};
   } else if (ui.tool === 'demolish' && t.closest('[data-wall]')){
     toggleWall(t.closest('[data-wall]').dataset.wall); return;
   } else if (ui.tool === 'select' && t.closest('[data-fid]')){
     const f = getF(t.closest('[data-fid]').dataset.fid);
     if (ui.sel?.id !== f.id) select({kind:'furn', id:f.id});
+    if(!canEditFurniture(f)) return;
     drag = {kind:'move', id:f.id, sx:e.clientX, sy:e.clientY, ox:p.x-f.cx, oy:p.y-f.cy, before:snap(), moved:false};
   } else {
     const room = t.closest('[data-room]');
@@ -20085,7 +20107,7 @@ svg.addEventListener('pointermove', e => {
     if(!drag.moved && !far) return;
     const d=getMep(drag.id);if(!d) return;drag.moved=true;moveMep(d,p.x-drag.ox,p.y-drag.oy);renderMep();renderDims();return;
   }
-  const f = getF(drag.id); if (!f) return;
+  const f = getF(drag.id); if (!f || (serviceSystem(f) && ui.mepLocked)) return;
   if (!drag.moved && !far) return;             // 轻点家具不应让它抖动一下
   drag.moved = true;
   if (drag.kind === 'move'){
@@ -20149,7 +20171,7 @@ document.addEventListener('keydown', e => {
     mutate(()=>nudgeMep(d,k==='arrowright'?step:k==='arrowleft'?-step:0,k==='arrowdown'?step:k==='arrowup'?-step:0));
   }
   else if (k.startsWith('arrow') && ui.sel?.kind === 'furn'){
-    e.preventDefault(); const st = e.shiftKey ? 100 : 10;
+    e.preventDefault();if(!canEditFurniture(getF(ui.sel.id))) return; const st = e.shiftKey ? 100 : 10;
     mutate(() => { const f = getF(ui.sel.id); if (k==='arrowleft') f.cx -= st; if (k==='arrowright') f.cx += st; if (k==='arrowup') f.cy -= st; if (k==='arrowdown') f.cy += st; });
   }
   else if (k === '+' || k === '=') zoomCenter(1.25);
@@ -20158,7 +20180,7 @@ document.addEventListener('keydown', e => {
 
 /* ======================= 家具库 ======================= */
 function buildLib(){
-  $('#lib').innerHTML = LIB.map((c,ci) => `<h4>${nm(c.cat)}</h4><div class="lib-grid">${c.items.map((it,ii) => {
+  $('#lib').innerHTML = LIB.map((c,ci) => c.mep?'':`<h4>${nm(c.cat)}</h4><div class="lib-grid">${c.items.map((it,ii) => {
     const [t,n,w,d,col] = it, pad = Math.max(w,d)*.08;
     return `<div class="item" data-key="${ci}:${ii}" title="${tr('点击添加，或拖到平面图中的指定位置', 'Click to add, or drag onto the plan')}">
       <svg viewBox="${-w/2-pad} ${-d/2-pad} ${w+2*pad} ${d+2*pad}">${furnSVG(t,w,d,col)}</svg><b>${esc(nm(n))}</b><small>${w}×${d}</small></div>`;
@@ -20166,9 +20188,13 @@ function buildLib(){
     `家具按真实尺寸（mm）绘制。${mobileLayout.matches ? '点选家具即可添加，抽屉自动收起后可在画布中拖动摆放。上下滑动浏览家具，选中后点「属性」修改尺寸。' : COARSE ? '点一下放到画面中央，或按住向右拖到平面图 / 3D 地面上的指定位置（上下滑动为滚动列表）。' : '点击添加到画面中央，或直接拖到平面图 / 3D 地面上。'}添加后可修改宽深与颜色。`,
     `Furniture is drawn at real size (mm). ${mobileLayout.matches ? 'Tap to add; the library closes so you can drag the item into place. Swipe to browse, then select Properties to edit dimensions.' : COARSE ? 'Tap to place at the center, or hold and drag right onto the plan / 3D floor (swipe up/down to scroll).' : 'Click to add at the center, or drag onto the plan / 3D floor.'} Edit size and color after adding.`)}</div>`;
   buildMepLibrary();
-  document.querySelectorAll('#lib .item').forEach(el => el.addEventListener('pointerdown', e => {
-    if (e.button || !ui.editing) return;
-    libDrag = {el, id:e.pointerId, sx:e.clientX, sy:e.clientY, it:itemOf(el), ghost:null};
+  bindFurnitureLibrary('#lib');
+}
+function bindFurnitureLibrary(root){
+  document.querySelectorAll(root+' [data-key]').forEach(el=>el.addEventListener('pointerdown',e=>{
+    if(e.button || !ui.editing) return;
+    const it=itemOf(el);if(SERVICE_SYSTEM[it[0]] && !canEditMep()) return;
+    libDrag={el,id:e.pointerId,sx:e.clientX,sy:e.clientY,it,ghost:null};
   }));
 }
 const itemOf = el => { const [ci, ii] = el.dataset.key.split(':').map(Number); return LIB[ci].items[ii]; };
@@ -20663,7 +20689,7 @@ function init(){
   // 在父元素上用捕获阶段监听，赶在 OrbitControls 之前关掉它，避免同时旋转镜头
   let fdrag = null;
   host.addEventListener('pointerdown', e => {
-    if (!ui.editing || e.target !== cv || !e.isPrimary || anim || opt.mode !== 'orbit' || ui.sel?.kind !== 'furn') return;
+    if (!ui.editing || e.target !== cv || !e.isPrimary || anim || opt.mode !== 'orbit' || ui.sel?.kind !== 'furn' || !canEditFurniture(getF(ui.sel.id))) return;
     const h = pick(e), f = h?.fid === ui.sel.id && getF(h.fid), g = f && groundAt(e.clientX, e.clientY);
     if (!g) return;
     fdrag = {id:f.id, pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:g.x - f.cx, oy:g.y - f.cy, before:snap(), moved:false};
@@ -20672,7 +20698,7 @@ function init(){
   cv.addEventListener('pointermove', e => {
     if (!ui.editing || !fdrag || e.pointerId !== fdrag.pid) return;
     if (!fdrag.moved && Math.hypot(e.clientX - fdrag.sx, e.clientY - fdrag.sy) < TAP) return;
-    const f = getF(fdrag.id), g = groundAt(e.clientX, e.clientY); if (!f || !g) return;
+    const f = getF(fdrag.id), g = groundAt(e.clientX, e.clientY); if (!f || !g || (serviceSystem(f) && ui.mepLocked)) return;
     fdrag.moved = true; cv.style.cursor = 'grabbing';
     [f.cx, f.cy] = snapMove(f, g.x - fdrag.ox, g.y - fdrag.oy);
     const node = furnitureScene.node(f.id);
@@ -21650,9 +21676,13 @@ function buildArch(){
   applyLight(); applyGrow();
 }
 
+function applyFurnitureVisibility(){
+  furnG.visible=true;
+  for(const f of state.furniture){const node=furnitureScene.node(f.id);if(node) node.visible=furnitureVisible(f,opt.furn);}
+}
 function buildFurn(){
   if (furnitureScene.sync(state.furniture)) selKey = null;
-  furnG.visible = opt.furn;
+  applyFurnitureVisibility();
   applyGrow();
 }
 
@@ -21755,6 +21785,7 @@ function sync(force){
   if (force || a !== sigArch){ sigArch = a; buildArch(); }
   if (force || f !== sigFurn){ sigFurn = f; buildFurn(); }
   if (force || l !== sigLabels){ sigLabels = l; buildLabels(); }
+  applyFurnitureVisibility();
   syncMep();
 }
 
@@ -21877,7 +21908,7 @@ function pick(e){
   if (!e) ptr.set(0, 0);
   else { const r = renderer.domElement.getBoundingClientRect(); ptr.set((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1); }
   ray.setFromCamera(ptr, camera);
-  const hits = ray.intersectObjects([mepG,...(opt.furn ? [furnG] : []), archUp, archFloor], true);
+  const hits = ray.intersectObjects([mepG,furnG,archUp,archFloor],true);
   for (const h of hits){
     let o = h.object;
     if (!visibleMesh(o)) continue;
@@ -22038,7 +22069,7 @@ function bindUI(){
   document.querySelectorAll('[data-cut]').forEach(b => b.onclick = () => { if (opt.mode === 'walk') return; opt.cut = +b.dataset.cut; syncCutBtns(); sync(); });
   document.querySelectorAll('#toggles3d .btn').forEach(b => b.onclick = () => {
     const k = b.dataset.t; opt[k] = !opt[k]; b.classList.toggle('on', opt[k]);
-    if (k === 'furn'){ furnG.visible = opt.furn; if (!opt.furn && ui.sel?.kind === 'furn') window.select(null); }
+    if (k === 'furn'){ applyFurnitureVisibility(); if (!opt.furn && ui.sel?.kind === 'furn' && !serviceSystem(getF(ui.sel.id))) window.select(null); }
     if (k === 'labels') showLabels(opt.labels && opt.mode === 'orbit' && !anim);
     if (k === 'night') applyLight();
   });
