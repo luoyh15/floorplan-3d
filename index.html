@@ -18537,6 +18537,29 @@ function upgradeBathroomLayout(s,plan){
   p.revision=46;doc.state.planRevision=46;
 }
 
+// Revision 47: corrected column A and basin orientations/width.
+function upgradeBathroomCorrections(s,plan){
+  const ids=['fmw39qk2588','fmw39kzdm85'];
+  for(const target of plan.bathroomLayoutSpec.fixtures.filter(f=>ids.includes(f.id))){
+    const f=s.furniture.find(f=>f.id===target.id);
+    if(f)Object.assign(f,copyData(target));else s.furniture.push({color:'#eef1f3',...copyData(target)});
+  }
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,spec=p.bathroomLayoutSpec;
+  const column=spec.columns.find(c=>c.room==='BATH_A');column.rect[3]=column.rect[1]+600;p.walls[column.wallIndex][3]=column.rect[3];
+  p.rooms.find(r=>r.id==='BATH_A').poly=p.rooms.find(r=>r.id==='BATH_A').poly.map(([x,y])=>[x,[11703,12303].includes(x)&&y===8224?7824:y]);
+  const label=p.annotations.find(a=>a.id==='bath-a-column-label');label.at=[12003,7524];label.label='柱 600×600';
+  spec.columnDimensions={BATH_A:{width:600,depth:600,measured:true},BATH_B:{width:600,depth:1000,measured:true}};
+  Object.assign(spec.fixtures.find(f=>f.id==='fmw39qk2588'),{w:800,cy:9494-800/2,widthMeasured:true});
+  Object.assign(spec.fixtures.find(f=>f.id==='fmw39kzdm85'),{rot:270,cx:6715+480/2,cy:9494-940/2,backWall:'west'});
+  upgradeBathroomCorrections(doc.state,p);
+  for(const target of spec.fixtures.filter(f=>['fmw39qk2588','fmw39kzdm85'].includes(f.id))){const f=p.furniture.find(f=>f.id===target.id);if(f)Object.assign(f,copyData(target));}
+  const note=p.notes.find(n=>n.en?.startsWith('Bathroom A northeast and B northwest columns measure'));
+  if(note){note.zh=note.zh.replace('A右上、B左上柱体均为左右600、上下1000毫米','A右上柱体为600×600毫米，B左上柱体为左右600、上下1000毫米');note.en=note.en.replace('Bathroom A northeast and B northwest columns measure 600 mm across and 1000 mm deep.','Bathroom A northeast column measures 600 by 600 mm; B northwest column remains 600 mm across and 1000 mm deep.');}
+  p.notes.push({zh:'卫生间修正：A右上柱体改为600×600毫米；A洗手池宽800毫米，仍背靠右墙、下端贴南墙，深度沿用470毫米示意。B洗手池背靠左墙、面向右侧，位于左下角，保留940×480毫米示意尺寸。其他组件、窗户和钻石淋浴房尺寸不变。',en:'Bathroom correction: A column is 600 by 600 mm. Its southeast basin has a confirmed 800 mm width, with the existing illustrative 470 mm depth. B southwest basin backs onto the west wall and faces east, retaining its illustrative 940 by 480 mm footprint. Other fixtures, windows and diamond shower dimensions remain unchanged.'});
+  spec.revision=47;p.revision=47;doc.state.planRevision=47;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -18913,6 +18936,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<44) upgradeLivingAdditionalPoints(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<45) upgradeRoomAirOutlets(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<46) upgradeBathroomLayout(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<47) upgradeBathroomCorrections(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
