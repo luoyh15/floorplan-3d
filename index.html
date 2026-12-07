@@ -18693,6 +18693,18 @@ function upgradeFurniture53(s,plan){
   p.notes.push({zh:'删除卧室A书桌和阳台A绿植。卧室C进门过道北侧现有凹位增加嵌入式衣柜，按现有模型凹位宽1500、深574.5毫米布置，柜面与过道墙面齐平，通行净宽保留900毫米；高度沿用本房间2500毫米吊顶，四扇对开柜门。尺寸依模型凹位与现有吊顶确定，现场定制前待复测。',en:'Remove bedroom A desk and balcony A plant. Add a built-in wardrobe in the north recess of bedroom C entrance passage: 1500 mm wide and 574.5 mm deep from current model geometry, flush with the passage wall and retaining 900 mm clear circulation. Height follows the existing 2500 mm bedroom C ceiling, with four paired hinged leaves. Recess dimensions require site verification before fabrication.'});
   p.revision=53;doc.state.planRevision=53;
 }
+// Revision 54: use the same standard wardrobe template as bedrooms A and B.
+function upgradeWardrobeTemplate54(s,plan){
+  for(const f of s.furniture.filter(f=>f.type==='wardrobe'))Object.assign(f,{doorStyle:'standard',color:plan.wardrobeTemplateSpec.color});
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,reference=doc.state.furniture.find(f=>f.id==='fmw3b6z61111');
+  p.wardrobeTemplateSpec={revision:54,model:'wardrobe',doorStyle:'standard',color:reference.color,referenceFurnitureIds:['fmw3b6z61111','fmw3b6q15110']};
+  upgradeWardrobeTemplate54(doc.state,p);upgradeWardrobeTemplate54(p,p);
+  Object.assign(p.furnitureUpdate53.wardrobe,{doorStyle:'standard',color:reference.color});
+  p.notes.push({zh:'所有衣柜统一使用卧室A、B现有的通用衣柜模板及浅色柜体配色；卧室C原衣柜和进门嵌入式衣柜不再使用单独的二维对开门画法。各柜位置、宽深高、朝向及已有柜门数量保持。',en:'All wardrobes use the existing standard wardrobe template and light finish from bedrooms A and B. Bedroom C main and entrance wardrobes no longer use a separate paired-door 2D symbol. Placement, dimensions, orientation and existing leaf counts stay unchanged.'});
+  p.revision=54;doc.state.planRevision=54;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19076,6 +19088,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<51) upgradeCorridorBathroom51(s,activePlan,oldRevision);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<52) upgradeBathroomAWindow52(s,activePlan,oldRevision);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<53) upgradeFurniture53(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<54) upgradeWardrobeTemplate54(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
