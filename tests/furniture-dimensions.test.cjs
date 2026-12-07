@@ -84,11 +84,13 @@ test('main-light switching affects bedroom B only and keeps other rooms lit',()=
     const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.02),new THREE.MeshStandardMaterial({emissive:'#fff2d6'})),light=new THREE.PointLight();
     mesh.userData.room=light.userData.room=room;lamps.add(mesh,light);
   }
-  const state={bedroomBMainOn:false},ctx=vm.createContext({THREE,lampG:lamps,state,activePlan:doc.plan,opt:{hour:10,night:true},sun:new THREE.DirectionalLight(),hemi:new THREE.HemisphereLight(),scene:{},ground:new THREE.Mesh(new THREE.PlaneGeometry(),new THREE.MeshStandardMaterial()),renderer:{},matCache:new Map(),envK:1,$:()=>({})});
+  const state={bedroomBMainOn:false},ctx=vm.createContext({THREE,lampG:lamps,state,activePlan:doc.plan,opt:{hour:10,night:true},sun:new THREE.DirectionalLight(),hemi:new THREE.HemisphereLight(),scene:{traverse:fn=>lamps.traverse(fn)},ground:new THREE.Mesh(new THREE.PlaneGeometry(),new THREE.MeshStandardMaterial()),renderer:{},matCache:new Map(),envK:1,$:()=>({})});
   const start=html.indexOf('function applyLight(){'),end=html.indexOf('\n}',start)+2;
+  vm.runInContext(html.slice(html.indexOf('function updatePointLightBudget(){'),html.indexOf('function handleContextLost(')),ctx);
   vm.runInContext(html.slice(start,end),ctx);vm.runInContext('applyLight()',ctx);
   assert.equal(lamps.children[1].intensity,0);assert.equal(lamps.children[0].material.emissiveIntensity,0);
   assert.equal(lamps.children[3].intensity,6);
+  assert.equal(lamps.children[1].visible,false);assert.equal(lamps.children[3].visible,true);
   state.bedroomBMainOn=true;vm.runInContext('applyLight()',ctx);
   assert.equal(lamps.children[1].intensity,6);assert.equal(lamps.children[3].intensity,6);
   assert.match(html,/lamp\.userData\.room=r\.id/);assert.match(html,/pl\.userData\.room=r\.id/);

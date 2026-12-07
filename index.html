@@ -20532,18 +20532,58 @@ const wx = x => (x - OX) / 1000, wz = y => (y - OY) / 1000, M = v => v / 1000;
 const SW = () => stage.clientWidth, SH = () => stage.clientHeight;
 const opt = {cut:CEILING_HEIGHT, furn:true, labels:true, night:false, hour:10, mode:'orbit'};
 
-let inited = false, active = false, raf = 0, anim = null, fly = null;
+let inited = false, active = false, raf = 0, anim = null, fly = null, contextLost = false;
+let lastFrame = 0;
 let renderer, labelRenderer, scene, camera, orbit, walkCtl, hemi, sun, ground, glassMat, wallMat, capMat, frameMat;
 let furnitureScene;
 let archFloor, archUp, furnG, labelG, lampG, mepG, colliders = [], selKey = null, selHelper = null;
 let sigArch = '', sigFurn = '', sigLabels = '', grow = 1, furnGrow = 1;
 const doors = [], keys = {};
 
+// Bound shader light loops and drawing-buffer allocation on integrated/mobile GPUs.
+function renderPixelRatio(width, height, ratio){
+  return Math.min(ratio || 1, 1.25, Math.sqrt(1500000 / Math.max(1, width * height)));
+}
+function updatePointLightBudget(){
+  const candidates=[];
+  scene.traverse(o => {
+    if(!o.isPointLight) return;
+    o.visible=false;
+    if(o.intensity>0) candidates.push(o);
+  });
+  // Prefer one light per circuit/room before adding secondary downlights.
+  const groups=new Set(), primary=[], secondary=[];
+  for(const light of candidates){
+    const key=light.userData.socialCircuit || light.userData.lightingZone || light.userData.room || light.uuid;
+    if(groups.has(key)) secondary.push(light);
+    else {groups.add(key);primary.push(light);}
+  }
+  for(const light of [...primary,...secondary].slice(0,8)) light.visible=true;
+}
+function handleContextLost(event){
+  event.preventDefault(); contextLost=true;
+  cancelAnimationFrame(raf); raf=0; fly=null;
+  if(anim){const done=anim.res;anim=null;done();}
+  if(walkCtl?.isLocked) walkCtl.unlock();
+  stage.classList.remove('animating');
+  labelRenderer.domElement.style.display='none';
+  $('#hint3d').textContent=tr('3D 显示暂时中断，正在恢复；可先切回 2D。若仍空白，请刷新页面。','3D display interrupted. Restoring; 2D remains available. Refresh if it stays blank.');
+}
+function handleContextRestored(){
+  contextLost=false;
+  renderer.setPixelRatio(Math.min(1,renderPixelRatio(SW(),SH(),devicePixelRatio)));
+  renderer.shadowMap.enabled=false;
+  grow=furnGrow=1;sync(true);applyGrow();
+  labelRenderer.domElement.style.display='';
+  $('#hint3d').textContent=HINT_ORBIT;
+  if(active){orbit.enabled=opt.mode==='orbit';startLoop();}
+}
+
 /* ======================= 初始化 ======================= */
 function init(){
   if (inited) return; inited = true;
-  renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, COARSE ? 1.5 : 2));
+  renderer = new THREE.WebGLRenderer({antialias:false, preserveDrawingBuffer:false, powerPreference:'low-power'});
+  renderer.setPixelRatio(renderPixelRatio(SW(), SH(), devicePixelRatio));
   renderer.setSize(SW(), SH());
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -20563,7 +20603,7 @@ function init(){
 
   hemi = new THREE.HemisphereLight(0xfff8ee, 0xb9a88f, 1.1);
   sun = new THREE.DirectionalLight(0xfff1dd, 2.6);
-  sun.castShadow = true; sun.shadow.mapSize.setScalar(COARSE ? 1024 : 4096);   // 触屏设备降低阴影与渲染分辨率，减少 GPU 压力。
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(COARSE ? 512 : 1024);   // 触屏设备降低阴影与渲染分辨率，减少 GPU 压力。
   Object.assign(sun.shadow.camera, {left:-15, right:15, top:15, bottom:-15, near:1, far:60});
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({color:0xf2eee7, roughness:1}));
@@ -20580,6 +20620,8 @@ function init(){
   scene.add(archFloor, archUp, furnG, labelG, lampG, mepG);
 
   const cv = renderer.domElement; let downAt = null, look = null;
+  cv.addEventListener('webglcontextlost', handleContextLost);
+  cv.addEventListener('webglcontextrestored', handleContextRestored);
   cv.addEventListener('pointerdown', e => {
     downAt = [e.clientX, e.clientY]; window.closeDrawers();
     if (touchWalk && !look){ look = {id:e.pointerId, x:e.clientX, y:e.clientY}; cv.setPointerCapture(e.pointerId); }
@@ -20633,6 +20675,7 @@ function init(){
     else window.select(null);
   });
   new ResizeObserver(() => {
+    renderer.setPixelRatio(renderPixelRatio(SW(), SH(), devicePixelRatio));
     renderer.setSize(SW(), SH()); labelRenderer.setSize(SW(), SH());
     camera.aspect = SW()/SH(); camera.updateProjectionMatrix();
   }).observe(stage);
@@ -21452,7 +21495,8 @@ const edgeMat = new THREE.LineBasicMaterial({color:0x6f675b}), skirtMat = new TH
 function shapeOf(poly, flip){ const s = new THREE.Shape(); poly.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](wx(x), flip ? wz(y) : -wz(y))); return s; }
 
 function buildArch(){
-  clearGroup(archFloor); clearGroup(archUp); lampG.clear(); doors.length = 0; colliders = [];
+  clearGroup(archFloor); clearGroup(archUp);
+  lampG.traverse(o => { if(o.isMesh) o.material.dispose(); }); clearGroup(lampG); doors.length = 0; colliders = [];
   const top = opt.cut;
   ROOMS.forEach(r => {
     const roomH=M(roomFinishedCeilingHeight(activePlan,r.id));
@@ -21686,6 +21730,7 @@ function sync(force){
   if (force || f !== sigFurn){ sigFurn = f; buildFurn(); }
   if (force || l !== sigLabels){ sigLabels = l; buildLabels(); }
   syncMep();
+  updatePointLightBudget();
 }
 
 // CSS2DRenderer 只看标签自身的 visible，不继承父级，所以逐个设置
@@ -21712,6 +21757,7 @@ function applyLight(){
   renderer.toneMappingExposure = opt.night ? 1.25 : 1.05;
   envK = opt.night ? .15 : 1; matCache.forEach(m => { if (m.envMap) m.envMapIntensity = m.userData.env*envK; });
   const h = Math.floor(opt.hour), m = Math.round((opt.hour - h)*60);
+  updatePointLightBudget();
   $('#sunT').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
 }
 
@@ -21741,7 +21787,7 @@ function camTween(A, B, e){
   camera.position.copy(t).add(new THREE.Vector3().setFromSpherical(s)); camera.lookAt(t); orbit.target.copy(t);
 }
 function setPose(P){ camera.position.copy(P.p); orbit.target.copy(P.t); camera.lookAt(P.t); }
-function animate(dur, fn){ return new Promise(res => { anim = {t0:performance.now(), dur, fn, res}; }); }
+function animate(dur, fn){ if(contextLost) return Promise.resolve(); return new Promise(res => { anim = {t0:performance.now(), dur, fn, res}; }); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function flyTo(B, dur = 900){ fly = {t0:performance.now(), dur, A:curPose(), B}; }
 function flyToRoom(id){
@@ -21756,7 +21802,8 @@ function flyToRoom(id){
 /* ======================= 进入 / 退出 3D ======================= */
 async function enter(){
   init(); active = true;
-  renderer.setSize(SW(), SH()); labelRenderer.setSize(SW(), SH()); camera.aspect = SW()/SH(); camera.updateProjectionMatrix();
+  renderer.setPixelRatio(renderPixelRatio(SW(), SH(), devicePixelRatio));
+    renderer.setSize(SW(), SH()); labelRenderer.setSize(SW(), SH()); camera.aspect = SW()/SH(); camera.updateProjectionMatrix();
   sync(true);
   opt.mode = 'orbit'; orbit.enabled = false; showLabels(false);
   const A = planPose(), B = isoFrom(A);
@@ -21775,6 +21822,7 @@ async function enter(){
   stage.classList.remove('animating');
 }
 async function exit(){
+  if(contextLost){ active=false;stage.classList.remove('is3d','animating');return; }
   if (opt.mode === 'walk'){ walkCtl.unlock(); stopTouchWalk(); $('#hint3d').textContent = HINT_ORBIT; $('#walkOverlay').style.display = 'none'; $('#cross').style.display = 'none';
     const dir = new THREE.Vector3(); camera.getWorldDirection(dir); orbit.target.copy(camera.position).addScaledVector(dir, 3).setY(0); opt.mode = 'orbit'; syncModeBtns(); }
   fly = null; orbit.enabled = false; showLabels(false); stage.classList.add('animating');
@@ -21977,9 +22025,12 @@ function bindUI(){
 
 /* ======================= 主循环 ======================= */
 const clock = new THREE.Clock();
-function startLoop(){ if (!raf){ clock.getDelta(); raf = requestAnimationFrame(loop); } }
+function startLoop(){ if (!raf && !contextLost){ clock.getDelta(); raf = requestAnimationFrame(loop); } }
 function loop(){
+  if(contextLost){raf=0;return;}
   raf = requestAnimationFrame(loop);
+  if(document.hidden || performance.now()-lastFrame<1000/30) return;
+  lastFrame=performance.now();
   const dt = Math.min(clock.getDelta(), .05), now = performance.now();
   if (anim){ const t = clamp01((now - anim.t0)/anim.dur); anim.fn(t); if (t >= 1){ const r = anim.res; anim = null; r(); } }
   else if (fly){ const t = clamp01((now - fly.t0)/fly.dur); camTween(fly.A, fly.B, ease(t)); if (t >= 1) fly = null; }
@@ -21992,7 +22043,7 @@ function loop(){
   labelRenderer.render(scene, camera);
 }
 
-function shot(){ const a = document.createElement('a'); a.download = tr('户型装修方案', 'floor-plan-design') + '-3D.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click(); }
+function shot(){ if(contextLost) return; renderer.render(scene,camera); const a = document.createElement('a'); a.download = tr('户型装修方案', 'floor-plan-design') + '-3D.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click(); }
 
 async function exportUSDZ(){
   if(switching || anim) throw Error('视图切换中，请稍后再分享模型。');
