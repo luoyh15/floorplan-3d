@@ -216,12 +216,12 @@
       [
         8757,
         6944,
-        10815,
+        10865,
         7224,
         "e"
       ],
       [
-        11319,
+        11369,
         6944,
         12476.5,
         7224,
@@ -592,6 +592,20 @@
         20323,
         14870,
         "u"
+      ],
+      [
+        11703,
+        7224,
+        12303,
+        8224,
+        "e"
+      ],
+      [
+        6715,
+        7224,
+        7315,
+        8224,
+        "e"
       ]
     ],
     "windows": [
@@ -682,11 +696,11 @@
       {
         "id": "W07_BATH_A_NORTH",
         "a": [
-          10815,
+          10865,
           7084
         ],
         "b": [
-          11319,
+          11369,
           7084
         ],
         "t": 280,
@@ -1719,7 +1733,7 @@
         "name": "卫生间B",
         "poly": [
           [
-            6715,
+            7315,
             7224
           ],
           [
@@ -1765,6 +1779,14 @@
           [
             6715,
             9494
+          ],
+          [
+            6715,
+            8224
+          ],
+          [
+            7315,
+            8224
           ]
         ],
         "mat": "antislip",
@@ -1782,24 +1804,32 @@
             7224
           ],
           [
-            10815,
+            10865,
             7224
           ],
           [
-            10815,
+            10865,
             7224
           ],
           [
-            11319,
+            11369,
             7224
           ],
           [
-            11319,
+            11369,
             7224
+          ],
+          [
+            11703,
+            7224
+          ],
+          [
+            11703,
+            8224
           ],
           [
             12303,
-            7224
+            8224
           ],
           [
             12303,
@@ -5057,9 +5087,13 @@
       {
         "zh": "主灯定位确认：餐厅主灯以厨房侧横墙内沿与餐厅南墙内沿的上下中点、南墙左右端点的水平中点定位；客厅主灯1与餐厅灯同一水平线，并与保持原位的客厅主灯2同一垂直线。五处空调出风口位置确认：餐厅靠卫生间A的西墙高处；客厅阳台A门上方；卧室A入口1200×600毫米局部吊顶朝卧室的前沿；卧室B衣柜背后的长墙、柜顶上方；卧室C主区右侧从南墙至卫生间B下墙约1530毫米的吊顶边，朝床区出风。风口尺寸与高度尚未实测，现为示意：A长1000，其余长1200，高150、凸出12毫米；A/B/客餐厅上沿暂按2700，C上沿2475以避开上沿2300的窗帘插座。A入口吊顶下沿暂2500、下吊300毫米，其他A区域仍2800；没有改变全房层高或墙线，C吊顶边构造待实测。",
         "en": "Dining main light is centered between actual north/south inner faces and between the south-wall ends. Living main 1 shares dining Y and unchanged living main 2 X. Five supply outlet locations are confirmed: dining wall shared with bath A; above living balcony A opening; bedroom A entrance-local soffit front; bedroom B wardrobe rear long wall above the cabinet; bedroom C right ceiling edge from south wall to bath B lower wall, facing the bed. Outlet dimensions/heights are illustrative only: A 1000 mm long, others 1200 mm, 150 mm high, 12 mm projection. Upper edges provisionally 2700 mm except C 2475 mm to clear its 2300 mm curtain socket. A entry soffit provisionally drops 300 mm to 2500 mm while the rest remains 2800 mm. Architecture and other room ceilings stay fixed."
+      },
+      {
+        "zh": "卫生间整理：A右上、B左上柱体均为左右600、上下1000毫米；A窗向右平移50毫米，马桶靠窗，洗手池在右下。B洗手池在左下，马桶正对窗下，右侧为浴缸；柱体右侧、马桶左侧为钻石型淋浴房，三段玻璃从左向右330／600／570毫米，中段为门，两处内夹角均135°。柱体平面尺寸、窗偏移及淋浴房三段为已确认数据；其余洁具尺寸沿用示意并为适配墙角调整，尚未实测。",
+        "en": "Bathroom A northeast and B northwest columns measure 600 mm across and 1000 mm deep. A window shifts 50 mm right, with the toilet by the window and basin southeast. B basin is southwest, toilet centered below the window and bathtub east. Its diamond shower sits beside the column, left of the toilet: 330/600/570 mm glass panels with the 600 mm middle door and two 135-degree interior angles. Other sanitary dimensions remain illustrative."
       }
     ],
-    "revision": 45,
+    "revision": 46,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -6470,6 +6504,28 @@
         "labelRotation": 0,
         "dashed": true,
         "fontSize": 60
+      },
+      {
+        "id": "bath-a-column-label",
+        "type": "text",
+        "at": [
+          12003,
+          7724
+        ],
+        "label": "柱 600×1000",
+        "fontSize": 58,
+        "color": "#ffffff"
+      },
+      {
+        "id": "bath-b-column-label",
+        "type": "text",
+        "at": [
+          7015,
+          7724
+        ],
+        "label": "柱 600×1000",
+        "fontSize": 58,
+        "color": "#ffffff"
       }
     ],
     "bedroomBMainOn": true,
@@ -10352,11 +10408,159 @@
       "bedroomAFullRoomCeilingUnchanged": true
     },
     "sourceBranch": "codex/web-floorplan-measurements",
-    "sourceCommit": "61db92b76db112b97e9e0178f870680eafde691e"
+    "sourceCommit": "61db92b76db112b97e9e0178f870680eafde691e",
+    "bathroomLayoutSpec": {
+      "revision": 46,
+      "units": "mm",
+      "columns": [
+        {
+          "id": "bath-a-column",
+          "room": "BATH_A",
+          "rect": [
+            11703,
+            7224,
+            12303,
+            8224
+          ],
+          "wallIndex": 63
+        },
+        {
+          "id": "bath-b-column",
+          "room": "BATH_B",
+          "rect": [
+            6715,
+            7224,
+            7315,
+            8224
+          ],
+          "wallIndex": 64
+        }
+      ],
+      "columnDimensions": {
+        "width": 600,
+        "depth": 1000,
+        "measured": true
+      },
+      "window": {
+        "id": "W07_BATH_A_NORTH",
+        "offset": [
+          50,
+          0
+        ],
+        "before": {
+          "id": "W07_BATH_A_NORTH",
+          "a": [
+            10815,
+            7084
+          ],
+          "b": [
+            11319,
+            7084
+          ],
+          "t": 280,
+          "sill": 1.4,
+          "head": 2.4
+        }
+      },
+      "fixtures": [
+        {
+          "id": "fmw39kqai84",
+          "type": "toilet",
+          "name": "卫生间A马桶",
+          "cx": 11117,
+          "cy": 7574,
+          "w": 400,
+          "d": 700,
+          "rot": 0,
+          "roomId": "BATH_A"
+        },
+        {
+          "id": "fmw39qk2588",
+          "type": "vanity",
+          "name": "卫生间A洗手池",
+          "cx": 12068,
+          "cy": 8869,
+          "w": 1250,
+          "d": 470,
+          "rot": 90,
+          "roomId": "BATH_A"
+        },
+        {
+          "id": "fmw39nt8u86",
+          "type": "shower",
+          "name": "卫生间A淋浴房",
+          "cx": 10263,
+          "cy": 8069,
+          "w": 880,
+          "d": 1690,
+          "rot": 0,
+          "roomId": "BATH_A"
+        },
+        {
+          "id": "fmw39kja583",
+          "type": "toilet",
+          "name": "卫生间B马桶",
+          "cx": 8526,
+          "cy": 7574,
+          "w": 400,
+          "d": 700,
+          "rot": 0,
+          "roomId": "BATH_B"
+        },
+        {
+          "id": "fmw39kzdm85",
+          "type": "vanity",
+          "name": "卫生间B洗手池",
+          "cx": 7185,
+          "cy": 9254,
+          "w": 940,
+          "d": 480,
+          "rot": 0,
+          "roomId": "BATH_B"
+        },
+        {
+          "id": "fmw39t1cn89",
+          "type": "bathtub",
+          "name": "卫生间B浴缸",
+          "cx": 9268,
+          "cy": 8071.75,
+          "w": 1695.5,
+          "d": 710,
+          "rot": 90,
+          "roomId": "BATH_B"
+        },
+        {
+          "id": "fmw39q2m887",
+          "type": "shower",
+          "name": "卫生间B钻石型淋浴房",
+          "cx": 7692.132034355965,
+          "cy": 7721.132034355965,
+          "w": 754.2640687119285,
+          "d": 994.2640687119285,
+          "rot": 0,
+          "showerShape": "diamond",
+          "glassSegments": [
+            330,
+            600,
+            570
+          ],
+          "doorSegment": 1,
+          "glassAngles": [
+            135,
+            135
+          ],
+          "tiledFloor": true,
+          "showDimensions": true,
+          "roomId": "BATH_B"
+        }
+      ],
+      "fixtureDimensionsMeasured": false,
+      "showerSegmentsMeasured": true
+    }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 45,
+    "planRevision": 46,
     "furniture": [
       {
         "id": "fmw3bsyth126",
@@ -10563,79 +10767,99 @@
       {
         "id": "fmw39kja583",
         "type": "toilet",
-        "name": "马桶",
-        "cx": 7049,
-        "cy": 7566,
+        "name": "卫生间B马桶",
+        "cx": 8526,
+        "cy": 7574,
         "w": 400,
         "d": 700,
-        "rot": 270,
-        "color": "#ffffff"
+        "rot": 0,
+        "color": "#ffffff",
+        "roomId": "BATH_B"
       },
       {
         "id": "fmw39kqai84",
         "type": "toilet",
-        "name": "马桶",
-        "cx": 11979.5,
-        "cy": 7656,
+        "name": "卫生间A马桶",
+        "cx": 11117,
+        "cy": 7574,
         "w": 400,
         "d": 700,
-        "rot": 90,
-        "color": "#ffffff"
+        "rot": 0,
+        "color": "#ffffff",
+        "roomId": "BATH_A"
       },
       {
         "id": "fmw39kzdm85",
         "type": "vanity",
-        "name": "双盆浴室柜",
-        "cx": 9399,
-        "cy": 8084,
-        "w": 1720,
+        "name": "卫生间B洗手池",
+        "cx": 7185,
+        "cy": 9254,
+        "w": 940,
         "d": 480,
-        "rot": 90,
-        "color": "#eef1f3"
+        "rot": 0,
+        "color": "#eef1f3",
+        "roomId": "BATH_B"
       },
       {
         "id": "fmw39nt8u86",
         "type": "shower",
-        "name": "淋浴房",
-        "cx": 10247,
+        "name": "卫生间A淋浴房",
+        "cx": 10263,
         "cy": 8069,
         "w": 880,
         "d": 1690,
         "rot": 0,
-        "color": "#e4edf2"
+        "color": "#e4edf2",
+        "roomId": "BATH_A"
       },
       {
         "id": "fmw39q2m887",
         "type": "shower",
-        "name": "淋浴房",
-        "cx": 7264,
-        "cy": 8736.5,
-        "w": 1130,
-        "d": 1740,
+        "name": "卫生间B钻石型淋浴房",
+        "cx": 7692.132034355965,
+        "cy": 7721.132034355965,
+        "w": 754.2640687119285,
+        "d": 994.2640687119285,
         "rot": 0,
-        "color": "#e4edf2"
+        "color": "#e4edf2",
+        "showerShape": "diamond",
+        "glassSegments": [
+          330,
+          600,
+          570
+        ],
+        "doorSegment": 1,
+        "glassAngles": [
+          135,
+          135
+        ],
+        "tiledFloor": true,
+        "showDimensions": true,
+        "roomId": "BATH_B"
       },
       {
         "id": "fmw39qk2588",
         "type": "vanity",
-        "name": "双盆浴室柜",
-        "cx": 12094.5,
-        "cy": 8804,
+        "name": "卫生间A洗手池",
+        "cx": 12068,
+        "cy": 8869,
         "w": 1250,
         "d": 470,
         "rot": 90,
-        "color": "#eef1f3"
+        "color": "#eef1f3",
+        "roomId": "BATH_A"
       },
       {
         "id": "fmw39t1cn89",
         "type": "bathtub",
-        "name": "浴缸",
-        "cx": 7289,
-        "cy": 9144.5,
-        "w": 940,
+        "name": "卫生间B浴缸",
+        "cx": 9268,
+        "cy": 8071.75,
+        "w": 1695.5,
         "d": 710,
-        "rot": 180,
-        "color": "#eef3f6"
+        "rot": 90,
+        "color": "#eef3f6",
+        "roomId": "BATH_B"
       },
       {
         "id": "fmw3a6e0890",

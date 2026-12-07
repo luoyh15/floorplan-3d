@@ -18503,6 +18503,40 @@ RENOVATION_DOCUMENT.plan.name='我家-装修版';
 RENOVATION_DOCUMENT.plan.nameEn='My home - Renovation';
 RENOVATION_DOCUMENT.plan.sourceBranch='codex/web-floorplan-measurements';
 RENOVATION_DOCUMENT.plan.sourceCommit='61db92b76db112b97e9e0178f870680eafde691e';
+// Revision 46: measured bathroom columns, window offset and sanitary arrangement.
+function upgradeBathroomLayout(s,plan){
+  for(const target of plan.bathroomLayoutSpec.fixtures){
+    const f=s.furniture.find(f=>f.id===target.id);
+    if(f)Object.assign(f,copyData(target));else s.furniture.push({color:'#eef1f3',...copyData(target)});
+  }
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,top=7224,diagonal=600/Math.sqrt(2),sw=330+diagonal,sd=570+diagonal;
+  const columns=[{id:'bath-a-column',room:'BATH_A',rect:[11703,top,12303,top+1000]},{id:'bath-b-column',room:'BATH_B',rect:[6715,top,7315,top+1000]}];
+  for(const column of columns){column.wallIndex=p.walls.length;p.walls.push([...column.rect,'e']);}
+  const roomA=p.rooms.find(r=>r.id==='BATH_A'),roomB=p.rooms.find(r=>r.id==='BATH_B');
+  roomA.poly=roomA.poly.flatMap(v=>v[0]===12303&&v[1]===top?[[11703,top],[11703,top+1000],[12303,top+1000]]:[v]);
+  roomB.poly=[[7315,top],...roomB.poly.slice(1),[6715,top+1000],[7315,top+1000]];
+  const win=p.windows.find(w=>w.id==='W07_BATH_A_NORTH');
+  const windowBefore=copyData(win);win.a[0]+=50;win.b[0]+=50;p.walls[24][2]+=50;p.walls[25][0]+=50;
+  roomA.poly=roomA.poly.map(([x,y])=>[y===top&&[10815,11319].includes(x)?x+50:x,y]);
+  const fixtures=[
+    {id:'fmw39kqai84',type:'toilet',name:'卫生间A马桶',cx:(win.a[0]+win.b[0])/2,cy:top+350,w:400,d:700,rot:0,roomId:'BATH_A'},
+    {id:'fmw39qk2588',type:'vanity',name:'卫生间A洗手池',cx:12303-470/2,cy:9494-1250/2,w:1250,d:470,rot:90,roomId:'BATH_A'},
+    {id:'fmw39nt8u86',type:'shower',name:'卫生间A淋浴房',cx:9823+880/2,cy:top+1690/2,w:880,d:1690,rot:0,roomId:'BATH_A'},
+    {id:'fmw39kja583',type:'toilet',name:'卫生间B马桶',cx:(8295+8757)/2,cy:top+350,w:400,d:700,rot:0,roomId:'BATH_B'},
+    {id:'fmw39kzdm85',type:'vanity',name:'卫生间B洗手池',cx:6715+940/2,cy:9494-480/2,w:940,d:480,rot:0,roomId:'BATH_B'},
+    {id:'fmw39t1cn89',type:'bathtub',name:'卫生间B浴缸',cx:9623-710/2,cy:(top+8919.5)/2,w:8919.5-top,d:710,rot:90,roomId:'BATH_B'},
+    {id:'fmw39q2m887',type:'shower',name:'卫生间B钻石型淋浴房',cx:7315+sw/2,cy:top+sd/2,w:sw,d:sd,rot:0,showerShape:'diamond',glassSegments:[330,600,570],doorSegment:1,glassAngles:[135,135],tiledFloor:true,showDimensions:true,roomId:'BATH_B'}
+  ];
+  p.bathroomLayoutSpec={revision:46,units:'mm',columns,columnDimensions:{width:600,depth:1000,measured:true},window:{id:win.id,offset:[50,0],before:windowBefore},fixtures,fixtureDimensionsMeasured:false,showerSegmentsMeasured:true};
+  upgradeBathroomLayout(doc.state,p);
+  for(const target of fixtures){const f=p.furniture.find(f=>f.id===target.id);if(f)Object.assign(f,copyData(target));}
+  p.annotations.push(...columns.map(c=>({id:c.id+'-label',type:'text',at:[(c.rect[0]+c.rect[2])/2,(c.rect[1]+c.rect[3])/2],label:'柱 600×1000',fontSize:58,color:'#ffffff'})));
+  p.notes.push({zh:'卫生间整理：A右上、B左上柱体均为左右600、上下1000毫米；A窗向右平移50毫米，马桶靠窗，洗手池在右下。B洗手池在左下，马桶正对窗下，右侧为浴缸；柱体右侧、马桶左侧为钻石型淋浴房，三段玻璃从左向右330／600／570毫米，中段为门，两处内夹角均135°。柱体平面尺寸、窗偏移及淋浴房三段为已确认数据；其余洁具尺寸沿用示意并为适配墙角调整，尚未实测。',en:'Bathroom A northeast and B northwest columns measure 600 mm across and 1000 mm deep. A window shifts 50 mm right, with the toilet by the window and basin southeast. B basin is southwest, toilet centered below the window and bathtub east. Its diamond shower sits beside the column, left of the toilet: 330/600/570 mm glass panels with the 600 mm middle door and two 135-degree interior angles. Other sanitary dimensions remain illustrative.'});
+  p.revision=46;doc.state.planRevision=46;
+}
+
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -18878,6 +18912,7 @@ function fixState(s){
   syncSocialSwitchVisuals(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<44) upgradeLivingAdditionalPoints(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<45) upgradeRoomAirOutlets(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<46) upgradeBathroomLayout(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -19088,6 +19123,21 @@ const ln = (x1,y1,x2,y2,ex='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${
 const pa = (d,f='none',ex='') => `<path d="${d}" fill="${f}" ${ST} ${ex}/>`;
 const DASH = 'stroke-dasharray="4 3"';
 
+function diamondShowerGeometry(f){
+  const lengths=Array.isArray(f.glassSegments) && f.glassSegments.length===3 && f.glassSegments.every(v=>Number.isFinite(v)&&v>0) ? f.glassSegments : [330,600,570];
+  const [left,door,right]=lengths,diag=door/Math.sqrt(2),width=left+diag,depth=right+diag;
+  const sx=f.w/width,sy=f.d/depth,point=(x,y)=>[(x-width/2)*sx,(y-depth/2)*sy];
+  const front=[point(0,depth),point(left,depth),point(width,right),point(width,0)];
+  return {front,polygon:[point(0,0),...front.slice().reverse()],lengths,width,depth};
+}
+function diamondShowerSVG(f,c){
+  const {front,polygon}=diamondShowerGeometry(f),poly=polygon.map(p=>p.join(',')).join(' ');
+  return '<g class="diamond-shower"><polygon points="'+poly+'" fill="'+c+'" fill-opacity=".45" stroke="none"/>'+front.slice(1).map((b,i)=>{const a=front[i];return '<line data-glass-panel="'+i+'" data-panel-role="'+(i===1?'door':'fixed')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(i===1?'#286d79':'#6c9ba4')+'" stroke-width="'+(i===1?'2.8':'1.8')+'" vector-effect="non-scaling-stroke"/>';}).join('')+'<circle cx="'+(front[1][0]*.3+front[2][0]*.7)+'" cy="'+(front[1][1]*.3+front[2][1]*.7)+'" r="15" fill="#35656d"/></g>';
+}
+function diamondShowerDimensionsSVG(f){
+  const {front}=diamondShowerGeometry(f);
+  return '<g class="diamond-shower-dimensions" fill="#34545b" font-size="52" text-anchor="middle" pointer-events="none">'+front.slice(1).map((b,i)=>{const a=front[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(a[0]+b[0])/2-24,y=(a[1]+b[1])/2-34;return '<text x="'+x+'" y="'+y+'">'+Math.round(length)+(i===1?' '+tr('门','door'):'')+'</text>';}).join('')+front.slice(1,3).map(p=>'<text x="'+(p[0]-70)+'" y="'+(p[1]-75)+'" font-size="42">135°</text>').join('')+'</g>';
+}
 function furnSVG(t,w,d,c,options={}){
   const x = -w/2, y = -d/2, m = Math.min(w,d);
   if(t==='nightstand' && options.bareTop) return rc(x,y,w,d,c,'rx="30"');
@@ -19192,7 +19242,7 @@ function furnSVG(t,w,d,c,options={}){
       }
       return rc(x,y,w,d,c,'rx="20"') + ec(0,y+d*.57,Math.min(w*.32,260),d*.28,'#fff') + `<circle cx="0" cy="${y+d*.17}" r="26" fill="#999"/>`;
     }
-    case 'shower': return options.tiledFloor ? rc(x,y,w,d,'transparent') + ln(x,y+d,x+w,y+d,'stroke-opacity=".4"')
+    case 'shower': if(options.showerShape==='diamond') return diamondShowerSVG({...options,w,d},c); return options.tiledFloor ? rc(x,y,w,d,'transparent') + ln(x,y+d,x+w,y+d,'stroke-opacity=".4"')
       : rc(x,y,w,d,c) + ln(x,y,x+w,y+d,DASH) + ln(x+w,y,x,y+d,DASH) + `<circle r="45" fill="#fff" ${ST}/>`;
     case 'bathtub': return rc(x,y,w,d,c,'rx="40"') + rc(x+80,y+80,w-160,d-160,'#fff',`rx="${m*.33}"`) + `<circle cx="${x+w-260}" cy="0" r="35" fill="#ccc" ${ST}/>`;
     case 'washer': case 'dryer': return rc(x,y,w,d,c,'rx="30"') + rc(x,y,w,d*.14,shade(c,.9)) + `<circle cy="${d*.06}" r="${m*.34}" fill="#fff" ${ST}/><circle cy="${d*.06}" r="${m*.24}" fill="${t==='dryer'?'#e9dccb':'#cfdde4'}" ${ST}/>`;
@@ -19258,7 +19308,7 @@ function renderFurn(){
     const fs = Math.max(80, Math.min(170, Math.min(f.w,f.d)*.2));
     const label = (Math.min(f.w,f.d) >= 380 || f.radiatorLabel || f.ventLabel) && !NOLABEL.includes(f.type) && !f.hideLabel
       ? `<text transform="rotate(${(f.radiatorLabel || f.ventLabel) && Math.abs(f.rot%180)>.001 ? -f.rot-90 : -f.rot})" font-size="${fs}" text-anchor="middle" dominant-baseline="central" fill="#4a443c" opacity=".8" pointer-events="none">${esc(f.radiatorLabel || f.ventLabel || nm(f.name))}</text>` : '';
-    const dimensions=f.showDimensions && ui.layers.dims ? furnDimensionsSVG(f) : '';
+    const dimensions=f.showDimensions && ui.layers.dims ? (f.showerShape==='diamond'?diamondShowerDimensionsSVG(f):furnDimensionsSVG(f)) : '';
     const airflow=f.type==='hvacVent' ? '<path class="airflow-direction" d="M0 45V300M-45 240L0 300L45 240" fill="none" stroke="#4b929e" stroke-width="1.5" vector-effect="non-scaling-stroke" pointer-events="none"/>' : '';
     return `<g class="furn" data-fid="${f.id}" transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})"><g data-furn-shape>${furnSVG(f.type,f.w,f.d,f.color,f)}</g>${label}${dimensions}${airflow}</g>`;
   }).join('');
@@ -21305,6 +21355,23 @@ function buildFurniture(f){
       break;
     }
     case 'shower': {
+      if(f.showerShape==='diamond'){
+        const measured=diamondShowerGeometry(f),front=measured.front.map(p=>p.map(M)),polygon=measured.polygon.map(p=>p.map(M)),cm=chrome();
+        const shape=new THREE.Shape();polygon.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
+        const baseGeo=new THREE.ExtrudeGeometry(shape,{depth:.02,bevelEnabled:false});baseGeo.rotateX(-Math.PI/2);
+        g.add(new THREE.Mesh(baseGeo,mat('#e7eeed',{roughness:.65})));
+        const inset=([x,z])=>[Math.max(-w/2+.008,Math.min(w/2-.008,x)),Math.max(-d/2+.008,Math.min(d/2-.008,z))];
+        front.slice(1).forEach((b,i)=>{
+          const a=front[i],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+          const pane=new THREE.Mesh(new THREE.PlaneGeometry(length,1.95),glassMat);pane.position.set((a[0]+b[0])/2,.995,(a[1]+b[1])/2);pane.rotation.y=-Math.atan2(dz,dx);pane.castShadow=false;pane.userData.showerPanel=i;pane.userData.door=i===1;g.add(pane);
+          const ai=inset(a),bi=inset(b);g.add(rod([ai[0],1.98,ai[1]],[bi[0],1.98,bi[1]],.006,frameMat));
+        });
+        front.forEach(p=>{const [x,z]=inset(p);g.add(rod([x,.02,z],[x,1.98,z],.006,frameMat));});
+        const a=front[1],b=front[2],hx=a[0]*.3+b[0]*.7,hz=a[1]*.3+b[1]*.7;
+        g.add(rod([hx,.88,hz],[hx,1.05,hz],.008,cm));
+        const x=-w*.2,z=-d/2+.05;g.add(rod([x,.9,z],[x,1.85,z],.012,cm),box(.13,.08,.035,cm,x,.92,z+.01),box(.20,.012,.20,cm,x,1.88,z+.12));
+        break;
+      }
       const cm = chrome(), x = -w/4;
       if(!f.tiledFloor) g.add(rbox(w, .05, d, mat('#f4f4f2', {roughness:.3}), 0, 0, 0, .01), box(w*.6, .003, .05, mat('#9aa1a8', {metalness:.8, roughness:.3}), 0, .05, bz + .08));
       [[w, .01, 0, d/2 - .005], [.01, d, w/2 - .005, 0]].forEach(([gw, gd, px, pz]) => { const p = box(gw, 1.95, gd, glassMat, px, .05, pz); p.castShadow = false; g.add(p); });
