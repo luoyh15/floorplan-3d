@@ -182,3 +182,36 @@ test('3D furniture visibility keeps MEP fixtures independent of the ordinary fur
   a.run('applyFurnitureVisibility()');assert.equal(a.run("nodes.get('source-furniture-02').visible"),false);assert.equal(a.run("nodes.get('bed-b-left-socket-1').visible"),true);
   a.run('ui.mepVisible.power=false;applyFurnitureVisibility()');assert.equal(a.run("nodes.get('bed-b-left-socket-1').visible"),false);
 });
+
+test('2D fitted appliances stay above counters without changing stored layout order',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");
+  const check=()=>{const ids=Array.from(a.w.document.querySelectorAll('#gFurn > [data-fid]'),n=>n.dataset.fid),counterIds=JSON.parse(a.run("JSON.stringify(state.furniture.filter(f=>f.type==='counter').map(f=>f.id))"));for(const id of ['source-furniture-19','fmw392nr875','fmw38shgv70'])for(const c of counterIds)assert.ok(ids.indexOf(id)>ids.indexOf(c),id+' is painted above '+c);};
+  const before=a.run('JSON.stringify(state.furniture)');a.run('renderFurn()');check();assert.equal(a.run('JSON.stringify(state.furniture)'),before);
+  a.run('state.furniture.reverse()');const reversed=a.run('JSON.stringify(state.furniture)');a.run('renderFurn()');check();assert.equal(a.run('JSON.stringify(state.furniture)'),reversed);
+  const sink=a.w.document.querySelector('#gFurn [data-fid="source-furniture-19"] [data-furn-shape]');assert.ok(sink.childElementCount>0);a.pointer(sink,'pointerdown',200,200);a.pointer(a.w.document.getElementById('plan'),'pointerup',200,200);assert.equal(a.run('ui.sel.id'),'source-furniture-19');assert.equal(a.run('ui.editing'),false);
+});
+
+test('browsing panel operates all linked switch groups and saves lighting while keeping layout locked',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");a.run('ui.mepLocked=true');
+  const geometry=()=>a.run('JSON.stringify({f:state.furniture.map(f=>[f.id,f.cx,f.cy,f.w,f.d,f.rot,f.scanHeight,f.scanElevation]),rooms:state.rooms,demolished:state.demolished,mep:state.mep})'),before=geometry();
+  for(const id of ['bed-b-left-switch','bed-a-entry-switch','bed-c-entry-switch','social-kitchen-all']){
+    a.run('select({kind:"furn",id:'+JSON.stringify(id)+'})');const old=a.run('getF('+JSON.stringify(id)+').switchStates[0]');const b=a.w.document.querySelector('#panel [data-preview-light="'+id+'"][data-preview-light-key="0"]');assert.ok(b,id+' gets usable controls');assert.equal(b.disabled,false);b.click();assert.equal(a.run('getF('+JSON.stringify(id)+').switchStates[0]'),!old);assert.equal(a.w.document.querySelector('#panel [data-preview-light-key="0"]').getAttribute('aria-pressed'),String(!old));
+  }
+  a.run("select({kind:'furn',id:'bed-b-entry-switch'})");assert.equal(a.w.document.querySelector('#panel [data-preview-light-key="0"]').getAttribute('aria-pressed'),String(a.run('state.bedroomBMainOn')));
+  const cssRoot=a.w.getComputedStyle(a.w.document.documentElement);for(const style of a.w.document.querySelectorAll('style'))style.textContent=style.textContent.replace(/var\((--[\w-]+)\)/g,(_,n)=>cssRoot.getPropertyValue(n).trim());
+  a.w.document.querySelector('#panel [data-preview-light-key="0"]').click();const on=a.w.document.querySelector('#panel [aria-pressed="true"]'),css=a.w.getComputedStyle(on);assert.notEqual(css.backgroundColor,css.color);assert.notEqual(css.backgroundColor,'rgba(0, 0, 0, 0)');
+  assert.equal(geometry(),before);assert.equal(a.run('ui.editing'),false);assert.equal(a.run('undoStack.length'),0);assert.equal(a.w.document.querySelectorAll('#panel input,#panel select').length,0);const saved=JSON.parse(a.w.localStorage.getItem('huxing-design-home-renovation-v1'));assert.equal(saved.bedroomBMainOn,a.run('state.bedroomBMainOn'));
+  a.key('ArrowRight');a.key('Delete');assert.equal(geometry(),before);
+});
+
+test('actual 3D orbit and walk tap handlers operate switches while browsing and reject camera drags',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");a.run(`const lightHandlers={},cv={addEventListener(k,fn){lightHandlers[k]=fn;}},opt={mode:'orbit'};let downAt=[200,200],look=null,anim=false;const pick=()=>({bedSwitch:{id:'bed-b-left-switch',key:1},dist:2});function toggleDoor(){throw Error('Wrong target');}`);
+  const start=scene.indexOf("  cv.addEventListener('pointerup', e => {");a.run(scene.slice(start,scene.indexOf('  new ResizeObserver',start)));
+  const pos=a.run("JSON.stringify(getF('bed-b-left-switch'))");const old=a.run("getF('bed-b-left-reading').powered");a.run('lightHandlers.pointerup({clientX:200,clientY:200,pointerId:1})');assert.equal(a.run("getF('bed-b-left-reading').powered"),!old);assert.equal(a.run('ui.editing'),false);
+  a.run("look={id:1};opt.mode='walk';lightHandlers.pointerup({clientX:200,clientY:200,pointerId:1})");assert.equal(a.run("getF('bed-b-left-reading').powered"),old);a.run("opt.mode='orbit';lightHandlers.pointerup({clientX:280,clientY:260,pointerId:1})");assert.equal(a.run("getF('bed-b-left-reading').powered"),old);assert.equal(a.run("JSON.stringify(getF('bed-b-left-switch'))"),pos);
+});
+
+test('failed browsing light saves restore prior state and editing light changes remain undoable',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");a.run("select({kind:'furn',id:'bed-b-left-switch'})");const before=a.run('JSON.stringify(state)');Object.defineProperty(a.w.Storage.prototype,'setItem',{configurable:true,value(){throw Error('Storage unavailable');}});a.w.document.querySelector('#panel [data-preview-light-key="0"]').click();assert.equal(a.run('JSON.stringify(state)'),before);assert.match(a.w.document.getElementById('toast').textContent,/保存失败/);assert.equal(a.run('ui.editing'),false);
+  const b=app();t.after(b.close);await b.run("switchPlan('home-renovation')");b.click('editLayout');b.click('confirmEdit');const old=b.run('state.bedroomBMainOn');b.run("toggleBedroomBControl('bed-b-left-switch',0)");assert.equal(b.run('state.bedroomBMainOn'),!old);b.key('z',{ctrlKey:true});assert.equal(b.run('state.bedroomBMainOn'),old);
+});

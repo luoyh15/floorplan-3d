@@ -96,6 +96,7 @@ tr.click:hover td{background:#faf5ee}
 .actions .btn.primary:hover{background:#24513f;border-color:#24513f;color:#fff}
 .actions .btn.primary:focus-visible{outline:3px solid #90bda5;outline-offset:2px}
 .component-fields{border:0;padding:0;margin:0;min-width:0}
+.preview-lighting .btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .mats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mat{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;cursor:pointer;text-align:left}
 .mat.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
@@ -11605,12 +11606,18 @@ function applyBedroomBSwitch(s,plan,id,key){
   syncBedroomBSwitchVisuals(s,plan);
   return true;
 }
+function operateLighting(fn){
+  if(ui.editing)return mutate(fn);
+  const before=copyData(state);fn();
+  if(!save()){state=before;renderAll();toast(tr('灯光状态保存失败，请重试','Unable to save lighting state. Please retry.'));return false;}
+  renderAll();return true;
+}
 function toggleBedroomBControl(id,key){
-  if(socialSwitchTarget(activePlan,id,key)){mutate(()=>applySocialSwitch(state,activePlan,id,key));return;}
-  if(bedroomASwitchTarget(activePlan,id,key)){mutate(()=>applyBedroomASwitch(state,activePlan,id,key));return;}
-  if(bedroomCSwitchTarget(activePlan,id,key)){mutate(()=>applyBedroomCSwitch(state,activePlan,id,key));return;}
+  if(socialSwitchTarget(activePlan,id,key)){operateLighting(()=>applySocialSwitch(state,activePlan,id,key));return;}
+  if(bedroomASwitchTarget(activePlan,id,key)){operateLighting(()=>applyBedroomASwitch(state,activePlan,id,key));return;}
+  if(bedroomCSwitchTarget(activePlan,id,key)){operateLighting(()=>applyBedroomCSwitch(state,activePlan,id,key));return;}
   if(!bedroomBSwitchTarget(activePlan,id,key)) return;
-  mutate(()=>applyBedroomBSwitch(state,activePlan,id,key));
+  operateLighting(()=>applyBedroomBSwitch(state,activePlan,id,key));
 }
 function bedroomBElectricalPanel(id){
   const scheme=activePlan.bedroomBElectrical;if(!scheme) return '';
@@ -19382,10 +19389,14 @@ function renderRooms(){
   $('#gRooms').innerHTML = s;
 }
 
+function furnitureInPaintOrder(items){
+  const embedded=f=>['ksink','stove','dishwasher'].includes(f.type);
+  return [...items.filter(f=>!embedded(f)),...items.filter(embedded)];
+}
 function renderFurn(){
   const g = $('#gFurn');
   g.setAttribute('display','inline');
-  g.innerHTML = state.furniture.filter(f=>furnitureVisible(f)).map(f => {
+  g.innerHTML = furnitureInPaintOrder(state.furniture.filter(f=>furnitureVisible(f))).map(f => {
     const fs = Math.max(80, Math.min(170, Math.min(f.w,f.d)*.2));
     const label = (Math.min(f.w,f.d) >= 380 || f.radiatorLabel || f.ventLabel) && !NOLABEL.includes(f.type) && !f.hideLabel
       ? `<text transform="rotate(${(f.radiatorLabel || f.ventLabel) && Math.abs(f.rot%180)>.001 ? -f.rot-90 : -f.rot})" font-size="${fs}" text-anchor="middle" dominant-baseline="central" fill="#4a443c" opacity=".8" pointer-events="none">${esc(f.radiatorLabel || f.ventLabel || nm(f.name))}</text>` : '';
@@ -19782,6 +19793,22 @@ function updateHeader(){
 /* ======================= 右侧面板 ======================= */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+function browseLightingControls(){
+  if(ui.sel?.kind!=='furn')return '';
+  const f=getF(ui.sel.id);if(!f)return '';
+  const control=[activePlan.bedroomBElectrical,activePlan.bedroomAElectrical,activePlan.bedroomCElectrical,activePlan.socialElectrical].flatMap(s=>s?.switches || []).find(s=>s.id===f.id);
+  if(!control)return '';
+  const buttons=control.targets.map((target,key)=>{
+    const fixture=state.furniture.find(f=>f.id===target),circuit=activePlan.socialElectrical?.circuits.find(c=>c.id===target);
+    const label=target==='main'?tr('主灯','Main light'):target==='passage'?tr('过道灯','Passage light'):target==='all-lights'?tr('全屋灯光','All lights'):fixture?nm(fixture.name):circuit?nm(circuit.label || circuit.name || control.label):tr('第'+(key+1)+'键','Key '+(key+1));
+    const on=f.switchStates?.[key]===true;
+    return '<button class="btn '+(on?'on':'')+'" data-preview-light="'+esc(f.id)+'" data-preview-light-key="'+key+'" aria-pressed="'+on+'">'+esc(label)+'：'+tr(on?'开':'关',on?'On':'Off')+'</button>';
+  }).join('');
+  return '<section class="preview-lighting"><h3>'+tr('灯光控制','Lighting controls')+'</h3><div class="actions">'+buttons+'</div><p class="muted">'+tr('可直接开关灯，布局保持锁定。','Operate lights while the layout stays locked.')+'</p></section>';
+}
+function bindBrowseLighting(){
+  document.querySelectorAll('#panel [data-preview-light-key]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.previewLight,Number(b.dataset.previewLightKey)));
+}
 function browsePanel(){
   const selected=ui.sel, rows=[];let title=tr('浏览户型','Browse layout');
   if(selected?.kind==='furn'){
@@ -19791,13 +19818,13 @@ function browsePanel(){
   }else if(selected?.kind==='room'){
     const r=ROOMS.find(r=>r.id===selected.id);if(r){title=nm(state.rooms[r.id].name);rows.push([tr('使用面积','Floor area'),fmt(area(r.poly))+' m²'],[tr('地面材料','Flooring'),nm(MATS[state.rooms[r.id].mat].name)]);}
   }else rows.push([tr('当前户型','Current layout'),tr(activePlan.name,activePlan.nameEn||activePlan.name)],[tr('家具 / 设备','Furniture / devices'),state.furniture.filter(f=>!serviceSystem(f)).length+' / '+mepPointCount()]);
-  return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，构件不会被拖动或修改。确认后进入编辑界面。','Browsing only: components cannot be moved or changed. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>';
+  return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，布局已锁定，可操作灯光。确认后进入编辑界面。','Browsing: the layout is locked and lighting controls remain available. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>'+browseLightingControls();
 }
 
 function renderPanel(){
   renderFab();
   const p = $('#panel');
-  if(!ui.editing){p.innerHTML=browsePanel();$('#confirmEdit').onclick=enterEditMode;$('#previewClose').onclick=()=>{select(null);drawer('panel',false);};return;}
+  if(!ui.editing){p.innerHTML=browsePanel();bindBrowseLighting();$('#confirmEdit').onclick=enterEditMode;$('#previewClose').onclick=()=>{select(null);drawer('panel',false);};return;}
   if (ui.sel?.kind === 'furn'){ const f = getF(ui.sel.id); if (f){ p.innerHTML = furnPanel(f); bindFurnPanel(f); return; } }
   if (ui.sel?.kind === 'mep'){ const d=getMep(ui.sel.id); if(d){p.innerHTML=mepPanel(d);bindMepPanel(d);return;} }
   if (ui.sel?.kind === 'room'){ p.innerHTML = roomPanel(ROOMS.find(r => r.id === ui.sel.id)); bindRoomPanel(); return; }
