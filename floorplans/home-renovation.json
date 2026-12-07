@@ -2639,7 +2639,7 @@
       {
         "id": "source-furniture-01",
         "type": "bed",
-        "name": "卧室C双人床",
+        "name": "床",
         "cx": 3791,
         "cy": 8274,
         "w": 1800,
@@ -2650,7 +2650,7 @@
       {
         "id": "source-furniture-02",
         "type": "bed",
-        "name": "卧室B双人床",
+        "name": "床",
         "cx": 8893,
         "cy": 11844,
         "w": 1800,
@@ -2661,7 +2661,7 @@
       {
         "id": "source-furniture-03",
         "type": "bed",
-        "name": "卧室A床",
+        "name": "床",
         "cx": 13553,
         "cy": 13344,
         "w": 1500,
@@ -2731,7 +2731,7 @@
       {
         "id": "source-furniture-19",
         "type": "ksink",
-        "name": "水槽（约80cm）",
+        "name": "水槽",
         "cx": 13503,
         "cy": 5394,
         "w": 800,
@@ -2756,7 +2756,7 @@
       {
         "id": "bed-b-radiator",
         "type": "radiator",
-        "name": "卧室B暖气片",
+        "name": "暖气片",
         "cx": 10468,
         "cy": 11344,
         "w": 1100,
@@ -2950,7 +2950,7 @@
       {
         "id": "bed-b-window-chest",
         "type": "cabinet",
-        "name": "窗边斗柜",
+        "name": "斗柜",
         "cx": 7318,
         "cy": 13494,
         "w": 1100,
@@ -3233,7 +3233,7 @@
       {
         "id": "bed-c-entry-switch",
         "type": "bedSwitch2",
-        "name": "主卧门外左手墙双开三控",
+        "name": "门外左手墙双开三控",
         "cx": 10749,
         "cy": 10737,
         "w": 86,
@@ -3259,7 +3259,7 @@
       {
         "id": "bed-c-south-socket-1",
         "type": "bedSocket",
-        "name": "卧室C南窗左侧五孔插座1",
+        "name": "南窗左侧五孔插座1",
         "cx": 2048,
         "cy": 11218,
         "w": 86,
@@ -3280,7 +3280,7 @@
       {
         "id": "bed-c-south-socket-2",
         "type": "bedSocket",
-        "name": "卧室C南窗左侧五孔插座2",
+        "name": "南窗左侧五孔插座2",
         "cx": 1962,
         "cy": 11218,
         "w": 86,
@@ -3301,7 +3301,7 @@
       {
         "id": "bed-c-south-socket-3",
         "type": "bedSocket",
-        "name": "卧室C南窗左侧五孔插座3",
+        "name": "南窗左侧五孔插座3",
         "cx": 1876,
         "cy": 11218,
         "w": 86,
@@ -3333,7 +3333,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-data",
         "type": "bedData",
-        "name": "主卧靠卧室B墙面有线网口",
+        "name": "靠卧室B墙面有线网口",
         "cx": 6785,
         "cy": 10737,
         "moduleKind": "ethernet-rj45"
@@ -3352,7 +3352,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-1",
         "type": "bedSocket",
-        "name": "主卧靠卧室B墙面五孔插座1",
+        "name": "靠卧室B墙面五孔插座1",
         "cx": 6785,
         "cy": 10823,
         "supply": "always-on",
@@ -3373,7 +3373,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-2",
         "type": "bedSocket",
-        "name": "主卧靠卧室B墙面五孔插座2",
+        "name": "靠卧室B墙面五孔插座2",
         "cx": 6785,
         "cy": 10909,
         "supply": "always-on",
@@ -3394,7 +3394,7 @@
         "requestedCenterHeight": 2257,
         "id": "bed-c-curtain-socket",
         "type": "bedSocket",
-        "name": "主卧电动窗帘五孔插座",
+        "name": "电动窗帘五孔插座",
         "cx": 6785,
         "cy": 10831,
         "supply": "always-on",
@@ -3405,7 +3405,7 @@
       {
         "id": "pass-b-nightlight",
         "type": "sensorNightLight",
-        "name": "过道B感应夜灯",
+        "name": "感应夜灯",
         "cx": 11886,
         "cy": 9700,
         "w": 86,
@@ -3427,7 +3427,7 @@
       {
         "id": "bed-c-passage-nightlight",
         "type": "sensorNightLight",
-        "name": "卧室C过道感应夜灯",
+        "name": "过道感应夜灯",
         "cx": 7700,
         "cy": 9700,
         "w": 86,
@@ -3449,7 +3449,7 @@
       {
         "id": "bed-a-left-nightstand",
         "type": "nightstand",
-        "name": "卧室A靠窗侧床头柜",
+        "name": "床头柜",
         "cx": 12703,
         "cy": 14369,
         "w": 550,
@@ -3461,7 +3461,7 @@
       {
         "id": "bed-a-right-nightstand",
         "type": "nightstand",
-        "name": "卧室A靠门侧床头柜",
+        "name": "床头柜",
         "cx": 12703,
         "cy": 12319,
         "w": 550,
@@ -3639,7 +3639,7 @@
       {
         "id": "bed-a-entry-switch",
         "type": "bedSwitch1",
-        "name": "卧室A进门右手主灯开关",
+        "name": "进门右手主灯开关",
         "cx": 12509,
         "cy": 11837,
         "w": 86,
@@ -3662,7 +3662,7 @@
       {
         "id": "bed-a-balcony-socket-1",
         "type": "bedSocket",
-        "name": "卧室A阳台侧三连五孔插座1",
+        "name": "阳台侧三连五孔插座1",
         "cx": 15897,
         "cy": 15333,
         "w": 86,
@@ -3683,7 +3683,7 @@
       {
         "id": "bed-a-balcony-socket-2",
         "type": "bedSocket",
-        "name": "卧室A阳台侧三连五孔插座2",
+        "name": "阳台侧三连五孔插座2",
         "cx": 15897,
         "cy": 15419,
         "w": 86,
@@ -3704,7 +3704,7 @@
       {
         "id": "bed-a-balcony-socket-3",
         "type": "bedSocket",
-        "name": "卧室A阳台侧三连五孔插座3",
+        "name": "阳台侧三连五孔插座3",
         "cx": 15897,
         "cy": 15505,
         "w": 86,
@@ -3725,7 +3725,7 @@
       {
         "id": "bed-a-livingwall-data",
         "type": "bedData",
-        "name": "卧室A靠客厅墙有线网口",
+        "name": "靠客厅墙有线网口",
         "cx": 15897,
         "cy": 11687,
         "w": 86,
@@ -3745,7 +3745,7 @@
       {
         "id": "bed-a-livingwall-socket-1",
         "type": "bedSocket",
-        "name": "卧室A靠客厅墙五孔插座1",
+        "name": "靠客厅墙五孔插座1",
         "cx": 15897,
         "cy": 11773,
         "w": 86,
@@ -3766,7 +3766,7 @@
       {
         "id": "bed-a-livingwall-socket-2",
         "type": "bedSocket",
-        "name": "卧室A靠客厅墙五孔插座2",
+        "name": "靠客厅墙五孔插座2",
         "cx": 15897,
         "cy": 11859,
         "w": 86,
@@ -3787,7 +3787,7 @@
       {
         "id": "bed-a-curtain-socket",
         "type": "bedSocket",
-        "name": "卧室A电动窗帘五孔插座",
+        "name": "电动窗帘五孔插座",
         "cx": 15897,
         "cy": 15651,
         "w": 86,
@@ -3809,7 +3809,7 @@
       {
         "id": "bed-b-curtain-socket",
         "type": "bedSocket",
-        "name": "卧室B斗柜墙上方电动窗帘五孔插座",
+        "name": "斗柜墙上方电动窗帘五孔插座",
         "cx": 7049,
         "cy": 13651,
         "w": 86,
@@ -3837,7 +3837,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "bed-a-livingwall-radiator",
-        "name": "卧室A暖气片130×72cm",
+        "name": "暖气片",
         "roomId": "BED_A",
         "wallId": "w49",
         "cx": 15828,
@@ -3856,7 +3856,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "dining-south-radiator-1500",
-        "name": "餐厅南墙暖气片150×72cm",
+        "name": "暖气片",
         "roomId": "DINING",
         "wallId": "w47",
         "cx": 13303,
@@ -3875,7 +3875,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "dining-south-radiator-1900",
-        "name": "餐厅南墙暖气片190×72cm",
+        "name": "暖气片",
         "roomId": "DINING",
         "wallId": "w47",
         "cx": 15103,
@@ -3894,7 +3894,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "living-balcony-radiator",
-        "name": "客厅阳台门旁同卧室B暖气片",
+        "name": "暖气片",
         "roomId": "LIVING",
         "wallId": "w53",
         "cx": 16178,
@@ -3915,7 +3915,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "bed-c-west-radiator",
-        "name": "卧室C左下墙暖气片190×72cm",
+        "name": "暖气片",
         "roomId": "BED_C",
         "wallId": "w27",
         "cx": 1666,
@@ -3994,7 +3994,7 @@
       {
         "id": "social-kitchen-all",
         "type": "bedSwitch1",
-        "name": "厨房门旁单开",
+        "name": "门旁单开",
         "cx": 14660,
         "cy": 5900,
         "w": 86,
@@ -4015,7 +4015,7 @@
       {
         "id": "social-kitchen-dining",
         "type": "bedSwitch2",
-        "name": "厨房门旁双开",
+        "name": "门旁双开",
         "cx": 14574,
         "cy": 5900,
         "w": 86,
@@ -4037,7 +4037,7 @@
       {
         "id": "social-column-main",
         "type": "bedSwitch2",
-        "name": "客厅下柱第一位双开",
+        "name": "下柱第一位双开",
         "cx": 19997,
         "cy": 13337,
         "w": 86,
@@ -4059,7 +4059,7 @@
       {
         "id": "social-column-down",
         "type": "bedSwitch2",
-        "name": "客厅下柱第二位双开",
+        "name": "下柱第二位双开",
         "cx": 19997,
         "cy": 13423,
         "w": 86,
@@ -4081,7 +4081,7 @@
       {
         "id": "social-column-balcony",
         "type": "bedSwitch1",
-        "name": "客厅下柱第三位单开",
+        "name": "下柱第三位单开",
         "cx": 19997,
         "cy": 13509,
         "w": 86,
@@ -4102,7 +4102,7 @@
       {
         "id": "social-dining-main",
         "type": "bedSwitch2",
-        "name": "餐厅南墙第一位双开",
+        "name": "南墙第一位双开",
         "cx": 12646,
         "cy": 10588,
         "w": 86,
@@ -4124,7 +4124,7 @@
       {
         "id": "social-dining-living",
         "type": "bedSwitch2",
-        "name": "餐厅南墙第二位双开",
+        "name": "南墙第二位双开",
         "cx": 12732,
         "cy": 10588,
         "w": 86,
@@ -4146,7 +4146,7 @@
       {
         "id": "social-dining-down",
         "type": "bedSwitch3",
-        "name": "餐厅南墙第三位三开",
+        "name": "南墙第三位三开",
         "cx": 12818,
         "cy": 10588,
         "w": 86,
@@ -4169,7 +4169,7 @@
       {
         "id": "social-kitchen-track",
         "type": "powerTrack",
-        "name": "厨房门右侧轨道插座（60cm示意）",
+        "name": "门右侧轨道插座",
         "cx": 16753,
         "cy": 5900,
         "w": 600,
@@ -4192,7 +4192,7 @@
       {
         "id": "social-kitchen-left-socket-1",
         "type": "bedSocket",
-        "name": "厨房门左侧五孔插座1",
+        "name": "门左侧五孔插座1",
         "cx": 13567,
         "cy": 5900,
         "w": 86,
@@ -4213,7 +4213,7 @@
       {
         "id": "social-kitchen-left-socket-2",
         "type": "bedSocket",
-        "name": "厨房门左侧五孔插座2",
+        "name": "门左侧五孔插座2",
         "cx": 13653,
         "cy": 5900,
         "w": 86,
@@ -4234,7 +4234,7 @@
       {
         "id": "social-kitchen-left-socket-3",
         "type": "bedSocket",
-        "name": "厨房门左侧五孔插座3",
+        "name": "门左侧五孔插座3",
         "cx": 13739,
         "cy": 5900,
         "w": 86,
@@ -4255,7 +4255,7 @@
       {
         "id": "social-dining-west-upper-socket-1",
         "type": "bedSocket",
-        "name": "餐厅西墙上组五孔插座1",
+        "name": "西墙上组五孔插座1",
         "cx": 12509,
         "cy": 7187,
         "w": 86,
@@ -4276,7 +4276,7 @@
       {
         "id": "social-dining-west-upper-socket-2",
         "type": "bedSocket",
-        "name": "餐厅西墙上组五孔插座2",
+        "name": "西墙上组五孔插座2",
         "cx": 12509,
         "cy": 7273,
         "w": 86,
@@ -4297,7 +4297,7 @@
       {
         "id": "social-dining-west-lower-socket-1",
         "type": "bedSocket",
-        "name": "餐厅西墙下组五孔插座1",
+        "name": "西墙下组五孔插座1",
         "cx": 12509,
         "cy": 9279,
         "w": 86,
@@ -4318,7 +4318,7 @@
       {
         "id": "social-dining-west-lower-socket-2",
         "type": "bedSocket",
-        "name": "餐厅西墙下组五孔插座2",
+        "name": "西墙下组五孔插座2",
         "cx": 12509,
         "cy": 9365,
         "w": 86,
@@ -4339,7 +4339,7 @@
       {
         "id": "social-dining-west-nightlight",
         "type": "sensorNightLight",
-        "name": "餐厅西墙下组感应夜灯",
+        "name": "西墙下组感应夜灯",
         "cx": 12509,
         "cy": 9451,
         "w": 86,
@@ -4359,7 +4359,7 @@
       {
         "id": "living-column-socket-1",
         "type": "bedSocket",
-        "name": "客厅右下柱五孔插座1",
+        "name": "右下柱五孔插座1",
         "cx": 19997,
         "cy": 13337,
         "w": 86,
@@ -4380,7 +4380,7 @@
       {
         "id": "living-column-socket-2",
         "type": "bedSocket",
-        "name": "客厅右下柱五孔插座2",
+        "name": "右下柱五孔插座2",
         "cx": 19997,
         "cy": 13423,
         "w": 86,
@@ -4401,7 +4401,7 @@
       {
         "id": "living-column-socket-3",
         "type": "bedSocket",
-        "name": "客厅右下柱五孔插座3",
+        "name": "右下柱五孔插座3",
         "cx": 19997,
         "cy": 13509,
         "w": 86,
@@ -4422,7 +4422,7 @@
       {
         "id": "living-rightwall-socket-1",
         "type": "bedSocket",
-        "name": "客厅右墙五孔插座1",
+        "name": "右墙五孔插座1",
         "cx": 20317,
         "cy": 10351,
         "w": 86,
@@ -4443,7 +4443,7 @@
       {
         "id": "living-rightwall-socket-2",
         "type": "bedSocket",
-        "name": "客厅右墙五孔插座2",
+        "name": "右墙五孔插座2",
         "cx": 20317,
         "cy": 10265,
         "w": 86,
@@ -4464,7 +4464,7 @@
       {
         "id": "living-rightwall-socket-3",
         "type": "bedSocket",
-        "name": "客厅右墙五孔插座3",
+        "name": "右墙五孔插座3",
         "cx": 20317,
         "cy": 10179,
         "w": 86,
@@ -4485,7 +4485,7 @@
       {
         "id": "living-tvwall-socket-1",
         "type": "bedSocket",
-        "name": "客厅电视墙五孔插座1",
+        "name": "电视墙五孔插座1",
         "cx": 16109,
         "cy": 10837,
         "w": 86,
@@ -4506,7 +4506,7 @@
       {
         "id": "living-tvwall-socket-2",
         "type": "bedSocket",
-        "name": "客厅电视墙五孔插座2",
+        "name": "电视墙五孔插座2",
         "cx": 16109,
         "cy": 10923,
         "w": 86,
@@ -4527,7 +4527,7 @@
       {
         "id": "living-tvwall-socket-3",
         "type": "bedSocket",
-        "name": "客厅电视墙五孔插座3",
+        "name": "电视墙五孔插座3",
         "cx": 16109,
         "cy": 11009,
         "w": 86,
@@ -4548,7 +4548,7 @@
       {
         "id": "kitchen-door-nightlight",
         "type": "sensorNightLight",
-        "name": "厨房门旁感应夜灯",
+        "name": "门旁感应夜灯",
         "cx": 14660,
         "cy": 5900,
         "w": 86,
@@ -4590,7 +4590,7 @@
       {
         "id": "hvac-living",
         "type": "hvacControl",
-        "name": "客厅空调控制面板",
+        "name": "空调控制面板",
         "cx": 18272.477439307833,
         "cy": 6080.009618507687,
         "w": 86,
@@ -4614,7 +4614,7 @@
       {
         "id": "hvac-dining",
         "type": "hvacControl",
-        "name": "餐厅空调控制面板",
+        "name": "空调控制面板",
         "cx": 14488,
         "cy": 5900,
         "w": 86,
@@ -4638,7 +4638,7 @@
       {
         "id": "hvac-bed-c",
         "type": "hvacControl",
-        "name": "卧室C空调控制面板",
+        "name": "空调控制面板",
         "cx": 6023,
         "cy": 9700,
         "w": 86,
@@ -4662,7 +4662,7 @@
       {
         "id": "hvac-bed-a",
         "type": "hvacControl",
-        "name": "卧室A空调控制面板",
+        "name": "空调控制面板",
         "cx": 12509,
         "cy": 11923,
         "w": 86,
@@ -4687,7 +4687,7 @@
       {
         "id": "hvac-bed-b",
         "type": "hvacControl",
-        "name": "卧室B空调控制面板",
+        "name": "空调控制面板",
         "cx": 10643,
         "cy": 11900,
         "w": 86,
@@ -4712,7 +4712,7 @@
       {
         "id": "hvac-vent-dining",
         "type": "hvacVent",
-        "name": "餐厅出风口",
+        "name": "出风口",
         "cx": 12509,
         "cy": 8319,
         "w": 1200,
@@ -4737,7 +4737,7 @@
       {
         "id": "hvac-vent-living",
         "type": "hvacVent",
-        "name": "客厅出风口",
+        "name": "出风口",
         "cx": 18053,
         "cy": 14588,
         "w": 1200,
@@ -4762,7 +4762,7 @@
       {
         "id": "hvac-vent-bed-a",
         "type": "hvacVent",
-        "name": "卧室A出风口",
+        "name": "出风口",
         "cx": 13103,
         "cy": 11400,
         "w": 1000,
@@ -4787,7 +4787,7 @@
       {
         "id": "hvac-vent-bed-b",
         "type": "hvacVent",
-        "name": "卧室B出风口",
+        "name": "出风口",
         "cx": 12237,
         "cy": 12907,
         "w": 1200,
@@ -4812,7 +4812,7 @@
       {
         "id": "hvac-vent-bed-c",
         "type": "hvacVent",
-        "name": "卧室C出风口",
+        "name": "出风口",
         "cx": 6785,
         "cy": 10459,
         "w": 1200,
@@ -4849,7 +4849,7 @@
       {
         "id": "fmw38rtkf68",
         "type": "counter",
-        "name": "厨房上墙台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 13425.5,
         "cy": 1665,
         "w": 1845,
@@ -4864,7 +4864,7 @@
       {
         "id": "kitchen-west-counter",
         "type": "counter",
-        "name": "厨房左墙上段台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 12803,
         "cy": 2620.5,
         "w": 1311,
@@ -4883,7 +4883,7 @@
       {
         "id": "kitchen-south-sink-counter",
         "type": "counter",
-        "name": "厨房下墙水槽台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 13203,
         "cy": 5394,
         "w": 1400,
@@ -4898,7 +4898,7 @@
       {
         "id": "kitchen-dishwasher-counter",
         "type": "counter",
-        "name": "洗碗机上方台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 14173,
         "cy": 5394,
         "w": 540,
@@ -4914,7 +4914,7 @@
       {
         "id": "kitchen-south-end-counter",
         "type": "counter",
-        "name": "厨房下墙门左台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 14623,
         "cy": 5394,
         "w": 360,
@@ -4929,7 +4929,7 @@
       {
         "id": "kitchen-east-counter",
         "type": "counter",
-        "name": "厨房右墙台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 16080,
         "cy": 4406.5,
         "w": 1375,
@@ -4944,7 +4944,7 @@
       {
         "id": "kitchen-southeast-counter",
         "type": "counter",
-        "name": "厨房下墙门右台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 16041.5,
         "cy": 5394,
         "w": 677,
@@ -4972,7 +4972,7 @@
       {
         "id": "fmw38w8k474",
         "type": "fridge",
-        "name": "对开门冰箱",
+        "name": "冰箱",
         "cx": 16030,
         "cy": 3264,
         "w": 910,
@@ -4999,7 +4999,7 @@
         "color": "#ffffff",
         "id": "fmw3a8qbz92",
         "type": "toilet",
-        "name": "卫C马桶",
+        "name": "马桶",
         "cx": 8855,
         "cy": 2569,
         "w": 400,
@@ -5011,7 +5011,7 @@
       {
         "id": "bed-c-entry-built-in-wardrobe",
         "type": "wardrobe",
-        "name": "卧室C进门嵌入式衣柜",
+        "name": "衣柜",
         "cx": 9793,
         "cy": 9406.75,
         "w": 1500,
@@ -5339,9 +5339,13 @@
       {
         "zh": "阳台B按已确认净宽1300毫米校准：右侧墙与卫生间A墙同厚200毫米、内外表面完全共线，两段窗洞边带也按200毫米对齐；右墙固定，左侧外窗及墙内表面向内调整。保留卫生间A窗位和窗宽，下侧窗间墙接头避让窗洞。靠外窗的左台改为洗衣机，右台为烘干机，两台平面尺寸均600×800毫米，背靠下侧墙，两侧各留25、中间50毫米，合计余量100毫米。",
         "en": "Balcony B is calibrated to the confirmed 1300 mm clear width. Its east wall and bathroom A wall share 200 mm thickness and aligned inner/outer faces; both window bands follow the same thickness. Keep the east wall fixed and move the west glazing/wall face inward. Preserve bathroom A window placement and width, fitting the lower pier around its opening. The left/outside unit becomes a washer and the right remains a dryer; each footprint is 600 by 800 mm, against the south wall, with 25 mm side gaps and 50 mm between units, totaling 100 mm spare width."
+      },
+      {
+        "zh": "组件名称统一精简：普通家具使用床、衣柜、床头柜、洗手池、马桶等通用名称，去掉房间前缀、重复描述和名称中的尺寸。开关插座等保留必要的用途、位置与编号。组件ID、尺寸、位置、房间关联、门窗和控制关系保持；本次未移动卫生间A窗户。",
+        "en": "Use concise component names such as bed, wardrobe, nightstand, basin and toilet, removing room prefixes, redundant descriptions and size text. Electrical points retain useful purpose, position and numbering. IDs, dimensions, positions, room associations, openings and controls remain unchanged; bathroom A window is not moved."
       }
     ],
-    "revision": 56,
+    "revision": 57,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -10772,7 +10776,7 @@
         {
           "id": "fmw39kqai84",
           "type": "toilet",
-          "name": "卫生间A马桶",
+          "name": "马桶",
           "cx": 11217,
           "cy": 7574,
           "w": 400,
@@ -10783,7 +10787,7 @@
         {
           "id": "fmw39qk2588",
           "type": "vanity",
-          "name": "卫生间A洗手池",
+          "name": "洗手池",
           "cx": 12068,
           "cy": 9094,
           "w": 800,
@@ -10795,7 +10799,7 @@
         {
           "id": "fmw39nt8u86",
           "type": "shower",
-          "name": "卫生间A淋浴房",
+          "name": "淋浴房",
           "cx": 10263,
           "cy": 8069,
           "w": 880,
@@ -10806,7 +10810,7 @@
         {
           "id": "fmw39kja583",
           "type": "toilet",
-          "name": "卫生间B马桶",
+          "name": "马桶",
           "cx": 8526,
           "cy": 7574,
           "w": 400,
@@ -10817,7 +10821,7 @@
         {
           "id": "fmw39kzdm85",
           "type": "vanity",
-          "name": "卫生间B洗手池",
+          "name": "洗手池",
           "cx": 6955,
           "cy": 9024,
           "w": 940,
@@ -10829,7 +10833,7 @@
         {
           "id": "fmw39t1cn89",
           "type": "bathtub",
-          "name": "卫生间B浴缸",
+          "name": "浴缸",
           "cx": 9268,
           "cy": 8071.75,
           "w": 1695.5,
@@ -10840,7 +10844,7 @@
         {
           "id": "fmw39q2m887",
           "type": "shower",
-          "name": "卫生间B钻石型淋浴房",
+          "name": "淋浴房",
           "cx": 7692.132034355965,
           "cy": 7721.132034355965,
           "w": 754.2640687119285,
@@ -10926,7 +10930,7 @@
         {
           "id": "fmw38rtkf68",
           "type": "counter",
-          "name": "厨房上墙台面+吊柜",
+          "name": "台面+吊柜",
           "cx": 13425.5,
           "cy": 1665,
           "w": 1845,
@@ -10941,7 +10945,7 @@
         {
           "id": "kitchen-west-counter",
           "type": "counter",
-          "name": "厨房左墙上段台面+吊柜",
+          "name": "台面+吊柜",
           "cx": 12803,
           "cy": 2620.5,
           "w": 1311,
@@ -10960,7 +10964,7 @@
         {
           "id": "kitchen-south-sink-counter",
           "type": "counter",
-          "name": "厨房下墙水槽台面+吊柜",
+          "name": "台面+吊柜",
           "cx": 13203,
           "cy": 5394,
           "w": 1400,
@@ -10975,7 +10979,7 @@
         {
           "id": "kitchen-dishwasher-counter",
           "type": "counter",
-          "name": "洗碗机上方台面+吊柜",
+          "name": "台面+吊柜",
           "cx": 14173,
           "cy": 5394,
           "w": 540,
@@ -10991,7 +10995,7 @@
         {
           "id": "kitchen-south-end-counter",
           "type": "counter",
-          "name": "厨房下墙门左台面+吊柜",
+          "name": "台面+吊柜",
           "cx": 14623,
           "cy": 5394,
           "w": 360,
@@ -11006,7 +11010,7 @@
         {
           "id": "kitchen-east-counter",
           "type": "counter",
-          "name": "厨房右墙台面+吊柜",
+          "name": "台面+吊柜",
           "cx": 16080,
           "cy": 4406.5,
           "w": 1375,
@@ -11021,7 +11025,7 @@
         {
           "id": "kitchen-southeast-counter",
           "type": "counter",
-          "name": "厨房下墙门右台面+吊柜",
+          "name": "台面+吊柜",
           "cx": 16041.5,
           "cy": 5394,
           "w": 677,
@@ -11049,7 +11053,7 @@
         {
           "id": "source-furniture-19",
           "type": "ksink",
-          "name": "水槽（约80cm）",
+          "name": "水槽",
           "cx": 13503,
           "cy": 5394,
           "w": 800,
@@ -11063,7 +11067,7 @@
         {
           "id": "fmw38w8k474",
           "type": "fridge",
-          "name": "对开门冰箱",
+          "name": "冰箱",
           "cx": 16030,
           "cy": 3264,
           "w": 910,
@@ -11119,7 +11123,7 @@
       "wcToilet": {
         "id": "fmw3a8qbz92",
         "type": "toilet",
-        "name": "卫C马桶",
+        "name": "马桶",
         "cx": 8855,
         "cy": 2569,
         "w": 400,
@@ -11150,7 +11154,7 @@
       "wardrobe": {
         "id": "bed-c-entry-built-in-wardrobe",
         "type": "wardrobe",
-        "name": "卧室C进门嵌入式衣柜",
+        "name": "衣柜",
         "cx": 9793,
         "cy": 9406.75,
         "w": 1500,
@@ -11256,16 +11260,456 @@
           "footprintMeasured": true
         }
       ]
+    },
+    "componentNamingSpec": {
+      "revision": 57,
+      "renames": [
+        {
+          "id": "source-furniture-01",
+          "before": "卧室C双人床",
+          "name": "床"
+        },
+        {
+          "id": "source-furniture-02",
+          "before": "卧室B双人床",
+          "name": "床"
+        },
+        {
+          "id": "source-furniture-03",
+          "before": "卧室A床",
+          "name": "床"
+        },
+        {
+          "id": "source-furniture-19",
+          "before": "水槽（约80cm）",
+          "name": "水槽"
+        },
+        {
+          "id": "fmw38w8k474",
+          "before": "对开门冰箱",
+          "name": "冰箱"
+        },
+        {
+          "id": "fmw38rtkf68",
+          "before": "厨房上墙台面+吊柜",
+          "name": "台面+吊柜"
+        },
+        {
+          "id": "fmw39kja583",
+          "before": "卫生间B马桶",
+          "name": "马桶"
+        },
+        {
+          "id": "fmw39kqai84",
+          "before": "卫生间A马桶",
+          "name": "马桶"
+        },
+        {
+          "id": "fmw39kzdm85",
+          "before": "卫生间B洗手池",
+          "name": "洗手池"
+        },
+        {
+          "id": "fmw39nt8u86",
+          "before": "卫生间A淋浴房",
+          "name": "淋浴房"
+        },
+        {
+          "id": "fmw39q2m887",
+          "before": "卫生间B钻石型淋浴房",
+          "name": "淋浴房"
+        },
+        {
+          "id": "fmw39qk2588",
+          "before": "卫生间A洗手池",
+          "name": "洗手池"
+        },
+        {
+          "id": "fmw39t1cn89",
+          "before": "卫生间B浴缸",
+          "name": "浴缸"
+        },
+        {
+          "id": "fmw3a8qbz92",
+          "before": "卫C马桶",
+          "name": "马桶"
+        },
+        {
+          "id": "fmw3aadzj93",
+          "before": "浴室柜",
+          "name": "洗手池"
+        },
+        {
+          "id": "bed-b-radiator",
+          "before": "卧室B暖气片",
+          "name": "暖气片"
+        },
+        {
+          "id": "bed-b-window-chest",
+          "before": "窗边斗柜",
+          "name": "斗柜"
+        },
+        {
+          "id": "bed-c-entry-switch",
+          "before": "主卧门外左手墙双开三控",
+          "name": "门外左手墙双开三控"
+        },
+        {
+          "id": "bed-c-south-socket-1",
+          "before": "卧室C南窗左侧五孔插座1",
+          "name": "南窗左侧五孔插座1"
+        },
+        {
+          "id": "bed-c-south-socket-2",
+          "before": "卧室C南窗左侧五孔插座2",
+          "name": "南窗左侧五孔插座2"
+        },
+        {
+          "id": "bed-c-south-socket-3",
+          "before": "卧室C南窗左侧五孔插座3",
+          "name": "南窗左侧五孔插座3"
+        },
+        {
+          "id": "bed-c-innerwall-data",
+          "before": "主卧靠卧室B墙面有线网口",
+          "name": "靠卧室B墙面有线网口"
+        },
+        {
+          "id": "bed-c-innerwall-socket-1",
+          "before": "主卧靠卧室B墙面五孔插座1",
+          "name": "靠卧室B墙面五孔插座1"
+        },
+        {
+          "id": "bed-c-innerwall-socket-2",
+          "before": "主卧靠卧室B墙面五孔插座2",
+          "name": "靠卧室B墙面五孔插座2"
+        },
+        {
+          "id": "bed-c-curtain-socket",
+          "before": "主卧电动窗帘五孔插座",
+          "name": "电动窗帘五孔插座"
+        },
+        {
+          "id": "pass-b-nightlight",
+          "before": "过道B感应夜灯",
+          "name": "感应夜灯"
+        },
+        {
+          "id": "bed-c-passage-nightlight",
+          "before": "卧室C过道感应夜灯",
+          "name": "过道感应夜灯"
+        },
+        {
+          "id": "bed-a-left-nightstand",
+          "before": "卧室A靠窗侧床头柜",
+          "name": "床头柜"
+        },
+        {
+          "id": "bed-a-right-nightstand",
+          "before": "卧室A靠门侧床头柜",
+          "name": "床头柜"
+        },
+        {
+          "id": "bed-a-entry-switch",
+          "before": "卧室A进门右手主灯开关",
+          "name": "进门右手主灯开关"
+        },
+        {
+          "id": "bed-a-balcony-socket-1",
+          "before": "卧室A阳台侧三连五孔插座1",
+          "name": "阳台侧三连五孔插座1"
+        },
+        {
+          "id": "bed-a-balcony-socket-2",
+          "before": "卧室A阳台侧三连五孔插座2",
+          "name": "阳台侧三连五孔插座2"
+        },
+        {
+          "id": "bed-a-balcony-socket-3",
+          "before": "卧室A阳台侧三连五孔插座3",
+          "name": "阳台侧三连五孔插座3"
+        },
+        {
+          "id": "bed-a-livingwall-data",
+          "before": "卧室A靠客厅墙有线网口",
+          "name": "靠客厅墙有线网口"
+        },
+        {
+          "id": "bed-a-livingwall-socket-1",
+          "before": "卧室A靠客厅墙五孔插座1",
+          "name": "靠客厅墙五孔插座1"
+        },
+        {
+          "id": "bed-a-livingwall-socket-2",
+          "before": "卧室A靠客厅墙五孔插座2",
+          "name": "靠客厅墙五孔插座2"
+        },
+        {
+          "id": "bed-a-curtain-socket",
+          "before": "卧室A电动窗帘五孔插座",
+          "name": "电动窗帘五孔插座"
+        },
+        {
+          "id": "bed-b-curtain-socket",
+          "before": "卧室B斗柜墙上方电动窗帘五孔插座",
+          "name": "斗柜墙上方电动窗帘五孔插座"
+        },
+        {
+          "id": "bed-a-livingwall-radiator",
+          "before": "卧室A暖气片130×72cm",
+          "name": "暖气片"
+        },
+        {
+          "id": "dining-south-radiator-1500",
+          "before": "餐厅南墙暖气片150×72cm",
+          "name": "暖气片"
+        },
+        {
+          "id": "dining-south-radiator-1900",
+          "before": "餐厅南墙暖气片190×72cm",
+          "name": "暖气片"
+        },
+        {
+          "id": "living-balcony-radiator",
+          "before": "客厅阳台门旁同卧室B暖气片",
+          "name": "暖气片"
+        },
+        {
+          "id": "bed-c-west-radiator",
+          "before": "卧室C左下墙暖气片190×72cm",
+          "name": "暖气片"
+        },
+        {
+          "id": "social-kitchen-all",
+          "before": "厨房门旁单开",
+          "name": "门旁单开"
+        },
+        {
+          "id": "social-kitchen-dining",
+          "before": "厨房门旁双开",
+          "name": "门旁双开"
+        },
+        {
+          "id": "social-column-main",
+          "before": "客厅下柱第一位双开",
+          "name": "下柱第一位双开"
+        },
+        {
+          "id": "social-column-down",
+          "before": "客厅下柱第二位双开",
+          "name": "下柱第二位双开"
+        },
+        {
+          "id": "social-column-balcony",
+          "before": "客厅下柱第三位单开",
+          "name": "下柱第三位单开"
+        },
+        {
+          "id": "social-dining-main",
+          "before": "餐厅南墙第一位双开",
+          "name": "南墙第一位双开"
+        },
+        {
+          "id": "social-dining-living",
+          "before": "餐厅南墙第二位双开",
+          "name": "南墙第二位双开"
+        },
+        {
+          "id": "social-dining-down",
+          "before": "餐厅南墙第三位三开",
+          "name": "南墙第三位三开"
+        },
+        {
+          "id": "social-kitchen-track",
+          "before": "厨房门右侧轨道插座（60cm示意）",
+          "name": "门右侧轨道插座"
+        },
+        {
+          "id": "social-kitchen-left-socket-1",
+          "before": "厨房门左侧五孔插座1",
+          "name": "门左侧五孔插座1"
+        },
+        {
+          "id": "social-kitchen-left-socket-2",
+          "before": "厨房门左侧五孔插座2",
+          "name": "门左侧五孔插座2"
+        },
+        {
+          "id": "social-kitchen-left-socket-3",
+          "before": "厨房门左侧五孔插座3",
+          "name": "门左侧五孔插座3"
+        },
+        {
+          "id": "social-dining-west-upper-socket-1",
+          "before": "餐厅西墙上组五孔插座1",
+          "name": "西墙上组五孔插座1"
+        },
+        {
+          "id": "social-dining-west-upper-socket-2",
+          "before": "餐厅西墙上组五孔插座2",
+          "name": "西墙上组五孔插座2"
+        },
+        {
+          "id": "social-dining-west-lower-socket-1",
+          "before": "餐厅西墙下组五孔插座1",
+          "name": "西墙下组五孔插座1"
+        },
+        {
+          "id": "social-dining-west-lower-socket-2",
+          "before": "餐厅西墙下组五孔插座2",
+          "name": "西墙下组五孔插座2"
+        },
+        {
+          "id": "social-dining-west-nightlight",
+          "before": "餐厅西墙下组感应夜灯",
+          "name": "西墙下组感应夜灯"
+        },
+        {
+          "id": "living-column-socket-1",
+          "before": "客厅右下柱五孔插座1",
+          "name": "右下柱五孔插座1"
+        },
+        {
+          "id": "living-column-socket-2",
+          "before": "客厅右下柱五孔插座2",
+          "name": "右下柱五孔插座2"
+        },
+        {
+          "id": "living-column-socket-3",
+          "before": "客厅右下柱五孔插座3",
+          "name": "右下柱五孔插座3"
+        },
+        {
+          "id": "living-rightwall-socket-1",
+          "before": "客厅右墙五孔插座1",
+          "name": "右墙五孔插座1"
+        },
+        {
+          "id": "living-rightwall-socket-2",
+          "before": "客厅右墙五孔插座2",
+          "name": "右墙五孔插座2"
+        },
+        {
+          "id": "living-rightwall-socket-3",
+          "before": "客厅右墙五孔插座3",
+          "name": "右墙五孔插座3"
+        },
+        {
+          "id": "living-tvwall-socket-1",
+          "before": "客厅电视墙五孔插座1",
+          "name": "电视墙五孔插座1"
+        },
+        {
+          "id": "living-tvwall-socket-2",
+          "before": "客厅电视墙五孔插座2",
+          "name": "电视墙五孔插座2"
+        },
+        {
+          "id": "living-tvwall-socket-3",
+          "before": "客厅电视墙五孔插座3",
+          "name": "电视墙五孔插座3"
+        },
+        {
+          "id": "kitchen-door-nightlight",
+          "before": "厨房门旁感应夜灯",
+          "name": "门旁感应夜灯"
+        },
+        {
+          "id": "hvac-living",
+          "before": "客厅空调控制面板",
+          "name": "空调控制面板"
+        },
+        {
+          "id": "hvac-dining",
+          "before": "餐厅空调控制面板",
+          "name": "空调控制面板"
+        },
+        {
+          "id": "hvac-bed-c",
+          "before": "卧室C空调控制面板",
+          "name": "空调控制面板"
+        },
+        {
+          "id": "hvac-bed-a",
+          "before": "卧室A空调控制面板",
+          "name": "空调控制面板"
+        },
+        {
+          "id": "hvac-bed-b",
+          "before": "卧室B空调控制面板",
+          "name": "空调控制面板"
+        },
+        {
+          "id": "hvac-vent-dining",
+          "before": "餐厅出风口",
+          "name": "出风口"
+        },
+        {
+          "id": "hvac-vent-living",
+          "before": "客厅出风口",
+          "name": "出风口"
+        },
+        {
+          "id": "hvac-vent-bed-a",
+          "before": "卧室A出风口",
+          "name": "出风口"
+        },
+        {
+          "id": "hvac-vent-bed-b",
+          "before": "卧室B出风口",
+          "name": "出风口"
+        },
+        {
+          "id": "hvac-vent-bed-c",
+          "before": "卧室C出风口",
+          "name": "出风口"
+        },
+        {
+          "id": "kitchen-west-counter",
+          "before": "厨房左墙上段台面+吊柜",
+          "name": "台面+吊柜"
+        },
+        {
+          "id": "kitchen-south-sink-counter",
+          "before": "厨房下墙水槽台面+吊柜",
+          "name": "台面+吊柜"
+        },
+        {
+          "id": "kitchen-dishwasher-counter",
+          "before": "洗碗机上方台面+吊柜",
+          "name": "台面+吊柜"
+        },
+        {
+          "id": "kitchen-south-end-counter",
+          "before": "厨房下墙门左台面+吊柜",
+          "name": "台面+吊柜"
+        },
+        {
+          "id": "kitchen-east-counter",
+          "before": "厨房右墙台面+吊柜",
+          "name": "台面+吊柜"
+        },
+        {
+          "id": "kitchen-southeast-counter",
+          "before": "厨房下墙门右台面+吊柜",
+          "name": "台面+吊柜"
+        },
+        {
+          "id": "bed-c-entry-built-in-wardrobe",
+          "before": "卧室C进门嵌入式衣柜",
+          "name": "衣柜"
+        }
+      ]
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 56,
+    "planRevision": 57,
     "furniture": [
       {
         "id": "source-furniture-01",
         "type": "bed",
-        "name": "卧室C双人床",
+        "name": "床",
         "cx": 3791,
         "cy": 8274,
         "w": 1800,
@@ -11276,7 +11720,7 @@
       {
         "id": "source-furniture-02",
         "type": "bed",
-        "name": "卧室B双人床",
+        "name": "床",
         "cx": 8893,
         "cy": 11844,
         "w": 1800,
@@ -11287,7 +11731,7 @@
       {
         "id": "source-furniture-03",
         "type": "bed",
-        "name": "卧室A床",
+        "name": "床",
         "cx": 13553,
         "cy": 13344,
         "w": 1500,
@@ -11346,7 +11790,7 @@
       {
         "id": "source-furniture-19",
         "type": "ksink",
-        "name": "水槽（约80cm）",
+        "name": "水槽",
         "cx": 13503,
         "cy": 5394,
         "w": 800,
@@ -11386,7 +11830,7 @@
       {
         "id": "fmw38w8k474",
         "type": "fridge",
-        "name": "对开门冰箱",
+        "name": "冰箱",
         "cx": 16030,
         "cy": 3264,
         "w": 910,
@@ -11412,7 +11856,7 @@
       {
         "id": "fmw38rtkf68",
         "type": "counter",
-        "name": "厨房上墙台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 13425.5,
         "cy": 1665,
         "w": 1845,
@@ -11440,7 +11884,7 @@
       {
         "id": "fmw39kja583",
         "type": "toilet",
-        "name": "卫生间B马桶",
+        "name": "马桶",
         "cx": 8526,
         "cy": 7574,
         "w": 400,
@@ -11452,7 +11896,7 @@
       {
         "id": "fmw39kqai84",
         "type": "toilet",
-        "name": "卫生间A马桶",
+        "name": "马桶",
         "cx": 11217,
         "cy": 7574,
         "w": 400,
@@ -11464,7 +11908,7 @@
       {
         "id": "fmw39kzdm85",
         "type": "vanity",
-        "name": "卫生间B洗手池",
+        "name": "洗手池",
         "cx": 6955,
         "cy": 9024,
         "w": 940,
@@ -11477,7 +11921,7 @@
       {
         "id": "fmw39nt8u86",
         "type": "shower",
-        "name": "卫生间A淋浴房",
+        "name": "淋浴房",
         "cx": 10263,
         "cy": 8069,
         "w": 880,
@@ -11489,7 +11933,7 @@
       {
         "id": "fmw39q2m887",
         "type": "shower",
-        "name": "卫生间B钻石型淋浴房",
+        "name": "淋浴房",
         "cx": 7692.132034355965,
         "cy": 7721.132034355965,
         "w": 754.2640687119285,
@@ -11514,7 +11958,7 @@
       {
         "id": "fmw39qk2588",
         "type": "vanity",
-        "name": "卫生间A洗手池",
+        "name": "洗手池",
         "cx": 12068,
         "cy": 9094,
         "w": 800,
@@ -11527,7 +11971,7 @@
       {
         "id": "fmw39t1cn89",
         "type": "bathtub",
-        "name": "卫生间B浴缸",
+        "name": "浴缸",
         "cx": 9268,
         "cy": 8071.75,
         "w": 1695.5,
@@ -11539,7 +11983,7 @@
       {
         "id": "fmw3a8qbz92",
         "type": "toilet",
-        "name": "卫C马桶",
+        "name": "马桶",
         "cx": 8855,
         "cy": 2569,
         "w": 400,
@@ -11552,7 +11996,7 @@
       {
         "id": "fmw3aadzj93",
         "type": "vanity",
-        "name": "浴室柜",
+        "name": "洗手池",
         "cx": 8725,
         "cy": 1740,
         "w": 600,
@@ -11615,7 +12059,7 @@
       {
         "id": "bed-b-radiator",
         "type": "radiator",
-        "name": "卧室B暖气片",
+        "name": "暖气片",
         "cx": 10468,
         "cy": 11344,
         "w": 1100,
@@ -11809,7 +12253,7 @@
       {
         "id": "bed-b-window-chest",
         "type": "cabinet",
-        "name": "窗边斗柜",
+        "name": "斗柜",
         "cx": 7318,
         "cy": 13494,
         "w": 1100,
@@ -12092,7 +12536,7 @@
       {
         "id": "bed-c-entry-switch",
         "type": "bedSwitch2",
-        "name": "主卧门外左手墙双开三控",
+        "name": "门外左手墙双开三控",
         "cx": 10749,
         "cy": 10737,
         "w": 86,
@@ -12118,7 +12562,7 @@
       {
         "id": "bed-c-south-socket-1",
         "type": "bedSocket",
-        "name": "卧室C南窗左侧五孔插座1",
+        "name": "南窗左侧五孔插座1",
         "cx": 2048,
         "cy": 11218,
         "w": 86,
@@ -12139,7 +12583,7 @@
       {
         "id": "bed-c-south-socket-2",
         "type": "bedSocket",
-        "name": "卧室C南窗左侧五孔插座2",
+        "name": "南窗左侧五孔插座2",
         "cx": 1962,
         "cy": 11218,
         "w": 86,
@@ -12160,7 +12604,7 @@
       {
         "id": "bed-c-south-socket-3",
         "type": "bedSocket",
-        "name": "卧室C南窗左侧五孔插座3",
+        "name": "南窗左侧五孔插座3",
         "cx": 1876,
         "cy": 11218,
         "w": 86,
@@ -12192,7 +12636,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-data",
         "type": "bedData",
-        "name": "主卧靠卧室B墙面有线网口",
+        "name": "靠卧室B墙面有线网口",
         "cx": 6785,
         "cy": 10737,
         "moduleKind": "ethernet-rj45"
@@ -12211,7 +12655,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-1",
         "type": "bedSocket",
-        "name": "主卧靠卧室B墙面五孔插座1",
+        "name": "靠卧室B墙面五孔插座1",
         "cx": 6785,
         "cy": 10823,
         "supply": "always-on",
@@ -12232,7 +12676,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-2",
         "type": "bedSocket",
-        "name": "主卧靠卧室B墙面五孔插座2",
+        "name": "靠卧室B墙面五孔插座2",
         "cx": 6785,
         "cy": 10909,
         "supply": "always-on",
@@ -12253,7 +12697,7 @@
         "requestedCenterHeight": 2257,
         "id": "bed-c-curtain-socket",
         "type": "bedSocket",
-        "name": "主卧电动窗帘五孔插座",
+        "name": "电动窗帘五孔插座",
         "cx": 6785,
         "cy": 10831,
         "supply": "always-on",
@@ -12264,7 +12708,7 @@
       {
         "id": "pass-b-nightlight",
         "type": "sensorNightLight",
-        "name": "过道B感应夜灯",
+        "name": "感应夜灯",
         "cx": 11886,
         "cy": 9700,
         "w": 86,
@@ -12286,7 +12730,7 @@
       {
         "id": "bed-c-passage-nightlight",
         "type": "sensorNightLight",
-        "name": "卧室C过道感应夜灯",
+        "name": "过道感应夜灯",
         "cx": 7700,
         "cy": 9700,
         "w": 86,
@@ -12308,7 +12752,7 @@
       {
         "id": "bed-a-left-nightstand",
         "type": "nightstand",
-        "name": "卧室A靠窗侧床头柜",
+        "name": "床头柜",
         "cx": 12703,
         "cy": 14369,
         "w": 550,
@@ -12320,7 +12764,7 @@
       {
         "id": "bed-a-right-nightstand",
         "type": "nightstand",
-        "name": "卧室A靠门侧床头柜",
+        "name": "床头柜",
         "cx": 12703,
         "cy": 12319,
         "w": 550,
@@ -12498,7 +12942,7 @@
       {
         "id": "bed-a-entry-switch",
         "type": "bedSwitch1",
-        "name": "卧室A进门右手主灯开关",
+        "name": "进门右手主灯开关",
         "cx": 12509,
         "cy": 11837,
         "w": 86,
@@ -12521,7 +12965,7 @@
       {
         "id": "bed-a-balcony-socket-1",
         "type": "bedSocket",
-        "name": "卧室A阳台侧三连五孔插座1",
+        "name": "阳台侧三连五孔插座1",
         "cx": 15897,
         "cy": 15333,
         "w": 86,
@@ -12542,7 +12986,7 @@
       {
         "id": "bed-a-balcony-socket-2",
         "type": "bedSocket",
-        "name": "卧室A阳台侧三连五孔插座2",
+        "name": "阳台侧三连五孔插座2",
         "cx": 15897,
         "cy": 15419,
         "w": 86,
@@ -12563,7 +13007,7 @@
       {
         "id": "bed-a-balcony-socket-3",
         "type": "bedSocket",
-        "name": "卧室A阳台侧三连五孔插座3",
+        "name": "阳台侧三连五孔插座3",
         "cx": 15897,
         "cy": 15505,
         "w": 86,
@@ -12584,7 +13028,7 @@
       {
         "id": "bed-a-livingwall-data",
         "type": "bedData",
-        "name": "卧室A靠客厅墙有线网口",
+        "name": "靠客厅墙有线网口",
         "cx": 15897,
         "cy": 11687,
         "w": 86,
@@ -12604,7 +13048,7 @@
       {
         "id": "bed-a-livingwall-socket-1",
         "type": "bedSocket",
-        "name": "卧室A靠客厅墙五孔插座1",
+        "name": "靠客厅墙五孔插座1",
         "cx": 15897,
         "cy": 11773,
         "w": 86,
@@ -12625,7 +13069,7 @@
       {
         "id": "bed-a-livingwall-socket-2",
         "type": "bedSocket",
-        "name": "卧室A靠客厅墙五孔插座2",
+        "name": "靠客厅墙五孔插座2",
         "cx": 15897,
         "cy": 11859,
         "w": 86,
@@ -12646,7 +13090,7 @@
       {
         "id": "bed-a-curtain-socket",
         "type": "bedSocket",
-        "name": "卧室A电动窗帘五孔插座",
+        "name": "电动窗帘五孔插座",
         "cx": 15897,
         "cy": 15651,
         "w": 86,
@@ -12668,7 +13112,7 @@
       {
         "id": "bed-b-curtain-socket",
         "type": "bedSocket",
-        "name": "卧室B斗柜墙上方电动窗帘五孔插座",
+        "name": "斗柜墙上方电动窗帘五孔插座",
         "cx": 7049,
         "cy": 13651,
         "w": 86,
@@ -12696,7 +13140,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "bed-a-livingwall-radiator",
-        "name": "卧室A暖气片130×72cm",
+        "name": "暖气片",
         "roomId": "BED_A",
         "wallId": "w49",
         "cx": 15828,
@@ -12715,7 +13159,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "dining-south-radiator-1500",
-        "name": "餐厅南墙暖气片150×72cm",
+        "name": "暖气片",
         "roomId": "DINING",
         "wallId": "w47",
         "cx": 13303,
@@ -12734,7 +13178,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "dining-south-radiator-1900",
-        "name": "餐厅南墙暖气片190×72cm",
+        "name": "暖气片",
         "roomId": "DINING",
         "wallId": "w47",
         "cx": 15103,
@@ -12753,7 +13197,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "living-balcony-radiator",
-        "name": "客厅阳台门旁同卧室B暖气片",
+        "name": "暖气片",
         "roomId": "LIVING",
         "wallId": "w53",
         "cx": 16178,
@@ -12774,7 +13218,7 @@
         "installationBottomMeasured": true,
         "projectionReference": "wall-face-to-outermost-face",
         "id": "bed-c-west-radiator",
-        "name": "卧室C左下墙暖气片190×72cm",
+        "name": "暖气片",
         "roomId": "BED_C",
         "wallId": "w27",
         "cx": 1666,
@@ -12853,7 +13297,7 @@
       {
         "id": "social-kitchen-all",
         "type": "bedSwitch1",
-        "name": "厨房门旁单开",
+        "name": "门旁单开",
         "cx": 14660,
         "cy": 5900,
         "w": 86,
@@ -12874,7 +13318,7 @@
       {
         "id": "social-kitchen-dining",
         "type": "bedSwitch2",
-        "name": "厨房门旁双开",
+        "name": "门旁双开",
         "cx": 14574,
         "cy": 5900,
         "w": 86,
@@ -12896,7 +13340,7 @@
       {
         "id": "social-column-main",
         "type": "bedSwitch2",
-        "name": "客厅下柱第一位双开",
+        "name": "下柱第一位双开",
         "cx": 19997,
         "cy": 13337,
         "w": 86,
@@ -12918,7 +13362,7 @@
       {
         "id": "social-column-down",
         "type": "bedSwitch2",
-        "name": "客厅下柱第二位双开",
+        "name": "下柱第二位双开",
         "cx": 19997,
         "cy": 13423,
         "w": 86,
@@ -12940,7 +13384,7 @@
       {
         "id": "social-column-balcony",
         "type": "bedSwitch1",
-        "name": "客厅下柱第三位单开",
+        "name": "下柱第三位单开",
         "cx": 19997,
         "cy": 13509,
         "w": 86,
@@ -12961,7 +13405,7 @@
       {
         "id": "social-dining-main",
         "type": "bedSwitch2",
-        "name": "餐厅南墙第一位双开",
+        "name": "南墙第一位双开",
         "cx": 12646,
         "cy": 10588,
         "w": 86,
@@ -12983,7 +13427,7 @@
       {
         "id": "social-dining-living",
         "type": "bedSwitch2",
-        "name": "餐厅南墙第二位双开",
+        "name": "南墙第二位双开",
         "cx": 12732,
         "cy": 10588,
         "w": 86,
@@ -13005,7 +13449,7 @@
       {
         "id": "social-dining-down",
         "type": "bedSwitch3",
-        "name": "餐厅南墙第三位三开",
+        "name": "南墙第三位三开",
         "cx": 12818,
         "cy": 10588,
         "w": 86,
@@ -13028,7 +13472,7 @@
       {
         "id": "social-kitchen-track",
         "type": "powerTrack",
-        "name": "厨房门右侧轨道插座（60cm示意）",
+        "name": "门右侧轨道插座",
         "cx": 16753,
         "cy": 5900,
         "w": 600,
@@ -13051,7 +13495,7 @@
       {
         "id": "social-kitchen-left-socket-1",
         "type": "bedSocket",
-        "name": "厨房门左侧五孔插座1",
+        "name": "门左侧五孔插座1",
         "cx": 13567,
         "cy": 5900,
         "w": 86,
@@ -13072,7 +13516,7 @@
       {
         "id": "social-kitchen-left-socket-2",
         "type": "bedSocket",
-        "name": "厨房门左侧五孔插座2",
+        "name": "门左侧五孔插座2",
         "cx": 13653,
         "cy": 5900,
         "w": 86,
@@ -13093,7 +13537,7 @@
       {
         "id": "social-kitchen-left-socket-3",
         "type": "bedSocket",
-        "name": "厨房门左侧五孔插座3",
+        "name": "门左侧五孔插座3",
         "cx": 13739,
         "cy": 5900,
         "w": 86,
@@ -13114,7 +13558,7 @@
       {
         "id": "social-dining-west-upper-socket-1",
         "type": "bedSocket",
-        "name": "餐厅西墙上组五孔插座1",
+        "name": "西墙上组五孔插座1",
         "cx": 12509,
         "cy": 7187,
         "w": 86,
@@ -13135,7 +13579,7 @@
       {
         "id": "social-dining-west-upper-socket-2",
         "type": "bedSocket",
-        "name": "餐厅西墙上组五孔插座2",
+        "name": "西墙上组五孔插座2",
         "cx": 12509,
         "cy": 7273,
         "w": 86,
@@ -13156,7 +13600,7 @@
       {
         "id": "social-dining-west-lower-socket-1",
         "type": "bedSocket",
-        "name": "餐厅西墙下组五孔插座1",
+        "name": "西墙下组五孔插座1",
         "cx": 12509,
         "cy": 9279,
         "w": 86,
@@ -13177,7 +13621,7 @@
       {
         "id": "social-dining-west-lower-socket-2",
         "type": "bedSocket",
-        "name": "餐厅西墙下组五孔插座2",
+        "name": "西墙下组五孔插座2",
         "cx": 12509,
         "cy": 9365,
         "w": 86,
@@ -13198,7 +13642,7 @@
       {
         "id": "social-dining-west-nightlight",
         "type": "sensorNightLight",
-        "name": "餐厅西墙下组感应夜灯",
+        "name": "西墙下组感应夜灯",
         "cx": 12509,
         "cy": 9451,
         "w": 86,
@@ -13218,7 +13662,7 @@
       {
         "id": "living-column-socket-1",
         "type": "bedSocket",
-        "name": "客厅右下柱五孔插座1",
+        "name": "右下柱五孔插座1",
         "cx": 19997,
         "cy": 13337,
         "w": 86,
@@ -13239,7 +13683,7 @@
       {
         "id": "living-column-socket-2",
         "type": "bedSocket",
-        "name": "客厅右下柱五孔插座2",
+        "name": "右下柱五孔插座2",
         "cx": 19997,
         "cy": 13423,
         "w": 86,
@@ -13260,7 +13704,7 @@
       {
         "id": "living-column-socket-3",
         "type": "bedSocket",
-        "name": "客厅右下柱五孔插座3",
+        "name": "右下柱五孔插座3",
         "cx": 19997,
         "cy": 13509,
         "w": 86,
@@ -13281,7 +13725,7 @@
       {
         "id": "living-rightwall-socket-1",
         "type": "bedSocket",
-        "name": "客厅右墙五孔插座1",
+        "name": "右墙五孔插座1",
         "cx": 20317,
         "cy": 10351,
         "w": 86,
@@ -13302,7 +13746,7 @@
       {
         "id": "living-rightwall-socket-2",
         "type": "bedSocket",
-        "name": "客厅右墙五孔插座2",
+        "name": "右墙五孔插座2",
         "cx": 20317,
         "cy": 10265,
         "w": 86,
@@ -13323,7 +13767,7 @@
       {
         "id": "living-rightwall-socket-3",
         "type": "bedSocket",
-        "name": "客厅右墙五孔插座3",
+        "name": "右墙五孔插座3",
         "cx": 20317,
         "cy": 10179,
         "w": 86,
@@ -13344,7 +13788,7 @@
       {
         "id": "living-tvwall-socket-1",
         "type": "bedSocket",
-        "name": "客厅电视墙五孔插座1",
+        "name": "电视墙五孔插座1",
         "cx": 16109,
         "cy": 10837,
         "w": 86,
@@ -13365,7 +13809,7 @@
       {
         "id": "living-tvwall-socket-2",
         "type": "bedSocket",
-        "name": "客厅电视墙五孔插座2",
+        "name": "电视墙五孔插座2",
         "cx": 16109,
         "cy": 10923,
         "w": 86,
@@ -13386,7 +13830,7 @@
       {
         "id": "living-tvwall-socket-3",
         "type": "bedSocket",
-        "name": "客厅电视墙五孔插座3",
+        "name": "电视墙五孔插座3",
         "cx": 16109,
         "cy": 11009,
         "w": 86,
@@ -13407,7 +13851,7 @@
       {
         "id": "kitchen-door-nightlight",
         "type": "sensorNightLight",
-        "name": "厨房门旁感应夜灯",
+        "name": "门旁感应夜灯",
         "cx": 14660,
         "cy": 5900,
         "w": 86,
@@ -13449,7 +13893,7 @@
       {
         "id": "hvac-living",
         "type": "hvacControl",
-        "name": "客厅空调控制面板",
+        "name": "空调控制面板",
         "cx": 18272.477439307833,
         "cy": 6080.009618507687,
         "w": 86,
@@ -13473,7 +13917,7 @@
       {
         "id": "hvac-dining",
         "type": "hvacControl",
-        "name": "餐厅空调控制面板",
+        "name": "空调控制面板",
         "cx": 14488,
         "cy": 5900,
         "w": 86,
@@ -13497,7 +13941,7 @@
       {
         "id": "hvac-bed-c",
         "type": "hvacControl",
-        "name": "卧室C空调控制面板",
+        "name": "空调控制面板",
         "cx": 6023,
         "cy": 9700,
         "w": 86,
@@ -13521,7 +13965,7 @@
       {
         "id": "hvac-bed-a",
         "type": "hvacControl",
-        "name": "卧室A空调控制面板",
+        "name": "空调控制面板",
         "cx": 12509,
         "cy": 11923,
         "w": 86,
@@ -13546,7 +13990,7 @@
       {
         "id": "hvac-bed-b",
         "type": "hvacControl",
-        "name": "卧室B空调控制面板",
+        "name": "空调控制面板",
         "cx": 10643,
         "cy": 11900,
         "w": 86,
@@ -13571,7 +14015,7 @@
       {
         "id": "hvac-vent-dining",
         "type": "hvacVent",
-        "name": "餐厅出风口",
+        "name": "出风口",
         "cx": 12509,
         "cy": 8319,
         "w": 1200,
@@ -13596,7 +14040,7 @@
       {
         "id": "hvac-vent-living",
         "type": "hvacVent",
-        "name": "客厅出风口",
+        "name": "出风口",
         "cx": 18053,
         "cy": 14588,
         "w": 1200,
@@ -13621,7 +14065,7 @@
       {
         "id": "hvac-vent-bed-a",
         "type": "hvacVent",
-        "name": "卧室A出风口",
+        "name": "出风口",
         "cx": 13103,
         "cy": 11400,
         "w": 1000,
@@ -13646,7 +14090,7 @@
       {
         "id": "hvac-vent-bed-b",
         "type": "hvacVent",
-        "name": "卧室B出风口",
+        "name": "出风口",
         "cx": 12237,
         "cy": 12907,
         "w": 1200,
@@ -13671,7 +14115,7 @@
       {
         "id": "hvac-vent-bed-c",
         "type": "hvacVent",
-        "name": "卧室C出风口",
+        "name": "出风口",
         "cx": 6785,
         "cy": 10459,
         "w": 1200,
@@ -13708,7 +14152,7 @@
       {
         "id": "kitchen-west-counter",
         "type": "counter",
-        "name": "厨房左墙上段台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 12803,
         "cy": 2620.5,
         "w": 1311,
@@ -13727,7 +14171,7 @@
       {
         "id": "kitchen-south-sink-counter",
         "type": "counter",
-        "name": "厨房下墙水槽台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 13203,
         "cy": 5394,
         "w": 1400,
@@ -13742,7 +14186,7 @@
       {
         "id": "kitchen-dishwasher-counter",
         "type": "counter",
-        "name": "洗碗机上方台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 14173,
         "cy": 5394,
         "w": 540,
@@ -13758,7 +14202,7 @@
       {
         "id": "kitchen-south-end-counter",
         "type": "counter",
-        "name": "厨房下墙门左台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 14623,
         "cy": 5394,
         "w": 360,
@@ -13773,7 +14217,7 @@
       {
         "id": "kitchen-east-counter",
         "type": "counter",
-        "name": "厨房右墙台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 16080,
         "cy": 4406.5,
         "w": 1375,
@@ -13788,7 +14232,7 @@
       {
         "id": "kitchen-southeast-counter",
         "type": "counter",
-        "name": "厨房下墙门右台面+吊柜",
+        "name": "台面+吊柜",
         "cx": 16041.5,
         "cy": 5394,
         "w": 677,
@@ -13803,7 +14247,7 @@
       {
         "id": "bed-c-entry-built-in-wardrobe",
         "type": "wardrobe",
-        "name": "卧室C进门嵌入式衣柜",
+        "name": "衣柜",
         "cx": 9793,
         "cy": 9406.75,
         "w": 1500,
