@@ -18648,6 +18648,23 @@ function upgradeDoorRoomDetails(s,plan){
   p.notes.push({zh:'门与房间修正：卧室B门改为右侧铰链，卧室C门改为上侧铰链，两门仍向卧室内开。餐厅至过道B保留原通道、无门扇。厨房至阳台B补上上半玻璃门，门洞沿用现有903毫米示意尺寸，开向阳台一侧暂作示意。卫生间A/B门净宽均按800毫米：A保持左侧铰链、右墙向左补100毫米；B保持右侧铰链、左墙向右补100毫米，相邻房间边界同步调整。储藏室移除床。卫C马桶转向朝上，背靠最下侧墙，保留原示意尺寸。',en:'Bedroom B hinges move right and bedroom C hinges move to the upper jamb; both doors still open inward. Dining to corridor B remains an open passage without a leaf. Kitchen to balcony B gains an upper-half-glazed door in the existing illustrative 903 mm opening, provisionally opening into the balcony. Bathroom A/B openings are 800 mm: A keeps its left hinge and extends the right jamb 100 mm; B keeps its right hinge and extends the left jamb 100 mm. Adjacent room polygons follow the adjusted jambs. The storage bed is removed. WC C toilet backs onto the south wall and faces north; its dimensions remain illustrative.'});
   p.revision=50;doc.state.planRevision=50;
 }
+// Revision 51: clear corridor B cabinet and shift bathroom A window/toilet 50 mm right.
+function upgradeCorridorBathroom51(s,plan,oldRevision=50){
+  s.furniture=s.furniture.filter(f=>f.id!=='fmw3bccbc114');
+  // Earlier bathroom migrations already use the final toilet target; later saves retain their own offset.
+  if(oldRevision>=48){const toilet=s.furniture.find(f=>f.id==='fmw39kqai84');if(toilet)toilet.cx+=50;}
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,spec=p.bathroomLayoutSpec,win=p.windows.find(w=>w.id==='W07_BATH_A_NORTH');
+  const previousEnds=[win.a[0],win.b[0]];win.a[0]+=50;win.b[0]+=50;p.walls[24][2]+=50;p.walls[25][0]+=50;
+  p.rooms.find(r=>r.id==='BATH_A').poly=p.rooms.find(r=>r.id==='BATH_A').poly.map(([x,y])=>[y===7224&&previousEnds.includes(x)?x+50:x,y]);
+  spec.window.offset=[50,0];spec.window.lastOffset=[50,0];spec.revision=51;
+  spec.fixtures.find(f=>f.id==='fmw39kqai84').cx=(win.a[0]+win.b[0])/2;
+  upgradeCorridorBathroom51(doc.state,p);upgradeCorridorBathroom51(p,p);
+  p.corridorBathroomUpdate={revision:51,removedFurnitureIds:['fmw3bccbc114'],windowId:win.id,windowDelta:[50,0],linkedToiletId:'fmw39kqai84'};
+  p.notes.push({zh:'删除过道B玄关柜；卫生间A窗户在上一版基础上向右平移50毫米，窗洞两侧墙段及房间边界同步调整，马桶同步右移50毫米并保持居中。窗宽、窗台高度及其余家具保持。',en:'Remove corridor B shoe cabinet. Shift bathroom A window 50 mm right from revision 50, updating both adjacent wall segments and room boundary vertices. Its toilet follows 50 mm right to remain centered. Window width, sill height and other furniture stay unchanged.'});
+  p.revision=51;doc.state.planRevision=51;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19028,6 +19045,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<48) upgradeBathroomAWindowToilet(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<49) upgradeKitchenLayout(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<50) upgradeDoorRoomDetails(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<51) upgradeCorridorBathroom51(s,activePlan,oldRevision);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
