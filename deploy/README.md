@@ -5,7 +5,7 @@
 ## 上线前需要
 
 1. 购买服务器及可备案的域名，在同一主体下完成实名认证。
-2. 完成 ICP 备案。腾讯云轻量服务器用于备案，需购买至少 3 个月，备案期间剩余有效期不少于 1 个月；域名实名认证入库通常需要等待约 3 天。
+2. 完成 ICP 备案。阿里云中国内地轻量应用服务器需累计购买至少 3 个月（含续费）才可用于备案，并在备案期间保持有效。域名需先完成实名认证，以备案系统校验结果为准。
 3. 服务器安装 Docker Engine 和 Compose 插件，按 Docker 官方文档安装。
 4. 备案通过后，将域名的 A 记录指向服务器公网 IPv4；没有配置 IPv6 时不要添加 AAAA 记录。
 5. 开放网站所需 TCP 80、443；若使用 HTTP/3，再开放 UDP 443。SSH 仅向管理者需要的来源开放。备案前不对公众开放域名网站，可使用受限来源的 IP 测试。
@@ -47,8 +47,8 @@ ICP_NUMBER='实际备案号' npm run build
 
 参考：
 
-- https://cloud.tencent.com/document/faq/243/19630
-- https://cloud.tencent.com/document/product/243/18908
-- https://cloud.tencent.com/document/product/243/18905
+- https://help.aliyun.com/zh/simple-application-server/support/faq
+- https://beian.aliyun.com/
+- https://help.aliyun.com/zh/simple-application-server/user-guide/
 - https://docs.docker.com/engine/install/ubuntu/
 - https://caddyserver.com/docs/automatic-https
