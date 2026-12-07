@@ -55,6 +55,7 @@ main{position:relative;overflow:hidden;background:var(--paper)}
 #plan{width:100%;height:100%;display:block;touch-action:none;cursor:default}
 #plan.panning{cursor:grabbing}
 #plan.tool-measure{cursor:crosshair}
+body.browsing #plan.tool-measure [data-fid],body.browsing #plan.tool-measure [data-mid]{cursor:crosshair!important}
 #plan .wall{pointer-events:none}
 #plan.tool-demolish .wall{pointer-events:all;cursor:pointer}
 #plan.tool-demolish .wall:hover{fill:#d9894f}
@@ -344,10 +345,11 @@ body.browsing #plan [data-fid],body.browsing #plan [data-mid]{cursor:pointer!imp
     <button class="btn mobile-only" id="mobileToolsBtn" aria-controls="toolbarMore" aria-expanded="false" data-en="More ⋯">更多 ⋯</button>
     <div id="toolbarMore">
     <div class="mobile-only mobile-tools-head"><b data-en="Tools & settings">工具与设置</b><button class="btn" id="closeTools" data-en="Close">关闭</button></div>
-    <div class="grp only2d edit-only" id="tools">
+    <div class="grp only2d" id="tools">
       <button class="btn on" data-tool="select" title="选择 / 移动 (V)" data-en-title="Select / Move (V)" data-en="Select">选择</button>
       <button class="btn" data-tool="measure" title="测量 (M)" data-en-title="Measure (M)" data-en="Measure">测量</button>
-      <button class="btn" data-tool="demolish" title="拆改非承重墙 (X)" data-en-title="Demolish non-bearing walls (X)" data-en="Demolish">拆改墙体</button>
+      <button class="btn" id="clearMeasurements" data-en="Clear measures">清除测量</button>
+      <button class="btn edit-only" data-tool="demolish" title="拆改非承重墙 (X)" data-en-title="Demolish non-bearing walls (X)" data-en="Demolish">拆改墙体</button>
     </div>
     <div class="grp only2d">
       <button class="btn" id="zoomOut" title="缩小" data-en-title="Zoom out">−</button>
@@ -18719,6 +18721,29 @@ function fitBedroomBWardrobe55(s,plan){
   p.notes.push({zh:'卧室B嵌入式衣柜按现有三侧墙面填满凹位：长度由2000调整为2150毫米，深600毫米；北端贴上侧墙下沿11894，南端贴南墙内沿14044，柜背贴右墙内面12243，柜门面仍为11643。取消两端原13及137毫米间隙；柜前1100毫米通道、房间实测尺寸、墙体、门窗及衣柜模板保持。2150毫米取现有模型凹位跨度，现场定制前待复核。',en:'Bedroom B built-in wardrobe fills the existing three-wall recess: length changes from 2000 to 2150 mm, depth stays 600 mm. Ends meet Y=11894 and Y=14044, back meets X=12243, and front remains X=11643. Former 13 and 137 mm end gaps are removed. The 1100 mm front clearance, measured room dimensions, walls, openings and wardrobe template stay fixed. The 2150 mm length follows the current modeled recess and requires site verification before fabrication.'});
   p.revision=55;doc.state.planRevision=55;
 }
+// Revision 56: measured 1300 mm balcony B clear width and 600 by 800 laundry footprints.
+function upgradeBalconyB56(s,plan){
+  for(const target of plan.balconyBSpec.fixtures){const f=s.furniture.find(f=>f.id===target.id);if(f)Object.assign(f,copyData(target));else s.furniture.push({color:'#e6ebee',...copyData(target)});}
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,right=p.walls[22][0],thickness=p.walls[22][2]-right,left=right-1300,west=p.windows.find(w=>w.id==='W03_BALCONY_B_WEST'),oldWest=west.a[0],oldPier=p.walls[10][2],bottom=6944;
+  west.a[0]=west.b[0]=left-west.t/2;
+  for(const i of [10,11]){const wall=p.walls[i],dx=left-wall[2];wall[0]+=dx;wall[2]=left;}
+  // Keep the shifted lower pier out of the already confirmed bathroom A window.
+  const bathWindow=p.windows.find(w=>w.id==='W07_BATH_A_NORTH'),pier=p.walls[11],cut=bathWindow.a[1]-bathWindow.t/2;
+  pier[5]=[[pier[0],pier[1]],[left,pier[1]],[left,cut],[bathWindow.a[0],cut],[bathWindow.a[0],pier[3]],[pier[0],pier[3]]];
+  p.walls[8][5]=p.walls[8][5].map(([x,y])=>[x===10815?left:x,y]);
+  for(const id of ['W04_KITCHEN_BALCONY_B','W05_DINING_BALCONY_B'])p.windows.find(w=>w.id===id).t=thickness;
+  const room=id=>p.rooms.find(r=>r.id===id),dedupe=poly=>poly.filter((v,i,a)=>!i||v[0]!==a[i-1][0]||v[1]!==a[i-1][1]);
+  room('BAL_B').poly=[[left,3087],[11196,3087],[11196,3045],[12096,3045],[12096,3192],[right,3192],[right,3276],[12403,3276],[12403,4179],[right,4179],[right,bottom],[left,bottom]];room('BAL_B').at=[(left+right)/2,5355];
+  for(const id of ['KITCHEN','DINING'])room(id).poly=dedupe(room(id).poly.map(([x,y])=>[x===12455.5?right+thickness:x,y]));
+  const fixtures=[{id:'fmw38ma0665',type:'washer',name:'洗衣机',cx:left+25+300,cy:bottom-400,w:600,d:800,rot:180,roomId:'BAL_B',footprintMeasured:true},{id:'fmw38puxz67',type:'dryer',name:'烘干机',cx:right-25-300,cy:bottom-400,w:600,d:800,rot:180,roomId:'BAL_B',footprintMeasured:true}];
+  p.balconyBSpec={revision:56,units:'mm',netWidth:1300,widthMeasured:true,widthReference:'inner-west-face-to-inner-east-face',left,right,wallThickness:thickness,alignedWallIds:['w7','w20','w21','w22'],westGlazingShift:west.a[0]-oldWest,westPierShift:left-oldPier,fixtureSize:[600,800],sideGaps:[25,25],betweenAppliances:50,fixtures};
+  upgradeBalconyB56(doc.state,p);upgradeBalconyB56(p,p);
+  p.annotations.push({id:'balcony-b-net-width',type:'dimension',a:[left,5000],b:[right,5000],label:'阳台B净宽 1300',labelEn:'Balcony B clear width 1300',labelAt:[(left+right)/2,4880],fontSize:70});
+  p.notes.push({zh:'阳台B按已确认净宽1300毫米校准：右侧墙与卫生间A墙同厚200毫米、内外表面完全共线，两段窗洞边带也按200毫米对齐；右墙固定，左侧外窗及墙内表面向内调整。保留卫生间A窗位和窗宽，下侧窗间墙接头避让窗洞。靠外窗的左台改为洗衣机，右台为烘干机，两台平面尺寸均600×800毫米，背靠下侧墙，两侧各留25、中间50毫米，合计余量100毫米。',en:'Balcony B is calibrated to the confirmed 1300 mm clear width. Its east wall and bathroom A wall share 200 mm thickness and aligned inner/outer faces; both window bands follow the same thickness. Keep the east wall fixed and move the west glazing/wall face inward. Preserve bathroom A window placement and width, fitting the lower pier around its opening. The left/outside unit becomes a washer and the right remains a dryer; each footprint is 600 by 800 mm, against the south wall, with 25 mm side gaps and 50 mm between units, totaling 100 mm spare width.'});
+  p.revision=56;doc.state.planRevision=56;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19105,6 +19130,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<53) upgradeFurniture53(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<54) upgradeWardrobeTemplate54(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<55) fitBedroomBWardrobe55(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<56) upgradeBalconyB56(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -19711,6 +19737,11 @@ function renderGrid(){
   $('#gGrid').innerHTML = `<rect x="-20000" y="-20000" width="55000" height="55000" fill="${ui.layers.grid ? 'url(#grid)' : 'transparent'}" data-bg="1"/>`;
 }
 
+function updateMeasurements(fn){
+  const before=snap();fn();
+  if(ui.editing)commit(before);else if(!save())toast(tr('测量已显示，但浏览器未能保存','Measurement shown, but browser storage could not save it.'));
+  renderAll();
+}
 function renderMeasure(){
   const k = 1/view.s, fs = 12*k;
   const one = (a,b,tmp) => {
@@ -19727,6 +19758,7 @@ function renderMeasure(){
   if (ui.mA && ui.mCur) s += one(ui.mA, ui.mCur, true);
   if (ui.mA) s += `<circle cx="${ui.mA.x}" cy="${ui.mA.y}" r="${3*k}" fill="#2f5d62"/>`;
   $('#gMeasure').innerHTML = s;
+  $('#clearMeasurements').disabled=!state.measures.length && !ui.mA;
 }
 
 function renderSel(){
@@ -20039,7 +20071,7 @@ function overviewPanel(){
 function bindOverview(){
   bindMepOverview();
   document.querySelectorAll('#panel tr[data-room]').forEach(tr => tr.onclick = () => { select({kind:'room', id:tr.dataset.room}); if (is3D()) window.View3D.flyToRoom(tr.dataset.room); });
-  $('#clearMeasure').onclick = () => state.measures.length && mutate(() => state.measures = []);
+  $('#clearMeasure').onclick = () => state.measures.length && updateMeasurements(() => state.measures = []);
   $('#clearFurn').onclick = clearLayout;
 }
 
@@ -20235,11 +20267,11 @@ function toggleWall(id){ if(!ui.editing) return;
 }
 
 function setTool(t){
-  if(!ui.editing && t!=='select') return;
+  if(!ui.editing && !['select','measure'].includes(t)) return;
   if(t!=='mepPlace') ui.mepType=null;
   ui.tool = t; ui.mA = null; ui.mCur = null;
   svg.setAttribute('class', 'tool-' + t);
-  document.querySelectorAll('#tools .btn').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+  document.querySelectorAll('#tools [data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
   syncModeHint();
   renderMeasure();
 }
@@ -20321,7 +20353,7 @@ function endDrag(cancel){
   if (d.kind === 'measure'){
     if (cancel){ ui.mA = ui.mCur = null; renderMeasure(); return; }
     if (d.moved && ui.mA && ui.mCur && Math.hypot(ui.mCur.x-ui.mA.x, ui.mCur.y-ui.mA.y) > 20){
-      const a = ui.mA, b = ui.mCur; ui.mA = ui.mCur = null; mutate(() => state.measures.push({a, b}));
+      const a = ui.mA, b = ui.mCur; ui.mA = ui.mCur = null; updateMeasurements(() => state.measures.push({a, b}));
     }
     renderMeasure(); return;                   // 没拖动：保留起点，等第二次点击
   }
@@ -20348,6 +20380,12 @@ svg.addEventListener('pointerdown', e => {
   }
   if (pinch) return;
   const p = toMM(e), t = e.target;
+  if (ui.tool === 'measure'){
+    const q = snapPoint(p, e.shiftKey);
+    if (!ui.mA){ ui.mA = q; ui.mCur = q; drag = {kind:'measure', sx:e.clientX, sy:e.clientY, moved:false}; svg.setPointerCapture(e.pointerId); }
+    else { const a = ui.mA; ui.mA = null; ui.mCur = null; if (Math.hypot(q.x-a.x, q.y-a.y) > 20) updateMeasurements(() => state.measures.push({a, b:q})); }
+    renderMeasure(); return;
+  }
   if(!ui.editing){
     const mep=t.closest('[data-mid]'),furn=t.closest('[data-fid]'),room=t.closest('[data-room]');
     const selection=mep?{kind:'mep',id:mep.dataset.mid}:furn?{kind:'furn',id:furn.dataset.fid}:room?{kind:'room',id:room.dataset.room}:null;
@@ -20361,12 +20399,6 @@ svg.addEventListener('pointerdown', e => {
     select({kind:'mep',id:d.id});
     if(!ui.mepLocked){ drag={kind:'mepMove',id:d.id,sx:e.clientX,sy:e.clientY,ox:p.x-d.x,oy:p.y-d.y,before:snap(),moved:false};svg.setPointerCapture(e.pointerId); }
     return;
-  }
-  if (ui.tool === 'measure'){
-    const q = snapPoint(p, e.shiftKey);
-    if (!ui.mA){ ui.mA = q; ui.mCur = q; drag = {kind:'measure', sx:e.clientX, sy:e.clientY, moved:false}; svg.setPointerCapture(e.pointerId); }
-    else { const a = ui.mA; ui.mA = null; ui.mCur = null; if (Math.hypot(q.x-a.x, q.y-a.y) > 20) mutate(() => state.measures.push({a, b:q})); }
-    renderMeasure(); return;
   }
   const h = t.closest('[data-handle]');
   if (h && ui.sel?.kind === 'furn'){
@@ -20459,7 +20491,7 @@ document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea')) return;
   if (window.View3D?.walking()) return;
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
-  if(!ui.editing && ((mod && ['z','y','d'].includes(k)) || (!mod && (['r','delete','backspace','m','x','['].includes(k) || k.startsWith('arrow'))))){e.preventDefault();return;}
+  if(!ui.editing && ((mod && ['z','y','d'].includes(k)) || (!mod && (['r','delete','backspace','x','['].includes(k) || k.startsWith('arrow'))))){e.preventDefault();return;}
   if (mod && k === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y'){ e.preventDefault(); redo(); return; }
   if (mod && k === 'd'){ e.preventDefault(); duplicateSel(); return; }
@@ -20590,7 +20622,7 @@ function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add
 let viewMode = '2d', switching = false;
 const is3D = () => viewMode === '3d';
 const TIPS = () => !ui.editing
-  ? {'2d':tr('浏览模式 · 拖动平移、双指缩放 · 点击组件查看详情，确认后编辑','Browse · drag to pan, pinch to zoom · select a component and confirm to edit'),
+  ? {'2d':tr('浏览模式 · 选择可平移、测量可量距 · 双指缩放 · 确认后编辑组件','Browse · Select to pan, Measure for distances · pinch to zoom · confirm to edit components'),
      '3d':tr('浏览模式 · 旋转 / 缩放场景 · 点击组件查看详情，确认后编辑','Browse · orbit / zoom · select a component and confirm to edit')}
   : mobileLayout.matches
   ? {'2d':tr('单指平移 · 双指缩放 · 点选构件可编辑', 'Drag to pan · pinch to zoom · tap components to edit'),
@@ -20813,7 +20845,7 @@ $('#savePlan').onclick=saveCurrentPlan;
 document.querySelectorAll('.menu-pop .btn').forEach(b => b.addEventListener('click', () => b.closest('details').open = false));
 document.querySelectorAll('#viewSeg .btn').forEach(b => b.onclick = () => {setMobileTools(false);setView(b.dataset.view);});
 
-document.querySelectorAll('#tools .btn').forEach(b => b.onclick = () => setTool(b.dataset.tool));
+document.querySelectorAll('#tools [data-tool]').forEach(b => b.onclick = () => setTool(b.dataset.tool));
 document.querySelectorAll('#layers .btn').forEach(b => b.onclick = () => {
   const k = b.dataset.layer; ui.layers[k] = !ui.layers[k]; b.classList.toggle('on', ui.layers[k]);
   if (k === 'dims'){ $('#gDims').setAttribute('display', ui.layers.dims ? 'inline' : 'none'); renderFurn(); }
@@ -20826,6 +20858,7 @@ $('#s60').onclick = () => { setRatio(60); toast(tr('已按 1:60 显示', 'Showin
 $('#s100').onclick = () => setRatio(100);
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 $('#clearAll').onclick = clearLayout;
+$('#clearMeasurements').onclick=()=>{ui.mA=ui.mCur=null;if(state.measures.length)updateMeasurements(()=>state.measures=[]);else renderMeasure();};
 
 /* 全屏：标准 API + Safari（iPad）的 webkit 前缀版本 */
 const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;

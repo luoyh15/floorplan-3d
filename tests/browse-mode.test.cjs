@@ -60,7 +60,7 @@ test('fresh visits and furniture selection stay in browsing until explicit confi
 test('browsing drag pans the plan and cannot move furniture or run edit shortcuts',t=>{
   const a=app();t.after(a.close);a.tap();const before=a.run('JSON.stringify(state)'),x=a.run('view.x0');
   a.drag(80,60,'touch');assert.notEqual(a.run('view.x0'),x);
-  for(const key of ['Delete','Backspace','r','ArrowRight','m','x'])a.key(key);
+  for(const key of ['Delete','Backspace','r','ArrowRight','x'])a.key(key);
   a.key('d',{ctrlKey:true});a.key('z',{ctrlKey:true});a.key('y',{ctrlKey:true});
   a.click('clearAll');
   assert.equal(a.run('JSON.stringify(state)'),before);
@@ -256,4 +256,19 @@ test('a failed restore rolls back all saved keys and retains the edited layout',
   const state=a.run('JSON.stringify(state)'),storage=storageEntries(a),snapshot=a.run('planSnapshotKey(PLAN_ID)'),prototype=Object.getPrototypeOf(a.w.localStorage),set=prototype.setItem;let fail=true;
   prototype.setItem=function(key,value){if(fail&&key===snapshot){fail=false;throw new a.w.DOMException('Quota exceeded','QuotaExceededError');}return set.call(this,key,value);};
   a.w.confirm=()=>true;a.click('reset');assert.equal(fail,false);assert.equal(a.run('JSON.stringify(state)'),state);assert.deepEqual(storageEntries(a),storage);assert.equal(a.run('undoStack.length'),0);assert.equal(a.w.document.getElementById('recoverLayout').hidden,true);
+});
+
+
+test('browsing measures two points and touch drags without unlocking furniture, and measurements survive reload',t=>{
+  const a=app({'huxing-active-plan-v1':'home-renovation'});t.after(a.close);const svg=a.w.document.getElementById('plan');
+  assert.notEqual(a.w.getComputedStyle(a.w.document.querySelector('[data-tool="measure"]')).display,'none');
+  assert.equal(a.w.getComputedStyle(a.w.document.querySelector('[data-tool="demolish"]')).display,'none');
+  const furniture=a.run('JSON.stringify(state.furniture)'),walls=a.run('JSON.stringify(state.demolished)');a.key('m');assert.equal(a.run('ui.tool'),'measure');assert.equal(a.run('ui.editing'),false);
+  a.run('view={x0:100000,y0:100000,s:.5}');
+  a.pointer(svg,'pointerdown',100,100);a.pointer(svg,'pointerup',100,100);a.pointer(svg,'pointerdown',750,100);a.pointer(svg,'pointerup',750,100);
+  assert.equal(a.run('state.measures.length'),1);assert.equal(a.run('Math.hypot(state.measures[0].b.x-state.measures[0].a.x,state.measures[0].b.y-state.measures[0].a.y)'),650);assert.match(a.w.document.getElementById('gMeasure').textContent,/650 mm/);
+  a.drag(100,0,'touch');assert.equal(a.run('state.measures.length'),2);assert.equal(a.run('JSON.stringify(state.furniture)'),furniture);assert.equal(a.run('JSON.stringify(state.demolished)'),walls);assert.equal(a.run('undoStack.length'),0);
+  for(const key of ['Delete','r','ArrowRight','x'])a.key(key);assert.equal(a.run('JSON.stringify(state.furniture)'),furniture);assert.equal(a.run('ui.editing'),false);
+  const b=app(storageEntries(a));t.after(b.close);assert.equal(b.run('state.measures.length'),2);assert.equal(b.run('ui.editing'),false);b.click('clearMeasurements');assert.equal(b.run('state.measures.length'),0);assert.equal(b.run('JSON.stringify(state.furniture)'),furniture);
+  a.key('v');assert.equal(a.run('ui.tool'),'select');assert.equal(a.run('ui.editing'),false);
 });
