@@ -119,3 +119,66 @@ test('failed saves keep the editor open and preserve the current in-memory layou
   assert.equal(a.run('JSON.stringify(state)'),before);
   assert.match(a.w.document.getElementById('toast').textContent,/保存失败/);
 });
+
+test('confirmation buttons have readable contrast before hover for layouts and components',t=>{
+  const a=app();t.after(a.close);
+  // JSDOM does not resolve custom properties in background shorthands.
+  // Resolve tokens in the existing stylesheet while preserving its cascade.
+  const rootStyle=a.w.getComputedStyle(a.w.document.documentElement);
+  for(const style of a.w.document.querySelectorAll('style'))style.textContent=style.textContent.replace(/var\((--[\w-]+)\)/g,(_,name)=>rootStyle.getPropertyValue(name).trim());
+  const rgb=value=>{
+    if(value.startsWith('var('))value=a.w.getComputedStyle(a.w.document.documentElement).getPropertyValue(value.slice(4,-1)).trim();
+    if(value.startsWith('#')){let hex=value.slice(1);if(hex.length===3)hex=[...hex].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));}
+    const channels=value.match(/[\d.]+/g)?.map(Number);assert.ok(channels&&channels.length>=3,'Expected an opaque button color: '+value);
+    assert.notEqual(channels[3],0,'A primary button cannot have a transparent background');return channels.slice(0,3);
+  };
+  const luminance=color=>rgb(color).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+  const check=()=>{const css=a.w.getComputedStyle(a.w.document.getElementById('confirmEdit'));const l=[luminance(css.color),luminance(css.backgroundColor)].sort((x,y)=>x-y);assert.ok((l[1]+.05)/(l[0]+.05)>=4.5);};
+  a.click('editLayout');check();a.tap();check();
+});
+test('bedside devices are offered in MEP groups and existing fixtures keep their saved positions and controls',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");a.click('editLayout');a.click('confirmEdit');
+  assert.doesNotMatch(a.w.document.getElementById('lib').textContent,/床头电气|床头五孔插座|空调控制面板/);
+  a.w.document.querySelector('[data-library="mep"]').click();
+  for(const [type,system]of [['bedSwitch1','power'],['bedSwitch2','power'],['bedSwitch3','power'],['bedSocket','power'],['bedReading','power'],['powerTrack','power'],['sensorNightLight','power'],['bedData','data'],['bedNetwork','data'],['hvacControl','hvac'],['hvacVent','hvac']]){
+    const card=a.w.document.querySelector('#mepLibrary [data-service-type="'+type+'"]');assert.ok(card,type+' should be in MEP');assert.equal(card.dataset.serviceSystem,system);
+  }
+  a.run("getF('bed-b-left-socket-1').cx+=123;getF('bed-b-left-socket-1').scanElevation+=20;save()");
+  const expected=a.run("JSON.stringify(serviceFurniture().map(f=>[f.id,f.cx,f.cy,f.w,f.d,f.scanHeight,f.scanElevation]))"),lighting=a.run("JSON.stringify(activePlan.bedroomBElectrical.switches)");
+  a.click('mepList');assert.ok(a.w.document.querySelector('[data-service-select="bed-b-left-socket-1"]'));
+  a.w.document.querySelector('[data-service-select="bed-b-left-socket-1"]').click();assert.equal(a.run('ui.libraryMode'),'mep');assert.match(a.w.document.getElementById('panel').textContent,/水电暖通设备/);
+  const storage=Object.fromEntries(Array.from({length:a.w.localStorage.length},(_,i)=>{const k=a.w.localStorage.key(i);return[k,a.w.localStorage.getItem(k)];}));
+  const next=app(storage);t.after(next.close);
+  assert.equal(next.run("JSON.stringify(serviceFurniture().map(f=>[f.id,f.cx,f.cy,f.w,f.d,f.scanHeight,f.scanElevation]))"),expected);
+  assert.equal(next.run("JSON.stringify(activePlan.bedroomBElectrical.switches)"),lighting);
+});
+test('MEP filtering and locking apply to bedside fixtures without hiding ordinary furniture',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");a.click('editLayout');a.click('confirmEdit');
+  a.run("select({kind:'furn',id:'bed-b-left-socket-1'})");
+  const before=a.run("JSON.stringify(getF('bed-b-left-socket-1'))");
+  a.w.document.querySelector('[data-mep-layer="power"]').click();
+  assert.equal(a.w.document.querySelector('#gFurn [data-fid="bed-b-left-socket-1"]'),null);
+  assert.ok(a.w.document.querySelector('#gFurn [data-fid="source-furniture-02"]'));
+  a.w.document.querySelector('[data-mep-layer="power"]').click();
+  a.run("ui.layers.furn=false;renderAll()");
+  assert.ok(a.w.document.querySelector('#gFurn [data-fid="bed-b-left-socket-1"]'));
+  assert.equal(a.w.document.querySelector('#gFurn [data-fid="source-furniture-02"]'),null);
+  a.run("ui.layers.furn=true;select({kind:'furn',id:'bed-b-left-socket-1'});renderAll()");
+  const lock=a.w.document.getElementById('mepLock');lock.checked=true;lock.dispatchEvent(new a.w.Event('change',{bubbles:true}));
+  const node=a.w.document.querySelector('#gFurn [data-fid="bed-b-left-socket-1"]'),svg=a.w.document.getElementById('plan');
+  a.pointer(node,'pointerdown',200,200);a.pointer(svg,'pointermove',400,400);a.pointer(svg,'pointerup',400,400);a.key('ArrowRight');a.key('r');a.key('Delete');a.key('d',{ctrlKey:true});
+  assert.equal(a.run("JSON.stringify(getF('bed-b-left-socket-1'))"),before);
+  assert.equal(a.w.document.getElementById('fX').closest('fieldset').disabled,true);
+});
+test('clearing furniture keeps MEP fixtures and undo restores the ordinary layout',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");a.click('editLayout');a.click('confirmEdit');a.w.confirm=()=>true;
+  const before=a.run('JSON.stringify(state)'),points=a.run('JSON.stringify(serviceFurniture())');a.click('clearAll');
+  assert.equal(a.run('JSON.stringify(state.furniture)'),points);a.key('z',{ctrlKey:true});assert.equal(a.run('JSON.stringify(state)'),before);
+});
+test('3D furniture visibility keeps MEP fixtures independent of the ordinary furniture toggle',async t=>{
+  const a=app();t.after(a.close);await a.run("switchPlan('home-renovation')");
+  a.run("const nodes=new Map(state.furniture.map(f=>[f.id,{visible:true}])),opt={furn:false},furnG={visible:false},furnitureScene={node:id=>nodes.get(id)}");
+  a.run(scene.slice(scene.indexOf('function applyFurnitureVisibility(){'),scene.indexOf('function buildFurn(){')));
+  a.run('applyFurnitureVisibility()');assert.equal(a.run("nodes.get('source-furniture-02').visible"),false);assert.equal(a.run("nodes.get('bed-b-left-socket-1').visible"),true);
+  a.run('ui.mepVisible.power=false;applyFurnitureVisibility()');assert.equal(a.run("nodes.get('bed-b-left-socket-1').visible"),false);
+});
