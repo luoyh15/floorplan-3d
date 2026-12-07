@@ -1,0 +1,6 @@
+{
+  "name": "floorplan-geometry-tests",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": { "three": "0.160.0" }
+}
