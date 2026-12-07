@@ -5045,6 +5045,27 @@
         "rot": 180,
         "roomId": "WC_C",
         "backWall": "south"
+      },
+      {
+        "id": "bed-c-entry-built-in-wardrobe",
+        "type": "wardrobe",
+        "name": "卧室C进门嵌入式衣柜",
+        "cx": 9793,
+        "cy": 9406.75,
+        "w": 1500,
+        "d": 574.5,
+        "rot": 0,
+        "color": "#efe6d8",
+        "roomId": "BED_C",
+        "builtIn": true,
+        "doorLeafCount": 4,
+        "doorPairCount": 2,
+        "doorStyle": "paired-hinged",
+        "scanHeight": 2500,
+        "scanElevation": 0,
+        "dimensionsMeasured": false,
+        "dimensionReference": "existing-entry-recess",
+        "frontFlush": true
       }
     ],
     "unverified": false,
@@ -5314,9 +5335,13 @@
       {
         "zh": "卫生间A窗户在上一版基础上再向右平移100毫米，窗洞两侧墙段和房间边界同步调整；马桶同步右移100毫米并保持与窗户居中，窗宽及前后位置保持。",
         "en": "Shift bathroom A window another 100 mm right from revision 51, updating adjacent wall segments and room boundary vertices. The toilet follows 100 mm right to remain centered. Window width and toilet depth position stay unchanged."
+      },
+      {
+        "zh": "删除卧室A书桌和阳台A绿植。卧室C进门过道北侧现有凹位增加嵌入式衣柜，按现有模型凹位宽1500、深574.5毫米布置，柜面与过道墙面齐平，通行净宽保留900毫米；高度沿用本房间2500毫米吊顶，四扇对开柜门。尺寸依模型凹位与现有吊顶确定，现场定制前待复测。",
+        "en": "Remove bedroom A desk and balcony A plant. Add a built-in wardrobe in the north recess of bedroom C entrance passage: 1500 mm wide and 574.5 mm deep from current model geometry, flush with the passage wall and retaining 900 mm clear circulation. Height follows the existing 2500 mm bedroom C ceiling, with four paired hinged leaves. Recess dimensions require site verification before fabrication."
       }
     ],
-    "revision": 52,
+    "revision": 53,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -11094,11 +11119,40 @@
         0
       ],
       "linkedToiletId": "fmw39kqai84"
+    },
+    "furnitureUpdate53": {
+      "revision": 53,
+      "removedFurnitureIds": [
+        "fmw3b99fe112",
+        "fmw3bjgix116"
+      ],
+      "wardrobe": {
+        "id": "bed-c-entry-built-in-wardrobe",
+        "type": "wardrobe",
+        "name": "卧室C进门嵌入式衣柜",
+        "cx": 9793,
+        "cy": 9406.75,
+        "w": 1500,
+        "d": 574.5,
+        "rot": 0,
+        "color": "#efe6d8",
+        "roomId": "BED_C",
+        "builtIn": true,
+        "doorLeafCount": 4,
+        "doorPairCount": 2,
+        "doorStyle": "paired-hinged",
+        "scanHeight": 2500,
+        "scanElevation": 0,
+        "dimensionsMeasured": false,
+        "dimensionReference": "existing-entry-recess",
+        "frontFlush": true
+      },
+      "passageClearWidth": 900
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 52,
+    "planRevision": 53,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -11443,28 +11497,6 @@
         "rot": 0,
         "color": "#fff2d5",
         "builtIn": true
-      },
-      {
-        "id": "fmw3b99fe112",
-        "type": "desk",
-        "name": "书桌",
-        "cx": 15253,
-        "cy": 15483.087999964053,
-        "w": 1300,
-        "d": 630,
-        "rot": 180,
-        "color": "#e2cfb4"
-      },
-      {
-        "id": "fmw3bjgix116",
-        "type": "plant",
-        "name": "大绿植",
-        "cx": 19973,
-        "cy": 15430,
-        "w": 700,
-        "d": 700,
-        "rot": 0,
-        "color": "#9dbb8c"
       },
       {
         "id": "bed-b-radiator",
@@ -13653,6 +13685,27 @@
         "bareTop": true,
         "hideLabel": true,
         "includesWallCabinets": true
+      },
+      {
+        "id": "bed-c-entry-built-in-wardrobe",
+        "type": "wardrobe",
+        "name": "卧室C进门嵌入式衣柜",
+        "cx": 9793,
+        "cy": 9406.75,
+        "w": 1500,
+        "d": 574.5,
+        "rot": 0,
+        "color": "#efe6d8",
+        "roomId": "BED_C",
+        "builtIn": true,
+        "doorLeafCount": 4,
+        "doorPairCount": 2,
+        "doorStyle": "paired-hinged",
+        "scanHeight": 2500,
+        "scanElevation": 0,
+        "dimensionsMeasured": false,
+        "dimensionReference": "existing-entry-recess",
+        "frontFlush": true
       }
     ],
     "rooms": {

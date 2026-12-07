@@ -18679,6 +18679,20 @@ function upgradeBathroomAWindow52(s,plan,oldRevision=51){
   p.notes.push({zh:'卫生间A窗户在上一版基础上再向右平移100毫米，窗洞两侧墙段和房间边界同步调整；马桶同步右移100毫米并保持与窗户居中，窗宽及前后位置保持。',en:'Shift bathroom A window another 100 mm right from revision 51, updating adjacent wall segments and room boundary vertices. The toilet follows 100 mm right to remain centered. Window width and toilet depth position stay unchanged.'});
   p.revision=52;doc.state.planRevision=52;
 }
+// Revision 53: remove bedroom A desk/balcony plant and fill bedroom C entry recess.
+function upgradeFurniture53(s,plan){
+  const spec=plan.furnitureUpdate53;
+  s.furniture=s.furniture.filter(f=>!spec.removedFurnitureIds.includes(f.id));
+  if(!s.furniture.some(f=>f.id===spec.wardrobe.id))s.furniture.push(copyData(spec.wardrobe));
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan;
+  const left=p.walls[36][2],right=p.walls[38][0],back=p.walls[37][3],front=p.walls[36][3];
+  p.furnitureUpdate53={revision:53,removedFurnitureIds:['fmw3b99fe112','fmw3bjgix116'],wardrobe:{id:'bed-c-entry-built-in-wardrobe',type:'wardrobe',name:'卧室C进门嵌入式衣柜',cx:(left+right)/2,cy:(back+front)/2,w:right-left,d:front-back,rot:0,color:'#efe6d8',roomId:'BED_C',builtIn:true,doorLeafCount:4,doorPairCount:2,doorStyle:'paired-hinged',scanHeight:p.finishedCeilings.BED_C,scanElevation:0,dimensionsMeasured:false,dimensionReference:'existing-entry-recess',frontFlush:true},passageClearWidth:p.walls[40][1]-front};
+  upgradeFurniture53(doc.state,p);upgradeFurniture53(p,p);
+  p.notes.push({zh:'删除卧室A书桌和阳台A绿植。卧室C进门过道北侧现有凹位增加嵌入式衣柜，按现有模型凹位宽1500、深574.5毫米布置，柜面与过道墙面齐平，通行净宽保留900毫米；高度沿用本房间2500毫米吊顶，四扇对开柜门。尺寸依模型凹位与现有吊顶确定，现场定制前待复测。',en:'Remove bedroom A desk and balcony A plant. Add a built-in wardrobe in the north recess of bedroom C entrance passage: 1500 mm wide and 574.5 mm deep from current model geometry, flush with the passage wall and retaining 900 mm clear circulation. Height follows the existing 2500 mm bedroom C ceiling, with four paired hinged leaves. Recess dimensions require site verification before fabrication.'});
+  p.revision=53;doc.state.planRevision=53;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19061,6 +19075,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<50) upgradeDoorRoomDetails(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<51) upgradeCorridorBathroom51(s,activePlan,oldRevision);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<52) upgradeBathroomAWindow52(s,activePlan,oldRevision);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<53) upgradeFurniture53(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
