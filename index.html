@@ -18560,6 +18560,24 @@ function upgradeBathroomCorrections(s,plan){
   p.notes.push({zh:'卫生间修正：A右上柱体改为600×600毫米；A洗手池宽800毫米，仍背靠右墙、下端贴南墙，深度沿用470毫米示意。B洗手池背靠左墙、面向右侧，位于左下角，保留940×480毫米示意尺寸。其他组件、窗户和钻石淋浴房尺寸不变。',en:'Bathroom correction: A column is 600 by 600 mm. Its southeast basin has a confirmed 800 mm width, with the existing illustrative 470 mm depth. B southwest basin backs onto the west wall and faces east, retaining its illustrative 940 by 480 mm footprint. Other fixtures, windows and diamond shower dimensions remain unchanged.'});
   spec.revision=47;p.revision=47;doc.state.planRevision=47;
 }
+// Revision 48: move bathroom A window and its toilet 50 mm left together.
+function upgradeBathroomAWindowToilet(s,plan){
+  const target=plan.bathroomLayoutSpec.fixtures.find(f=>f.id==='fmw39kqai84'),f=s.furniture.find(f=>f.id===target.id);
+  if(f)f.cx=target.cx;else s.furniture.push({color:'#ffffff',...copyData(target)});
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,spec=p.bathroomLayoutSpec,win=p.windows.find(w=>w.id==='W07_BATH_A_NORTH');
+  const previousEnds=[win.a[0],win.b[0]];win.a[0]-=50;win.b[0]-=50;p.walls[24][2]-=50;p.walls[25][0]-=50;
+  p.rooms.find(r=>r.id==='BATH_A').poly=p.rooms.find(r=>r.id==='BATH_A').poly.map(([x,y])=>[y===7224&&previousEnds.includes(x)?x-50:x,y]);
+  spec.window.offset=[0,0];spec.window.lastOffset=[-50,0];
+  spec.fixtures.find(f=>f.id==='fmw39kqai84').cx=(win.a[0]+win.b[0])/2;
+  upgradeBathroomAWindowToilet(doc.state,p);
+  const fixture=p.furniture.find(f=>f.id==='fmw39kqai84');if(fixture)fixture.cx=(win.a[0]+win.b[0])/2;
+  const note=p.notes.find(n=>n.en?.startsWith('Bathroom A northeast column measures'));
+  if(note){note.zh=note.zh.replace('A窗向右平移50毫米','A窗在右移50毫米后再向左平移50毫米、恢复原位');note.en=note.en.replace('A window shifts 50 mm right','A window returns to its original position after shifting 50 mm right and then 50 mm left');}
+  p.notes.push({zh:'卫生间A窗户在上一位置基础上向左平移50毫米，马桶中心同步向左平移50毫米，仍与窗户中心对齐；窗宽、窗台高度以及马桶前后位置不变。',en:'Bathroom A window shifts 50 mm left from revision 47. The toilet center follows 50 mm left and remains centered below the window. Window width, sill height and toilet depth position remain unchanged.'});
+  spec.revision=48;p.revision=48;doc.state.planRevision=48;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -18937,6 +18955,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<45) upgradeRoomAirOutlets(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<46) upgradeBathroomLayout(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<47) upgradeBathroomCorrections(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<48) upgradeBathroomAWindowToilet(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];

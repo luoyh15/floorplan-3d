@@ -216,12 +216,12 @@
       [
         8757,
         6944,
-        10865,
+        10815,
         7224,
         "e"
       ],
       [
-        11369,
+        11319,
         6944,
         12476.5,
         7224,
@@ -696,11 +696,11 @@
       {
         "id": "W07_BATH_A_NORTH",
         "a": [
-          10865,
+          10815,
           7084
         ],
         "b": [
-          11369,
+          11319,
           7084
         ],
         "t": 280,
@@ -1804,19 +1804,19 @@
             7224
           ],
           [
-            10865,
+            10815,
             7224
           ],
           [
-            10865,
+            10815,
             7224
           ],
           [
-            11369,
+            11319,
             7224
           ],
           [
-            11369,
+            11319,
             7224
           ],
           [
@@ -5089,15 +5089,19 @@
         "en": "Dining main light is centered between actual north/south inner faces and between the south-wall ends. Living main 1 shares dining Y and unchanged living main 2 X. Five supply outlet locations are confirmed: dining wall shared with bath A; above living balcony A opening; bedroom A entrance-local soffit front; bedroom B wardrobe rear long wall above the cabinet; bedroom C right ceiling edge from south wall to bath B lower wall, facing the bed. Outlet dimensions/heights are illustrative only: A 1000 mm long, others 1200 mm, 150 mm high, 12 mm projection. Upper edges provisionally 2700 mm except C 2475 mm to clear its 2300 mm curtain socket. A entry soffit provisionally drops 300 mm to 2500 mm while the rest remains 2800 mm. Architecture and other room ceilings stay fixed."
       },
       {
-        "zh": "卫生间整理：A右上柱体为600×600毫米，B左上柱体为左右600、上下1000毫米；A窗向右平移50毫米，马桶靠窗，洗手池在右下。B洗手池在左下，马桶正对窗下，右侧为浴缸；柱体右侧、马桶左侧为钻石型淋浴房，三段玻璃从左向右330／600／570毫米，中段为门，两处内夹角均135°。柱体平面尺寸、窗偏移及淋浴房三段为已确认数据；其余洁具尺寸沿用示意并为适配墙角调整，尚未实测。",
-        "en": "Bathroom A northeast column measures 600 by 600 mm; B northwest column remains 600 mm across and 1000 mm deep. A window shifts 50 mm right, with the toilet by the window and basin southeast. B basin is southwest, toilet centered below the window and bathtub east. Its diamond shower sits beside the column, left of the toilet: 330/600/570 mm glass panels with the 600 mm middle door and two 135-degree interior angles. Other sanitary dimensions remain illustrative."
+        "zh": "卫生间整理：A右上柱体为600×600毫米，B左上柱体为左右600、上下1000毫米；A窗在右移50毫米后再向左平移50毫米、恢复原位，马桶靠窗，洗手池在右下。B洗手池在左下，马桶正对窗下，右侧为浴缸；柱体右侧、马桶左侧为钻石型淋浴房，三段玻璃从左向右330／600／570毫米，中段为门，两处内夹角均135°。柱体平面尺寸、窗偏移及淋浴房三段为已确认数据；其余洁具尺寸沿用示意并为适配墙角调整，尚未实测。",
+        "en": "Bathroom A northeast column measures 600 by 600 mm; B northwest column remains 600 mm across and 1000 mm deep. A window returns to its original position after shifting 50 mm right and then 50 mm left, with the toilet by the window and basin southeast. B basin is southwest, toilet centered below the window and bathtub east. Its diamond shower sits beside the column, left of the toilet: 330/600/570 mm glass panels with the 600 mm middle door and two 135-degree interior angles. Other sanitary dimensions remain illustrative."
       },
       {
         "zh": "卫生间修正：A右上柱体改为600×600毫米；A洗手池宽800毫米，仍背靠右墙、下端贴南墙，深度沿用470毫米示意。B洗手池背靠左墙、面向右侧，位于左下角，保留940×480毫米示意尺寸。其他组件、窗户和钻石淋浴房尺寸不变。",
         "en": "Bathroom correction: A column is 600 by 600 mm. Its southeast basin has a confirmed 800 mm width, with the existing illustrative 470 mm depth. B southwest basin backs onto the west wall and faces east, retaining its illustrative 940 by 480 mm footprint. Other fixtures, windows and diamond shower dimensions remain unchanged."
+      },
+      {
+        "zh": "卫生间A窗户在上一位置基础上向左平移50毫米，马桶中心同步向左平移50毫米，仍与窗户中心对齐；窗宽、窗台高度以及马桶前后位置不变。",
+        "en": "Bathroom A window shifts 50 mm left from revision 47. The toilet center follows 50 mm left and remains centered below the window. Window width, sill height and toilet depth position remain unchanged."
       }
     ],
-    "revision": 47,
+    "revision": 48,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -10414,7 +10418,7 @@
     "sourceBranch": "codex/web-floorplan-measurements",
     "sourceCommit": "61db92b76db112b97e9e0178f870680eafde691e",
     "bathroomLayoutSpec": {
-      "revision": 47,
+      "revision": 48,
       "units": "mm",
       "columns": [
         {
@@ -10455,7 +10459,7 @@
       "window": {
         "id": "W07_BATH_A_NORTH",
         "offset": [
-          50,
+          0,
           0
         ],
         "before": {
@@ -10471,14 +10475,18 @@
           "t": 280,
           "sill": 1.4,
           "head": 2.4
-        }
+        },
+        "lastOffset": [
+          -50,
+          0
+        ]
       },
       "fixtures": [
         {
           "id": "fmw39kqai84",
           "type": "toilet",
           "name": "卫生间A马桶",
-          "cx": 11117,
+          "cx": 11067,
           "cy": 7574,
           "w": 400,
           "d": 700,
@@ -10573,7 +10581,7 @@
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 47,
+    "planRevision": 48,
     "furniture": [
       {
         "id": "fmw3bsyth126",
@@ -10793,7 +10801,7 @@
         "id": "fmw39kqai84",
         "type": "toilet",
         "name": "卫生间A马桶",
-        "cx": 11117,
+        "cx": 11067,
         "cy": 7574,
         "w": 400,
         "d": 700,
