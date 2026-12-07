@@ -216,12 +216,12 @@
       [
         8757,
         6944,
-        10865,
+        10965,
         7224,
         "e"
       ],
       [
-        11369,
+        11469,
         6944,
         12476.5,
         7224,
@@ -710,11 +710,11 @@
       {
         "id": "W07_BATH_A_NORTH",
         "a": [
-          10865,
+          10965,
           7084
         ],
         "b": [
-          11369,
+          11469,
           7084
         ],
         "t": 280,
@@ -1824,19 +1824,19 @@
             7224
           ],
           [
-            10865,
+            10965,
             7224
           ],
           [
-            10865,
+            10965,
             7224
           ],
           [
-            11369,
+            11469,
             7224
           ],
           [
-            11369,
+            11469,
             7224
           ],
           [
@@ -5310,9 +5310,13 @@
       {
         "zh": "删除过道B玄关柜；卫生间A窗户在上一版基础上向右平移50毫米，窗洞两侧墙段及房间边界同步调整，马桶同步右移50毫米并保持居中。窗宽、窗台高度及其余家具保持。",
         "en": "Remove corridor B shoe cabinet. Shift bathroom A window 50 mm right from revision 50, updating both adjacent wall segments and room boundary vertices. Its toilet follows 50 mm right to remain centered. Window width, sill height and other furniture stay unchanged."
+      },
+      {
+        "zh": "卫生间A窗户在上一版基础上再向右平移100毫米，窗洞两侧墙段和房间边界同步调整；马桶同步右移100毫米并保持与窗户居中，窗宽及前后位置保持。",
+        "en": "Shift bathroom A window another 100 mm right from revision 51, updating adjacent wall segments and room boundary vertices. The toilet follows 100 mm right to remain centered. Window width and toilet depth position stay unchanged."
       }
     ],
-    "revision": 51,
+    "revision": 52,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -10655,7 +10659,7 @@
     "sourceBranch": "codex/web-floorplan-measurements",
     "sourceCommit": "61db92b76db112b97e9e0178f870680eafde691e",
     "bathroomLayoutSpec": {
-      "revision": 51,
+      "revision": 52,
       "units": "mm",
       "columns": [
         {
@@ -10696,7 +10700,7 @@
       "window": {
         "id": "W07_BATH_A_NORTH",
         "offset": [
-          50,
+          150,
           0
         ],
         "before": {
@@ -10714,7 +10718,7 @@
           "head": 2.4
         },
         "lastOffset": [
-          50,
+          100,
           0
         ]
       },
@@ -10723,7 +10727,7 @@
           "id": "fmw39kqai84",
           "type": "toilet",
           "name": "卫生间A马桶",
-          "cx": 11117,
+          "cx": 11217,
           "cy": 7574,
           "w": 400,
           "d": 700,
@@ -11094,7 +11098,7 @@
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 51,
+    "planRevision": 52,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -11283,7 +11287,7 @@
         "id": "fmw39kqai84",
         "type": "toilet",
         "name": "卫生间A马桶",
-        "cx": 11117,
+        "cx": 11217,
         "cy": 7574,
         "w": 400,
         "d": 700,

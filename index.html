@@ -18665,6 +18665,20 @@ function upgradeCorridorBathroom51(s,plan,oldRevision=50){
   p.notes.push({zh:'删除过道B玄关柜；卫生间A窗户在上一版基础上向右平移50毫米，窗洞两侧墙段及房间边界同步调整，马桶同步右移50毫米并保持居中。窗宽、窗台高度及其余家具保持。',en:'Remove corridor B shoe cabinet. Shift bathroom A window 50 mm right from revision 50, updating both adjacent wall segments and room boundary vertices. Its toilet follows 50 mm right to remain centered. Window width, sill height and other furniture stay unchanged.'});
   p.revision=51;doc.state.planRevision=51;
 }
+// Revision 52: move bathroom A window and linked toilet another 100 mm right.
+function upgradeBathroomAWindow52(s,plan,oldRevision=51){
+  if(oldRevision>=48){const toilet=s.furniture.find(f=>f.id==='fmw39kqai84');if(toilet)toilet.cx+=100;}
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,spec=p.bathroomLayoutSpec,win=p.windows.find(w=>w.id==='W07_BATH_A_NORTH');
+  const previousEnds=[win.a[0],win.b[0]];win.a[0]+=100;win.b[0]+=100;p.walls[24][2]+=100;p.walls[25][0]+=100;
+  p.rooms.find(r=>r.id==='BATH_A').poly=p.rooms.find(r=>r.id==='BATH_A').poly.map(([x,y])=>[y===7224&&previousEnds.includes(x)?x+100:x,y]);
+  spec.window.offset=[150,0];spec.window.lastOffset=[100,0];spec.revision=52;
+  spec.fixtures.find(f=>f.id==='fmw39kqai84').cx=(win.a[0]+win.b[0])/2;
+  upgradeBathroomAWindow52(doc.state,p);upgradeBathroomAWindow52(p,p);
+  p.notes.push({zh:'卫生间A窗户在上一版基础上再向右平移100毫米，窗洞两侧墙段和房间边界同步调整；马桶同步右移100毫米并保持与窗户居中，窗宽及前后位置保持。',en:'Shift bathroom A window another 100 mm right from revision 51, updating adjacent wall segments and room boundary vertices. The toilet follows 100 mm right to remain centered. Window width and toilet depth position stay unchanged.'});
+  p.revision=52;doc.state.planRevision=52;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19046,6 +19060,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<49) upgradeKitchenLayout(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<50) upgradeDoorRoomDetails(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<51) upgradeCorridorBathroom51(s,activePlan,oldRevision);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<52) upgradeBathroomAWindow52(s,activePlan,oldRevision);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
