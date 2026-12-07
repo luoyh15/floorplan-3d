@@ -1128,7 +1128,7 @@
     ],
     "doors": [
       {
-        "name": "卫C门",
+        "name": "客卫B门",
         "rect": [
           9602,
           1134,
@@ -1147,7 +1147,8 @@
           -1,
           0
         ],
-        "len": 900
+        "len": 900,
+        "referenceName": "卫C门"
       },
       {
         "name": "储藏间门",
@@ -1172,7 +1173,7 @@
         "len": 900
       },
       {
-        "name": "过道C外门",
+        "name": "过道A外门",
         "rect": [
           14595,
           1113,
@@ -1191,10 +1192,11 @@
           0,
           1
         ],
-        "len": 798
+        "len": 798,
+        "referenceName": "过道C外门"
       },
       {
-        "name": "过道C—厨房门",
+        "name": "过道A—厨房门",
         "rect": [
           14595,
           2609,
@@ -1213,7 +1215,8 @@
           0,
           1
         ],
-        "len": 900
+        "len": 900,
+        "referenceName": "过道C—厨房门"
       },
       {
         "name": "厨房—餐厅门",
@@ -1238,7 +1241,7 @@
         "len": 900
       },
       {
-        "name": "卫生间B门",
+        "name": "主卫门",
         "rect": [
           8043,
           9494,
@@ -1257,10 +1260,11 @@
           0,
           -1
         ],
-        "len": 800
+        "len": 800,
+        "referenceName": "卫生间B门"
       },
       {
-        "name": "卫生间A门",
+        "name": "客卫A门",
         "rect": [
           10743,
           9494,
@@ -1279,10 +1283,11 @@
           0,
           -1
         ],
-        "len": 800
+        "len": 800,
+        "referenceName": "卫生间A门"
       },
       {
-        "name": "卧室C门",
+        "name": "主卧门",
         "rect": [
           10543,
           9694,
@@ -1302,10 +1307,11 @@
           0
         ],
         "len": 900,
-        "handingConfirmed": true
+        "handingConfirmed": true,
+        "referenceName": "卧室C门"
       },
       {
-        "name": "卧室B门",
+        "name": "次卧门",
         "rect": [
           10743,
           11694,
@@ -1325,10 +1331,11 @@
           1
         ],
         "len": 900,
-        "handingConfirmed": true
+        "handingConfirmed": true,
+        "referenceName": "卧室B门"
       },
       {
-        "name": "卧室A门",
+        "name": "多功能房门",
         "rect": [
           12303,
           10794,
@@ -1347,7 +1354,8 @@
           1,
           0
         ],
-        "len": 900
+        "len": 900,
+        "referenceName": "卧室A门"
       },
       {
         "name": "入户外门左扇",
@@ -1434,7 +1442,7 @@
         "entry": true
       },
       {
-        "name": "卧室C—三角阳台外门",
+        "name": "主卧—三角阳台外门",
         "rect": [
           5491,
           11224,
@@ -1454,7 +1462,8 @@
           1
         ],
         "len": 700,
-        "openingDirectionMeasured": false
+        "openingDirectionMeasured": false,
+        "referenceName": "卧室C—三角阳台外门"
       },
       {
         "id": "kitchen-balcony-b-door",
@@ -1487,7 +1496,7 @@
     "rooms": [
       {
         "id": "BED_C",
-        "name": "卧室C",
+        "name": "主卧",
         "poly": [
           [
             1591,
@@ -1614,7 +1623,7 @@
       },
       {
         "id": "BED_B",
-        "name": "卧室B",
+        "name": "次卧",
         "poly": [
           [
             7043,
@@ -1673,7 +1682,7 @@
       },
       {
         "id": "BED_A",
-        "name": "卧室A",
+        "name": "多功能房",
         "poly": [
           [
             12503,
@@ -1776,7 +1785,7 @@
       },
       {
         "id": "BATH_B",
-        "name": "卫生间B",
+        "name": "主卫",
         "poly": [
           [
             7315,
@@ -1843,7 +1852,7 @@
       },
       {
         "id": "BATH_A",
-        "name": "卫生间A",
+        "name": "客卫A",
         "poly": [
           [
             9823,
@@ -2012,12 +2021,36 @@
             5888.5
           ],
           [
-            17971,
-            5954.722842355459
+            18407.71508503443,
+            6126.868760394063
           ],
           [
-            17971,
-            7833
+            18407.71508503443,
+            5976.868760394063
+          ],
+          [
+            18822.70372005282,
+            6077.434325104715
+          ],
+          [
+            18847.33806557216,
+            5943.175623260723
+          ],
+          [
+            20027.63434551934,
+            6159.741298156008
+          ],
+          [
+            20003,
+            6294
+          ],
+          [
+            20003,
+            6994
+          ],
+          [
+            20323,
+            6994
           ],
           [
             20323,
@@ -2293,7 +2326,7 @@
       },
       {
         "id": "PASS_C",
-        "name": "过道C",
+        "name": "过道A",
         "poly": [
           [
             14616,
@@ -2352,61 +2385,6 @@
         "at": [
           15040,
           2100
-        ]
-      },
-      {
-        "id": "ENTRY",
-        "name": "过道A / 入户",
-        "poly": [
-          [
-            17971,
-            5954.722842355459
-          ],
-          [
-            18407.71508503443,
-            6126.868760394063
-          ],
-          [
-            18407.71508503443,
-            5976.868760394063
-          ],
-          [
-            18822.70372005282,
-            6077.434325104715
-          ],
-          [
-            18847.33806557216,
-            5943.175623260723
-          ],
-          [
-            20027.63434551934,
-            6159.741298156008
-          ],
-          [
-            20003,
-            6294
-          ],
-          [
-            20003,
-            6994
-          ],
-          [
-            20323,
-            6994
-          ],
-          [
-            20323,
-            7833
-          ],
-          [
-            17971,
-            7833
-          ]
-        ],
-        "mat": "wood",
-        "at": [
-          19000,
-          7350
         ]
       },
       {
@@ -2486,7 +2464,7 @@
       },
       {
         "id": "WC_C",
-        "name": "卫C",
+        "name": "客卫B",
         "poly": [
           [
             8505,
@@ -3333,7 +3311,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-data",
         "type": "bedData",
-        "name": "靠卧室B墙面有线网口",
+        "name": "靠次卧墙面有线网口",
         "cx": 6785,
         "cy": 10737,
         "moduleKind": "ethernet-rj45"
@@ -3352,7 +3330,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-1",
         "type": "bedSocket",
-        "name": "靠卧室B墙面五孔插座1",
+        "name": "靠次卧墙面五孔插座1",
         "cx": 6785,
         "cy": 10823,
         "supply": "always-on",
@@ -3373,7 +3351,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-2",
         "type": "bedSocket",
-        "name": "靠卧室B墙面五孔插座2",
+        "name": "靠次卧墙面五孔插座2",
         "cx": 6785,
         "cy": 10909,
         "supply": "always-on",
@@ -3942,7 +3920,7 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "switchStates": [
           true
         ]
@@ -3963,7 +3941,7 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "switchStates": [
           true,
           true
@@ -3985,7 +3963,7 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "switchStates": [
           true,
           true
@@ -4579,7 +4557,7 @@
         "scanHeight": 86,
         "scanElevation": 284,
         "electricalPoint": true,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "heightReference": "top",
         "requestedMountHeight": 370,
         "requestedCenterHeight": 327,
@@ -4600,7 +4578,7 @@
         "scanHeight": 86,
         "scanElevation": 1214,
         "electricalPoint": true,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
@@ -5054,6 +5032,22 @@
         "rot": 180,
         "roomId": "BAL_B",
         "footprintMeasured": true
+      },
+      {
+        "id": "balcony-b-water-heater",
+        "type": "waterheater",
+        "name": "热水器",
+        "cx": 12078,
+        "cy": 5594.5,
+        "w": 800,
+        "d": 450,
+        "rot": 90,
+        "color": "#f4f4f2",
+        "roomId": "BAL_B",
+        "wallId": "w21",
+        "wallMounted": true,
+        "dimensionsMeasured": false,
+        "positionMeasured": false
       }
     ],
     "unverified": false,
@@ -5343,9 +5337,21 @@
       {
         "zh": "组件名称统一精简：普通家具使用床、衣柜、床头柜、洗手池、马桶等通用名称，去掉房间前缀、重复描述和名称中的尺寸。开关插座等保留必要的用途、位置与编号。组件ID、尺寸、位置、房间关联、门窗和控制关系保持；本次未移动卫生间A窗户。",
         "en": "Use concise component names such as bed, wardrobe, nightstand, basin and toilet, removing room prefixes, redundant descriptions and size text. Electrical points retain useful purpose, position and numbering. IDs, dimensions, positions, room associations, openings and controls remain unchanged; bathroom A window is not moved."
+      },
+      {
+        "zh": "原过道A／入户区域并入客厅，合并地面轮廓和使用面积；原过道C改名为过道A，对应门名同步更新。房间内部ID保留，入户电气点位归入客厅，灯具回路及开关关系保持。墙体、门窗和原有家具位置不变。",
+        "en": "Merge the entrance floor and its area into the living room. Rename passage C to passage A and update its door names. Retain stable room IDs and lighting circuits; associate entrance electrical fixtures with the living room. Walls, openings and existing furniture stay fixed."
+      },
+      {
+        "zh": "阳台B右侧靠厨房共用墙、两段窗洞之间新增壁挂热水器，朝向阳台；沿用通用热水器示意模板，平面宽800、进深450毫米，罐体中心高度约1950毫米，型号、尺寸及安装高度尚未实测。",
+        "en": "Add a wall-mounted water heater facing balcony B on the east shared wall, between the window openings. Use the existing illustrative water-heater template with an 800 by 450 mm footprint and tank center at about 1950 mm; model, dimensions and mounting height are unmeasured."
+      },
+      {
+        "zh": "卧室C、B、A分别改名为主卧、次卧、多功能房；卫生间B、A、C分别改名为主卫、客卫A、客卫B。对应门名和点位中的房间称谓同步更新，内部ID和控制关系保持。隐藏两根卫生间柱体表面的尺寸文字，柱体本身及已确认尺寸保持不变。",
+        "en": "Rename bedrooms C/B/A to primary bedroom, secondary bedroom and multipurpose room, and bathrooms B/A/C to primary bathroom, guest bathroom A and guest bathroom B. Update related door and fixture labels while retaining stable IDs and controls. Remove the two bathroom-column dimension labels without changing column geometry."
       }
     ],
-    "revision": 57,
+    "revision": 59,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -5709,7 +5715,7 @@
           10690,
           10594
         ],
-        "label": "通卧室C净宽 900",
+        "label": "通主卧净宽 900",
         "labelAt": [
           10770,
           10144
@@ -6410,7 +6416,7 @@
           16103,
           10414
         ],
-        "label": "餐厅卧室A墙长 3600",
+        "label": "餐厅多功能房墙长 3600",
         "labelAt": [
           14303,
           10334
@@ -6758,28 +6764,6 @@
         "labelRotation": 0,
         "dashed": true,
         "fontSize": 60
-      },
-      {
-        "id": "bath-a-column-label",
-        "type": "text",
-        "at": [
-          12003,
-          7524
-        ],
-        "label": "柱 600×600",
-        "fontSize": 58,
-        "color": "#ffffff"
-      },
-      {
-        "id": "bath-b-column-label",
-        "type": "text",
-        "at": [
-          7015,
-          7724
-        ],
-        "label": "柱 600×1000",
-        "fontSize": 58,
-        "color": "#ffffff"
       },
       {
         "id": "pass-c-shaft-upper-label",
@@ -10542,8 +10526,7 @@
         "LIVING",
         "DINING",
         "KITCHEN",
-        "BAL_A",
-        "ENTRY"
+        "BAL_A"
       ],
       "masterScope": "all-lights-only",
       "socketsRemainPowered": true,
@@ -11700,11 +11683,217 @@
           "name": "衣柜"
         }
       ]
+    },
+    "balconyWaterHeaterSpec": {
+      "id": "balcony-b-water-heater",
+      "type": "waterheater",
+      "name": "热水器",
+      "cx": 12078,
+      "cy": 5594.5,
+      "w": 800,
+      "d": 450,
+      "rot": 90,
+      "color": "#f4f4f2",
+      "roomId": "BAL_B",
+      "wallId": "w21",
+      "wallMounted": true,
+      "dimensionsMeasured": false,
+      "positionMeasured": false
+    },
+    "entryLivingMergeSpec": {
+      "revision": 58,
+      "livingBefore": [
+        [
+          16506,
+          5894
+        ],
+        [
+          16653,
+          5894
+        ],
+        [
+          16653,
+          5888.5
+        ],
+        [
+          17803,
+          5888.5
+        ],
+        [
+          17971,
+          5954.722842355459
+        ],
+        [
+          17971,
+          7833
+        ],
+        [
+          20323,
+          7833
+        ],
+        [
+          20323,
+          13194
+        ],
+        [
+          20003,
+          13194
+        ],
+        [
+          20003,
+          14594
+        ],
+        [
+          16103,
+          14594
+        ],
+        [
+          16103,
+          14479
+        ],
+        [
+          16103,
+          10594
+        ],
+        [
+          16579.5,
+          10594
+        ],
+        [
+          16506,
+          7770
+        ]
+      ],
+      "entryBefore": [
+        [
+          17971,
+          5954.722842355459
+        ],
+        [
+          18407.71508503443,
+          6126.868760394063
+        ],
+        [
+          18407.71508503443,
+          5976.868760394063
+        ],
+        [
+          18822.70372005282,
+          6077.434325104715
+        ],
+        [
+          18847.33806557216,
+          5943.175623260723
+        ],
+        [
+          20027.63434551934,
+          6159.741298156008
+        ],
+        [
+          20003,
+          6294
+        ],
+        [
+          20003,
+          6994
+        ],
+        [
+          20323,
+          6994
+        ],
+        [
+          20323,
+          7833
+        ],
+        [
+          17971,
+          7833
+        ]
+      ],
+      "renamedRoomId": "PASS_C"
+    },
+    "roomNamingSpec": {
+      "revision": 59,
+      "renames": [
+        {
+          "id": "BED_C",
+          "before": [
+            "卧室C"
+          ],
+          "name": "主卧"
+        },
+        {
+          "id": "BED_B",
+          "before": [
+            "卧室B"
+          ],
+          "name": "次卧"
+        },
+        {
+          "id": "BED_A",
+          "before": [
+            "卧室A"
+          ],
+          "name": "多功能房"
+        },
+        {
+          "id": "BATH_B",
+          "before": [
+            "卫生间B"
+          ],
+          "name": "主卫"
+        },
+        {
+          "id": "BATH_A",
+          "before": [
+            "卫生间A"
+          ],
+          "name": "客卫A"
+        },
+        {
+          "id": "WC_C",
+          "before": [
+            "卫生间C",
+            "卫C"
+          ],
+          "name": "客卫B"
+        }
+      ],
+      "textReplacements": [
+        [
+          "卫生间B",
+          "主卫"
+        ],
+        [
+          "卫生间A",
+          "客卫A"
+        ],
+        [
+          "卫生间C",
+          "客卫B"
+        ],
+        [
+          "卧室C",
+          "主卧"
+        ],
+        [
+          "卧室B",
+          "次卧"
+        ],
+        [
+          "卧室A",
+          "多功能房"
+        ],
+        [
+          "卫C",
+          "客卫B"
+        ]
+      ]
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 57,
+    "planRevision": 59,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -12636,7 +12825,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-data",
         "type": "bedData",
-        "name": "靠卧室B墙面有线网口",
+        "name": "靠次卧墙面有线网口",
         "cx": 6785,
         "cy": 10737,
         "moduleKind": "ethernet-rj45"
@@ -12655,7 +12844,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-1",
         "type": "bedSocket",
-        "name": "靠卧室B墙面五孔插座1",
+        "name": "靠次卧墙面五孔插座1",
         "cx": 6785,
         "cy": 10823,
         "supply": "always-on",
@@ -12676,7 +12865,7 @@
         "requestedCenterHeight": 327,
         "id": "bed-c-innerwall-socket-2",
         "type": "bedSocket",
-        "name": "靠卧室B墙面五孔插座2",
+        "name": "靠次卧墙面五孔插座2",
         "cx": 6785,
         "cy": 10909,
         "supply": "always-on",
@@ -13245,7 +13434,7 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "switchStates": [
           true
         ]
@@ -13266,7 +13455,7 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "switchStates": [
           true,
           true
@@ -13288,7 +13477,7 @@
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "switchStates": [
           true,
           true
@@ -13882,7 +14071,7 @@
         "scanHeight": 86,
         "scanElevation": 284,
         "electricalPoint": true,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "heightReference": "top",
         "requestedMountHeight": 370,
         "requestedCenterHeight": 327,
@@ -13903,7 +14092,7 @@
         "scanHeight": 86,
         "scanElevation": 1214,
         "electricalPoint": true,
-        "electricalRoom": "ENTRY",
+        "electricalRoom": "LIVING",
         "heightReference": "top",
         "requestedMountHeight": 1300,
         "requestedCenterHeight": 1257,
@@ -14264,27 +14453,43 @@
         "dimensionsMeasured": false,
         "dimensionReference": "existing-entry-recess",
         "frontFlush": true
+      },
+      {
+        "id": "balcony-b-water-heater",
+        "type": "waterheater",
+        "name": "热水器",
+        "cx": 12078,
+        "cy": 5594.5,
+        "w": 800,
+        "d": 450,
+        "rot": 90,
+        "color": "#f4f4f2",
+        "roomId": "BAL_B",
+        "wallId": "w21",
+        "wallMounted": true,
+        "dimensionsMeasured": false,
+        "positionMeasured": false
       }
     ],
     "rooms": {
       "BED_C": {
-        "name": "卧室C",
+        "name": "主卧",
         "mat": "wood"
       },
       "BED_B": {
-        "name": "卧室B",
+        "name": "次卧",
         "mat": "wood"
       },
       "BED_A": {
-        "name": "卧室A",
+        "name": "多功能房",
         "mat": "wood"
       },
       "BATH_B": {
-        "name": "卫生间B",
+        "name": "主卫",
         "mat": "tile800x400"
       },
       "BATH_A": {
-        "name": "卫生间A",
+        "name": "客卫A",
         "mat": "tile800x400"
       },
       "PASS_B": {
@@ -14308,19 +14513,15 @@
         "mat": "tile800x400"
       },
       "PASS_C": {
-        "name": "过道C",
+        "name": "过道A",
         "mat": "tile600"
-      },
-      "ENTRY": {
-        "name": "过道A / 入户",
-        "mat": "tile800"
       },
       "STORE": {
         "name": "储藏间",
         "mat": "tile800x400"
       },
       "WC_C": {
-        "name": "卫C",
+        "name": "客卫B",
         "mat": "tile800x400"
       },
       "BAL_A": {

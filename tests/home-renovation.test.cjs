@@ -42,7 +42,7 @@ test('renovation is an additional named layout and preserves the complete branch
   await run("switchPlan('home-renovation')");
   const actual=read(run,'exportPlanDocument()');
   for(const key of Object.keys(renovation.state))assert.deepEqual(actual.state[key],renovation.state[key],key);
-  assert.equal(actual.state.furniture.length,133);
+  assert.equal(actual.state.furniture.length,134);
   assert.equal(actual.plan.sourceCommit,'61db92b76db112b97e9e0178f870680eafde691e');
   assert.ok(actual.plan.airOutletSpec);
   assert.ok(actual.plan.socialElectrical);

@@ -477,6 +477,7 @@ const s2t = s => S2T_PHRASES.reduce((a, [f, t]) => a.replaceAll(f, t), s).replac
 const tr = (zh, en) => LANG === 'en' ? en : LANG === 'zht' ? s2t(zh) : zh;
 // 内置的房间 / 材料 / 家具名称存的是中文；英文界面下显示译名，用户自己改过的名称原样显示
 const NAMES_EN = {
+  '主卧':'Primary Bedroom', '次卧':'Secondary Bedroom', '多功能房':'Multipurpose Room', '主卫':'Primary Bathroom', '客卫A':'Guest Bathroom A', '客卫B':'Guest Bathroom B', '热水器':'Water Heater',
   '主卧室':'Master Bedroom', '主卫浴':'Master Bath', '小孩房':"Kids' Room", '客卫浴':'Guest Bath', '洗衣阳台':'Laundry Balcony',
   '子女房':"Children's Room", '厨房':'Kitchen', '餐厅':'Dining', '过道':'Hallway', '客厅':'Living Room', '休闲阳台':'Leisure Balcony',
   '保姆房':'Staff Room', '保姆房卫浴':'Staff Bathroom', '南卧室':'South Bedroom', '弧窗卧室':'Curved-window Bedroom', '景观阳台':'Scenic Balcony', '主卧阳台':'Bedroom Balcony',
@@ -11395,7 +11396,7 @@ function upgradeMeasuredBedroomBState(s){
     if(x===10689 && y===10500) return [[10795,10794],[10689,10794],[10689,10500]];
     return [[(x===10689 && y===11802) || (x===11445 && (y===11718 || y===11802)) ? x+106 : x,y]];
   });
-  const door=plan.doors.find(d=>d.name==='卧室B门');
+  const door=findPlanDoor(plan,'卧室B门');
   door.h[0]+=106;door.rect[0]+=106;door.rect[2]+=106;
   const window=plan.windows.find(w=>w.id==='W11_BED_B_SOUTH');
   window.a=[7274,14170];window.b=[11466,14170];
@@ -11755,13 +11756,13 @@ function measuredCorridorBDimensions(plan){
   plan.walls[44]=[right,10522,12390,10773,'n'];
   plan.walls[45]=[12243,11571,12390,14296,'n',[[right,11571],[12390,11571],[12390,14296],[12243,14296],[12243,bedroomEnd],[right,bedroomEnd]]];
   plan.walls[47][0]=right+21;plan.walls[47][1]=10522;
-  const bedroomDoor=plan.doors.find(d=>d.name==='卧室B门');
+  const bedroomDoor=findPlanDoor(plan,'卧室B门');
   bedroomDoor.rect=[left,bottom,left+bedroomDoor.len,bedroomEnd];bedroomDoor.h=[left,(bottom+bedroomEnd)/2];
-  const bedroomCDoor=plan.doors.find(d=>d.name==='卧室C门');
+  const bedroomCDoor=findPlanDoor(plan,'卧室C门');
   bedroomCDoor.rect[1]=corridorStart-bedroomCDoor.len;bedroomCDoor.rect[3]=corridorStart;bedroomCDoor.h[1]=corridorStart;
-  const bathroomDoor=plan.doors.find(d=>d.name==='卫生间A门');bathroomDoor.rect[3]=top;bathroomDoor.h[1]=(bathroomDoor.rect[1]+top)/2;
+  const bathroomDoor=findPlanDoor(plan,'卫生间A门');bathroomDoor.rect[3]=top;bathroomDoor.h[1]=(bathroomDoor.rect[1]+top)/2;
   const diningDoor=diningPassageOpening(plan);diningDoor.rect=[right,top+21,12390,top+21+diningDoor.len];diningDoor.h=[(right+12390)/2,top+21];
-  const bedroomADoor=plan.doors.find(d=>d.name==='卧室A门');bedroomADoor.rect[0]=right;bedroomADoor.h[0]=(right+12390)/2;
+  const bedroomADoor=findPlanDoor(plan,'卧室A门');bedroomADoor.rect[0]=right;bedroomADoor.h[0]=(right+12390)/2;
   const room=id=>plan.rooms.find(r=>r.id===id);
   room('PASS_B').poly=[[10668,bathroomDoor.h[1]],[11487,bathroomDoor.h[1]],[11487,top],[right,top],[right,diningDoor.rect[1]],[diningDoor.h[0],diningDoor.rect[1]],[diningDoor.h[0],diningDoor.rect[3]],[right,diningDoor.rect[3]],[right,10773],[bedroomADoor.h[0],10773],[bedroomADoor.h[0],11571],[right,11571],[right,bottom],[left+756,bottom],[left+756,bedroomDoor.h[1]],[left,bedroomDoor.h[1]],[left,corridorStart],[10542,corridorStart],[10542,bedroomCDoor.rect[1]],[10668,bedroomCDoor.rect[1]]];
   room('PASS_B').at=[(left+right)/2,10100];
@@ -11821,7 +11822,7 @@ function upgradeBedroomAWardrobeDepthState(s,plan){
 }
 function measuredBedroomADimensions(plan,furniture){
   if(!plan.bedroomASpec) return [];
-  const spec=plan.bedroomASpec,door=plan.doors.find(d=>d.name==='卧室A门'),left=door.rect[2],post=plan.walls[48],pillar=plan.walls[50],pillarEnd=plan.walls[52][3],right=plan.walls[49][0],wardrobe=furniture.find(f=>f.id==='fmw3b6z61111');
+  const spec=plan.bedroomASpec,door=findPlanDoor(plan,'卧室A门'),left=door.rect[2],post=plan.walls[48],pillar=plan.walls[50],pillarEnd=plan.walls[52][3],right=plan.walls[49][0],wardrobe=furniture.find(f=>f.id==='fmw3b6z61111');
   const dim=(id,a,b,label,labelAt)=>({id,type:'dimension',a,b,label:label+Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])),labelAt,labelRotation:a[0]===b[0]?-90:0,dashed:a[0]===b[0],fontSize:70});
   const dimensions=[
     dim('bed-a-entry-width',[left,10900],[post[0],10900],'入口长 ',[(left+post[0])/2,10815]),
@@ -11837,7 +11838,7 @@ function measuredBedroomADimensions(plan,furniture){
   return dimensions;
 }
 {
-  const doc=RENOVATION_DOCUMENT,plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),door=plan.doors.find(d=>d.name==='卧室A门');
+  const doc=RENOVATION_DOCUMENT,plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),door=findPlanDoor(plan,'卧室A门');
   const wardrobe=doc.state.furniture.find(f=>f.id==='fmw3b6z61111');
   const left=door.rect[0]+170,right=left+2770+630,entryTop=10668,entryRight=left+1200,entryBottom=entryTop+600;
   const closetFront=entryBottom;
@@ -11888,7 +11889,7 @@ function standardInteriorPartitions(plan){
   plan.walls.forEach((w,i)=>{if(w[4]!=='n' || skip.has(i))return;const axis=vertical(i),j=axis==='vertical'?0:1,mid=(w[j]+w[j+2])/2;w[j]=mid-100;w[j+2]=mid+100;changed.push(i);});
   const names=['卫C门','储藏间门','过道C—厨房门','厨房—餐厅门','卫生间B门'];
   for(const name of names){
-    const d=plan.doors.find(d=>d.name===name),before=old.doors.find(d=>d.name===name),horizontal=Math.abs(d.c[0])>.5;
+    const d=findPlanDoor(plan,name),before=findPlanDoor(old,name),horizontal=Math.abs(d.c[0])>.5;
     const along=horizontal?0:1,normal=1-along,anchorAtMax=Math.abs(before.h[along]-before.rect[along+2])<.01;
     let anchor=before.h[along];
     for(const i of changed){const a=old.walls[i],b=plan.walls[i],j=vertical(i)==='vertical'?0:1;if(j!==along)continue;for(const side of [0,2])if(Math.abs(anchor-a[j+side])<.01 && before.h[normal]>=a[normal]-.01 && before.h[normal]<=a[normal+2]+.01)anchor=b[j+side];}
@@ -11903,7 +11904,7 @@ function standardInteriorPartitions(plan){
       if(Math.abs(a[along]-before.rect[along+2])<.01){b[along]=d.rect[along+2];if(b[5])b[5]=b[5].map(p=>p.map((v,k)=>k===along && Math.abs(v-before.rect[along+2])<.01?d.rect[along+2]:v));}
     }
   }
-  const bathB=plan.doors.find(d=>d.name==='卫生间B门');plan.walls[36][1]=plan.walls[37][1];plan.walls[36][3]=bathB.rect[3];
+  const bathB=findPlanDoor(plan,'卫生间B门');plan.walls[36][1]=plan.walls[37][1];plan.walls[36][3]=bathB.rect[3];
   const genericDoors=old.doors.filter(d=>names.includes(d.name));
   for(const room of plan.rooms)room.poly=room.poly.map(p=>{
     const q=[...p];for(const axis of [0,1]){
@@ -11911,7 +11912,7 @@ function standardInteriorPartitions(plan){
       if(candidates.length)q[axis]=candidates.sort((a,b)=>Math.abs(a-p[axis])-Math.abs(b-p[axis]))[0];
     }
     for(const i of changed){const a=old.walls[i],b=plan.walls[i],j=vertical(i)==='vertical'?0:1,k=1-j;if(p[j]<a[j]-.01 || p[j]>a[j+2]+.01)continue;for(const side of [0,2])if(Math.abs(p[k]-a[k+side])<.01)q[k]=b[k+side];}
-    for(const a of genericDoors){const b=plan.doors.find(d=>d.name===a.name),horizontal=Math.abs(a.c[0])>.5,j=horizontal?0:1,k=1-j;
+    for(const a of genericDoors){const b=findPlanDoor(plan,a.name),horizontal=Math.abs(a.c[0])>.5,j=horizontal?0:1,k=1-j;
       if(![a.rect[j],a.rect[j+2]].some(v=>Math.abs(p[j]-v)<.01))continue;
       if(p[k]<a.rect[k]-.01 || p[k]>a.rect[k+2]+.01)continue;
       q[j]=Math.abs(p[j]-a.rect[j])<.01?b.rect[j]:b.rect[j+2];if(Math.abs(p[k]-a.h[k])<.01)q[k]=b.h[k];else if(Math.abs(p[k]-a.rect[k])<.01)q[k]=b.rect[k];else if(Math.abs(p[k]-a.rect[k+2])<.01)q[k]=b.rect[k+2];
@@ -11936,7 +11937,7 @@ function rebuildStandardCorridorB(doc,old){
   plan.walls[45]=[right,11694,aLeft,14296,'n',[[right,11694],[aLeft,11694],[aLeft,14296],[right,14296]]];
   // 竖向隔墙在过道转角处以同为200毫米的墙段衔接门洞。
   const spine=plan.walls[22],sx=spine[0],ex=spine[2];plan.walls[22]=[sx,spine[1],aLeft,9694,'n',[[sx,spine[1]],[ex,spine[1]],[ex,9494],[aLeft,9494],[aLeft,9694],[right,9694],[right,9694],[sx,9694]]];
-  const d=name=>plan.doors.find(d=>d.name===name);
+  const d=name=>findPlanDoor(plan,name);
   Object.assign(d('卧室C门'),{rect:[10437,cTop,10637,corridorStart],h:[10537,corridorStart],len:900});
   Object.assign(d('卫生间A门'),{rect:[10637,9494,11537,9694],h:[10637,9594],len:900});
   Object.assign(d('过道B—餐厅门'),{rect:[right,9694,aLeft,10594],h:[right+100,9694],len:900});
@@ -11960,7 +11961,7 @@ function rebuildStandardCorridorB(doc,old){
 function standardizeDiningFloor(plan){
   const r=plan.rooms.find(r=>r.id==='DINING'),right=plan.corridorBSpec.right,aLeft=right+200,spineOuter=plan.walls[22][2],outerAbove=plan.walls[22][5]?.[1][0] ?? plan.walls[22][2],north=plan.walls[47][1],aOuter=plan.walls[49][2];
   // 保留餐厅东侧轮廓，只把与过道、卧室A相接的边界接到新门洞。
-  const pts=r.poly,opening=plan.doors.find(d=>d.name==='厨房—餐厅门');
+  const pts=r.poly,opening=findPlanDoor(plan,'厨房—餐厅门');
   r.poly=[[outerAbove,plan.walls[18][3]],[opening.rect[0],plan.walls[18][3]],[opening.rect[0],opening.h[1]],[opening.rect[2],opening.h[1]],[opening.rect[2],plan.walls[19][3]],[16506,plan.walls[19][3]],[16506,7770],[16579.5,7770],[16579.5,north],[aOuter,north],[aLeft,north],[aLeft,10594],[right+100,10594],[right+100,9694],[aLeft,9694],[aLeft,9494],[outerAbove,9494],[outerAbove,6363],[12369,6363],[12369,5796],[outerAbove,5796]];
 }
 function migrateBedroomBAnchoredAlignment(s,plan){
@@ -11976,7 +11977,7 @@ function migrateUnifiedInteriorState(s,plan){
 }
 
 function rebuildStandardBedroomA(doc,old){
-  const plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),door=plan.doors.find(d=>d.name==='卧室A门');
+  const plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),door=findPlanDoor(plan,'卧室A门');
   const wardrobe=doc.state.furniture.find(f=>f.id==='fmw3b6z61111');
   const left=door.rect[0]+200,right=left+2770+630,entryTop=plan.walls[40][3],entryRight=left+1200,entryBottom=entryTop+600;
   const closetFront=entryBottom;
@@ -12043,8 +12044,8 @@ function rebuildStandardBedroomA(doc,old){
 // 经用户确认：卧室B固定，卧室C门洞及相连墙组向右对齐。
 {
   const doc=RENOVATION_DOCUMENT,plan=doc.plan;
-  const door=plan.doors.find(d=>d.name==='卧室C门');
-  const bathDoor=plan.doors.find(d=>d.name==='卫生间A门');
+  const door=findPlanDoor(plan,'卧室C门');
+  const bathDoor=findPlanDoor(plan,'卫生间A门');
   const left=plan.corridorBSpec.left,thickness=plan.interiorStandards.wallThickness;
   const shift=left-door.rect[2],oldInner=door.rect[0],oldCenter=door.h[0],oldOuter=door.rect[2];
   // 同一条墙线上的门洞、墙体及相邻地面一起更新；卧室B内墙面不动。
@@ -12120,10 +12121,10 @@ function measuredBedroomCDimensions(plan,furniture){
   for(const [id,y1,y2,label] of [['west-upper',top,bayTop,'上段直墙 '],['bay-opening',bayTop,bayBottom,'窗洞上下跨度 '],['west-lower',bayBottom,bottom,'下段直墙 ']])result.push(dim(id,[left+110,y1],[left+110,y2],label,[left+190,(y1+y2)/2]));
 
   if(plan.bedroomCSouthSpec){
-    const southSpec=plan.bedroomCSouthSpec,window=plan.windows.find(w=>w.id===southSpec.windowId),door=plan.doors.find(d=>d.name===southSpec.doorName);
+    const southSpec=plan.bedroomCSouthSpec,window=plan.windows.find(w=>w.id===southSpec.windowId),door=findPlanDoor(plan,southSpec.doorName);
     const edges=[left,window.a[0],window.b[0],door.rect[2],right],names=['左墙 ','窗宽 ','阳台门宽 ','右墙 '];
     for(let i=1;i<edges.length;i++)result.push(dim('south-segment-'+i,[edges[i-1],bottom-60],[edges[i],bottom-60],names[i-1],[(edges[i-1]+edges[i])/2,bottom-140]));
-    const cDoor=plan.doors.find(d=>d.name==='卧室C门'),bath=plan.doors.find(d=>d.name==='卫生间B门');
+    const cDoor=findPlanDoor(plan,'卧室C门'),bath=findPlanDoor(plan,'卫生间B门');
     result.push(dim('opening-gap',[bath.rect[2],10050],[cDoor.rect[0],10050],'两门净距 ',[(bath.rect[2]+cDoor.rect[0])/2,9970]));
     const cabinet=furniture.find(f=>f.id===southSpec.cabinet.id);
     if(cabinet)result.push(dim('passage-cabinet-length',[cabinet.cx-cabinet.w/2,cabinet.cy+150],[cabinet.cx+cabinet.w/2,cabinet.cy+150],'柜长 ',[cabinet.cx,cabinet.cy+70]));
@@ -12175,7 +12176,7 @@ function migrateBedroomCAlignedState(state,plan){
   moveWall(34,0,north);moveWall(35,0,wetSouth);
   plan.walls[36][1]+=north;plan.walls[36][3]+=wetSouth;
   moveWall(37,0,north);plan.walls[38][1]+=north;
-  const bathDoor=plan.doors.find(d=>d.name==='卫生间B门');bathDoor.rect[1]+=wetSouth;bathDoor.rect[3]+=wetSouth;bathDoor.h[1]+=wetSouth;
+  const bathDoor=findPlanDoor(plan,'卫生间B门');bathDoor.rect[1]+=wetSouth;bathDoor.rect[3]+=wetSouth;bathDoor.h[1]+=wetSouth;
   for(const w of plan.windows){
     if(['W06_BATH_B_NORTH','W07_BATH_A_NORTH'].includes(w.id)){w.a[1]+=north;w.b[1]+=north;}
     if(w.id==='W03_BALCONY_B_WEST')w.b[1]+=north;
@@ -12240,7 +12241,7 @@ function migrateBedroomCSouthState(state,plan){
 {
   const doc=RENOVATION_DOCUMENT,plan=doc.plan,spec=plan.bedroomCSpec;
   // 门洞边到门洞边1700毫米，经确认只移动卫生间B门口墙组。
-  const door=plan.doors.find(d=>d.name==='卧室C门'),bath=plan.doors.find(d=>d.name==='卫生间B门');
+  const door=findPlanDoor(plan,'卧室C门'),bath=findPlanDoor(plan,'卫生间B门');
   const oldBathRight=bath.rect[2],shift=door.rect[0]-oldBathRight-1700;
   const oldJamb=plan.walls[36][2];
   bath.rect[0]+=shift;bath.rect[2]+=shift;bath.h[0]+=shift;
@@ -12310,7 +12311,7 @@ function migrateBedroomCSouthState(state,plan){
 
 function measuredDiningDimensions(plan){
   if(!plan.diningSpec)return [];
-  const kitchen=plan.doors.find(d=>d.name==='厨房—餐厅门'),passage=diningPassageOpening(plan);
+  const kitchen=findPlanDoor(plan,'厨房—餐厅门'),passage=diningPassageOpening(plan);
   const left=passage.rect[2],north=plan.walls[18][3],south=plan.walls[47][1],corner=plan.walls[56][5][0];
   const dim=(id,a,b,label,labelAt)=>({id:'dining-'+id,type:'dimension',a,b,label:label+Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])),labelAt,labelRotation:a[0]===b[0]?-90:0,dashed:a[0]===b[0],fontSize:68});
   const y=north+240,edges=[left,kitchen.rect[0],kitchen.rect[2],corner[0]],names=['厨房左墙 ','厨房门宽 ','门右至转角 '];
@@ -12326,7 +12327,7 @@ function migrateMeasuredDiningState(state,plan){
 }
 {
   const doc=RENOVATION_DOCUMENT,plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id);
-  const kitchen=plan.doors.find(d=>d.name==='厨房—餐厅门'),passage=diningPassageOpening(plan);
+  const kitchen=findPlanDoor(plan,'厨房—餐厅门'),passage=diningPassageOpening(plan);
   const oldNorth=plan.walls[18][3],oldKitchenLeft=kitchen.rect[0],oldKitchenRight=kitchen.rect[2],oldTurn=plan.walls[56][5][0];
   const north=plan.walls[39][3]-3800,dy=north-oldNorth,doorDx=passage.rect[2]+2300-oldKitchenLeft;
   const dx=oldKitchenRight+doorDx+2100-oldTurn[0],oldW55Right=plan.walls[55][2];
@@ -12528,7 +12529,7 @@ function migrateSteppedEntryState(state,plan){
 }
 {
   const doc=RENOVATION_DOCUMENT,plan=doc.plan,room=id=>plan.rooms.find(r=>r.id===id),northShift=200,eastShift=200;
-  const kitchen=plan.doors.find(d=>d.name==='厨房—餐厅门'),oldNorth=plan.walls[18][3],oldLeft=plan.walls[49][2],oldRight=plan.walls[54][0],oldColumn=plan.livingSpec.pillarInnerX;
+  const kitchen=findPlanDoor(plan,'厨房—餐厅门'),oldNorth=plan.walls[18][3],oldLeft=plan.walls[49][2],oldRight=plan.walls[54][0],oldColumn=plan.livingSpec.pillarInnerX;
   const shiftWall=(w,dx,dy)=>{w[0]+=dx;w[2]+=dx;w[1]+=dy;w[3]+=dy;if(w[5])w[5]=w[5].map(([x,y])=>[x+dx,y+dy]);};
   for(const i of [18,19,55])shiftWall(plan.walls[i],0,northShift);plan.walls[17][3]+=northShift;
   shiftWall(kitchen.rect,0,northShift);kitchen.h[1]+=northShift;
@@ -12623,7 +12624,7 @@ function migrateWidthCornerState(state,plan){
   const oldNorth=plan.walls[18][3],oldWindow=copyData(plan.windows.find(w=>w.id==='W05_DINING_BALCONY_B'));
   for(const i of [18,19,55]){plan.walls[i][1]+=northDy;plan.walls[i][3]+=northDy;}
   plan.walls[17][3]+=northDy;
-  const kitchen=plan.doors.find(d=>d.name==='厨房—餐厅门');kitchen.rect[1]+=northDy;kitchen.rect[3]+=northDy;kitchen.h[1]+=northDy;
+  const kitchen=findPlanDoor(plan,'厨房—餐厅门');kitchen.rect[1]+=northDy;kitchen.rect[3]+=northDy;kitchen.h[1]+=northDy;
   for(const id of ['DINING','KITCHEN'])room(id).poly=room(id).poly.map(([x,y])=>[x,[oldNorth,oldNorth-100,oldNorth-200].includes(y)?y+northDy:id==='DINING'&&[oldWindow.a[1],oldWindow.b[1]].includes(y)?y+northDy:y]);
   const window=plan.windows.find(w=>w.id==='W05_DINING_BALCONY_B');window.a[1]+=northDy;window.b[1]+=northDy;
   plan.walls[21][3]=window.a[1];plan.walls[22][1]=window.b[1];
@@ -12770,7 +12771,7 @@ function bedroomCElectricalFixtures(furniture,plan){
     if(side==='left')add('bed-c-left-network','bedNetwork','左床头无线网络模块',first+sign*panel*4,wallY+6,86,12,86,850,0,{supply:'always-on',moduleKind:'wireless-network'});
     add('bed-c-'+side+'-reading','bedReading',label+'床头阅读灯',cab?.cx||first,wallY+90,120,180,230,1600,0,{powered:false});
   }
-  const door=plan.doors.find(d=>d.name==='卧室C门');
+  const door=findPlanDoor(plan,'卧室C门');
   add('bed-c-entry-switch','bedSwitch2','主卧门外左手墙双开三控',plan.walls[41][2]+6,door.rect[3]+100+panel/2,86,12,86,1300,270,{heightProvisional:false,location:'outside-entry-facing-door-left-near-bedroom-B',doorOffsetMeasured:true,doorEdgeClearance:100});
   return fixtures;
 }
@@ -12812,7 +12813,7 @@ function bindBedroomCControls(){
   document.querySelectorAll('#panel [data-bed-c-key]').forEach(button=>button.onclick=()=>toggleBedroomBControl(button.dataset.bedCSwitch,Number(button.dataset.bedCKey)));
 }
 {
-  const doc=RENOVATION_DOCUMENT,plan=doc.plan,door=plan.doors.find(d=>d.name==='卧室C门');
+  const doc=RENOVATION_DOCUMENT,plan=doc.plan,door=findPlanDoor(plan,'卧室C门');
   // 将本次主卧点位绑定到已确认的实际床、柜与床头柜，而非上传图中的原始示意家具。
   for(const id of plan.bedroomCFurnitureResetSpec.keepFurnitureIds){const actual=doc.state.furniture.find(f=>f.id===id),model=plan.furniture.find(f=>f.id===id);if(actual&&model)Object.assign(model,copyData(actual));}
   plan.bedroomCElectrical={version:1,bedsidePanelTopHeight:850,readingTopHeight:1600,doorSwitchTopHeight:1300,doorEdgeClearance:100,doorOffsetMeasured:true,panelBedEdgeClearance:100,panelGap:0,panelSize:86,productDimensionsMeasured:false,socketKind:'five-hole',socketSupply:'always-on',networkModule:'left-row-outer-end',doorSwitchLocation:'outside-entry-facing-door-left-near-bedroom-B',
@@ -12895,7 +12896,7 @@ function migrateBedroomCFlushState(s,plan){
   }
 }
 {
-  const doc=RENOVATION_DOCUMENT,plan=doc.plan,room=plan.rooms.find(r=>r.id==='BED_C'),window=plan.windows.find(w=>w.id===plan.bedroomCSouthSpec.windowId),door=plan.doors.find(d=>d.name===plan.bedroomCSouthSpec.doorName),oldSouth=plan.walls[28][1],outer=plan.walls[28][3],passage=plan.walls[40][1],south=passage+630,shift=south-oldSouth,oldWindowInner=window.a[1]-window.t/2,oldCurtainCy=oldSouth-plan.bedroomCInnerWallElectrical.curtainBoxDepth-100-43;
+  const doc=RENOVATION_DOCUMENT,plan=doc.plan,room=plan.rooms.find(r=>r.id==='BED_C'),window=plan.windows.find(w=>w.id===plan.bedroomCSouthSpec.windowId),door=findPlanDoor(plan,plan.bedroomCSouthSpec.doorName),oldSouth=plan.walls[28][1],outer=plan.walls[28][3],passage=plan.walls[40][1],south=passage+630,shift=south-oldSouth,oldWindowInner=window.a[1]-window.t/2,oldCurtainCy=oldSouth-plan.bedroomCInnerWallElectrical.curtainBoxDepth-100-43;
   // 南墙外沿、卧室B及全部门洞水平位置保持，仅修复接头及统一窗洞进深。
   for(const i of [28,29])plan.walls[i][1]=south;
   plan.walls[40][0]=plan.walls[30][0];plan.walls[30][1]=passage;
@@ -12938,7 +12939,7 @@ function migrateBedroomCWardrobeDoors(s){
 
 function passageNightLightFixtures(plan){
   return [['pass-b-nightlight','PASS_B','过道B感应夜灯',39,'卫生间A门',1],['bed-c-passage-nightlight','BED_C','卧室C过道感应夜灯',35,'卫生间B门',-1]].map(([id,room,name,index,doorName,sign])=>{
-    const door=plan.doors.find(d=>d.name===doorName),edge=sign>0?door.rect[2]:door.rect[0];
+    const door=findPlanDoor(plan,doorName),edge=sign>0?door.rect[2]:door.rect[0];
     return {id,type:'sensorNightLight',name,cx:edge+sign*243,cy:plan.walls[index][3]+6,w:86,d:12,rot:0,color:'#f5f3eb',scanHeight:86,scanElevation:284,electricalPoint:true,electricalRoom:room,heightReference:'top',requestedMountHeight:370,requestedCenterHeight:327,powered:false,sensorMode:'motion-and-darkness',doorEdgeClearance:200,doorOffsetApproximate:true};
   });
 }
@@ -12972,7 +12973,7 @@ function measuredBedroomAFurnitureDimensions(plan,furniture){
   const bed=furniture.find(f=>f.id==='source-furniture-03');if(!bed)return [];
   const angle=bed.rot*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),pt=(x,y)=>[bed.cx+x*c-y*s,bed.cy+x*s+y*c];
   const dim=(id,a,b,label,labelAt)=>{const vertical=Math.abs(b[0]-a[0])<.01;if(vertical){b=[a[0],b[1]];if(a[1]>b[1])[a,b]=[b,a];}else if(Math.abs(b[1]-a[1])<.01){b=[b[0],a[1]];if(a[0]>b[0])[a,b]=[b,a];}return {id:'bed-a-'+id,type:'dimension',a,b,label:label+Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])),labelAt,labelRotation:vertical?-90:0,dashed:vertical,fontSize:68};};
-  const x=bed.cx-bed.d/2+120,top=bed.cy-bed.w/2,door=plan.doors.find(d=>d.name==='卧室A门');
+  const x=bed.cx-bed.d/2+120,top=bed.cy-bed.w/2,door=findPlanDoor(plan,'卧室A门');
   return [dim('bed-width',pt(-bed.w/2,bed.d/2-160),pt(bed.w/2,bed.d/2-160),'床宽 ',pt(0,bed.d/2-240)),dim('bed-length',pt(-bed.w/2+140,-bed.d/2),pt(-bed.w/2+140,bed.d/2),'床架长 ',pt(-bed.w/2+220,0)),dim('bed-door-gap',[x,door.rect[3]],[x,top],'床到门 ',[x+80,(door.rect[3]+top)/2])];
 }
 function bedroomASwitchTarget(plan,id,key){return Number.isInteger(key)&&key>=0?plan.bedroomAElectrical?.switches.find(s=>s.id===id)?.targets[key]||null:null;}
@@ -12985,12 +12986,12 @@ function applyBedroomASwitch(s,plan,id,key){
   syncBedroomASwitchVisuals(s,plan);return true;
 }
 function bedroomAPlacement(plan){
-  const door=plan.doors.find(d=>d.name==='卧室A门'),face=plan.walls[45][2],width=1500,length=2100,top=door.rect[3]+900;
+  const door=findPlanDoor(plan,'卧室A门'),face=plan.walls[45][2],width=1500,length=2100,top=door.rect[3]+900;
   return {bed:{cx:face+length/2,cy:top+width/2,w:width,d:length,rot:270},nightstands:[['left',1],['right',-1]].map(([side,sign])=>({id:'bed-a-'+side+'-nightstand',type:'nightstand',name:'卧室A'+(side==='left'?'靠窗侧':'靠门侧')+'床头柜',cx:face+200,cy:top+width/2+sign*(width/2+275),w:550,d:400,rot:270,color:'#e8dccb',bareTop:true}))};
 }
 function bedroomASupplementalFixtures(furniture,plan){
   const bed=furniture.find(f=>f.id==='source-furniture-03');if(!bed)return [];
-  const fixtures=[],door=plan.doors.find(d=>d.name==='卧室A门'),left=plan.walls[45][2],right=plan.walls[49][0],south=plan.bedroomASpec.curveMeasuredPoints.at(-1)[1],pillar=plan.walls[52][3],closet=furniture.find(f=>f.id==='fmw3b6z61111'),front=closet?closet.cy+closet.d/2:plan.walls[48][3];
+  const fixtures=[],door=findPlanDoor(plan,'卧室A门'),left=plan.walls[45][2],right=plan.walls[49][0],south=plan.bedroomASpec.curveMeasuredPoints.at(-1)[1],pillar=plan.walls[52][3],closet=furniture.find(f=>f.id==='fmw3b6z61111'),front=closet?closet.cy+closet.d/2:plan.walls[48][3];
   const add=(id,type,name,cx,cy,top=370,rot=90,extra={})=>fixtures.push({id,type,name,cx,cy,w:86,d:12,rot,color:'#f5f3eb',scanHeight:86,scanElevation:top-86,electricalPoint:true,electricalRoom:'BED_A',heightReference:'top',requestedMountHeight:top,requestedCenterHeight:top-43,...extra});
   const socket=(id,name,cx,cy,top,rot=90,extra={})=>add(id,'bedSocket',name,cx,cy,top,rot,{supply:'always-on',socketKind:'five-hole',holeCount:5,...extra});
   for(const [side,sign] of [['left',1],['right',-1]]){
@@ -13010,7 +13011,7 @@ function bedroomASupplementalFixtures(furniture,plan){
   const b=plan.bedroomBSpec,bTop=2300;
   socket('bed-b-curtain-socket','卧室B斗柜墙上方电动窗帘五孔插座',b.left+6,b.bottom-250-100-43,bTop,270,{electricalRoom:'BED_B',purpose:'motorized-curtain'});
   for(const [id,room,name,wallIndex,doorName,sign] of [['pass-b-nightlight','PASS_B','过道B感应夜灯',39,'卫生间A门',1],['bed-c-passage-nightlight','BED_C','卧室C过道感应夜灯',35,'卫生间B门',-1]]){
-    const d=plan.doors.find(d=>d.name===doorName),edge=sign>0?d.rect[2]:d.rect[0];
+    const d=findPlanDoor(plan,doorName),edge=sign>0?d.rect[2]:d.rect[0];
     add(id,'sensorNightLight',name,edge+sign*(200+43),plan.walls[wallIndex][3]+6,370,0,{electricalRoom:room,powered:false,sensorMode:'motion-and-darkness',doorEdgeClearance:200,doorOffsetApproximate:true});
   }
   return fixtures;
@@ -13143,7 +13144,7 @@ function socialElectricalFixtures(plan){
   const socket=(id,name,cx,cy,top,rot=0,extra={})=>add(id,'bedSocket',name,cx,cy,top,rot,{electricalRoom:'DINING',supply:'always-on',socketKind:'five-hole',holeCount:5,...extra});
   const path=plan.entrySteppedSpec.innerPath,q=path[2],a=path[3],length=Math.hypot(a[0]-q[0],a[1]-q[1]),u=[(a[0]-q[0])/length,(a[1]-q[1])/length],n=[-u[1],u[0]],rot=Math.atan2(u[1],u[0])*180/Math.PI;
   for(const [i,id] of ['social-entry-master','social-entry-living1','social-entry-living2'].entries()){const t=50+43+i*panel;sw(id,a[0]-u[0]*t+n[0]*6,a[1]-u[1]*t+n[1]*6,rot,'ENTRY');}
-  const k=plan.doors.find(d=>d.name==='厨房—餐厅门'),y=plan.walls[18][3]+6;
+  const k=findPlanDoor(plan,'厨房—餐厅门'),y=plan.walls[18][3]+6;
   sw('social-kitchen-all',k.rect[0]-143,y,0,'DINING');sw('social-kitchen-dining',k.rect[0]-143-panel,y,0,'DINING');
   for(const [i,id] of ['social-column-main','social-column-down','social-column-balcony'].entries())sw(id,plan.livingSpec.pillarInnerX-6,plan.walls[61][1]+143+i*panel,90,'LIVING');
   const west=diningPassageOpening(plan).rect[2],south=plan.walls[47][1];
@@ -18626,14 +18627,14 @@ function upgradeKitchenLayout(s,plan){
   p.revision=49;doc.state.planRevision=49;
 }
 // Revision 50: confirmed door handing, bathroom openings, storage and WC C.
-function diningPassageOpening(plan){return plan.doors.find(d=>d.name==='过道B—餐厅门') || plan.doorRoomSpec?.openPassages.find(p=>p.name==='餐厅—过道B无门通道');}
+function diningPassageOpening(plan){return findPlanDoor(plan,'过道B—餐厅门') || plan.doorRoomSpec?.openPassages.find(p=>p.name==='餐厅—过道B无门通道');}
 function upgradeDoorRoomDetails(s,plan){
   const spec=plan.doorRoomSpec;
   s.furniture=s.furniture.filter(f=>!spec.removedFurnitureIds.includes(f.id) && !(f.type==='bed' && f.cx>=9802 && f.cx<=12303 && f.cy>=252 && f.cy<=3045));
   const toilet=s.furniture.find(f=>f.id===spec.wcToilet.id);if(toilet)Object.assign(toilet,copyData(spec.wcToilet));else s.furniture.push({color:'#ffffff',...copyData(spec.wcToilet)});
 }
 {
-  const doc=RENOVATION_DOCUMENT,p=doc.plan,find=name=>p.doors.find(d=>d.name===name);
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,find=name=>findPlanDoor(p,name);
   const b=find('卧室B门'),c=find('卧室C门');
   b.h=[11643,11794];b.c=[-1,0];b.o=[0,1];b.handingConfirmed=true;
   c.h=[10643,9694];c.c=[0,1];c.o=[-1,0];c.handingConfirmed=true;
@@ -18764,6 +18765,46 @@ function upgradeComponentNames57(s,plan){
   for(const [key,value] of Object.entries(p))if(key!=='componentNamingSpec')updatePresets(value);
   p.notes.push({zh:'组件名称统一精简：普通家具使用床、衣柜、床头柜、洗手池、马桶等通用名称，去掉房间前缀、重复描述和名称中的尺寸。开关插座等保留必要的用途、位置与编号。组件ID、尺寸、位置、房间关联、门窗和控制关系保持；本次未移动卫生间A窗户。',en:'Use concise component names such as bed, wardrobe, nightstand, basin and toilet, removing room prefixes, redundant descriptions and size text. Electrical points retain useful purpose, position and numbering. IDs, dimensions, positions, room associations, openings and controls remain unchanged; bathroom A window is not moved.'});
   p.revision=57;doc.state.planRevision=57;
+}
+// Revision 58: merge the entrance floor into the living room and rename the service passage.
+function upgradeEntryRooms58(s,plan){
+  if(s.rooms){delete s.rooms.ENTRY;if(s.rooms.PASS_C?.name==='过道C')s.rooms.PASS_C.name='过道A';}
+  for(const f of s.furniture || [])for(const key of ['roomId','electricalRoom'])if(f[key]==='ENTRY')f[key]='LIVING';
+  if(!s.furniture.some(f=>f.id===plan.balconyWaterHeaterSpec.id))s.furniture.push(copyData(plan.balconyWaterHeaterSpec));
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,living=p.rooms.find(r=>r.id==='LIVING'),entry=p.rooms.find(r=>r.id==='ENTRY');
+  p.balconyWaterHeaterSpec={id:'balcony-b-water-heater',type:'waterheater',name:'热水器',cx:12078,cy:5594.5,w:800,d:450,rot:90,color:'#f4f4f2',roomId:'BAL_B',wallId:'w21',wallMounted:true,dimensionsMeasured:false,positionMeasured:false};
+  p.entryLivingMergeSpec={revision:58,livingBefore:copyData(living.poly),entryBefore:copyData(entry.poly),renamedRoomId:'PASS_C'};
+  // The two floors share the edge from entry.poly[0] to entry.poly.at(-1).
+  living.poly=[...living.poly.slice(0,4),...entry.poly.slice(1,-1),...living.poly.slice(7)];
+  p.rooms=p.rooms.filter(r=>r.id!=='ENTRY');p.rooms.find(r=>r.id==='PASS_C').name='过道A';
+  for(const d of p.doors)if(d.name?.startsWith('过道C')){d.referenceName=d.name;d.name=d.name.replace('过道C','过道A');}
+  upgradeEntryRooms58(doc.state,p);upgradeEntryRooms58(p,p);
+  if(p.socialElectrical)p.socialElectrical.replacedRoomLightIds=p.socialElectrical.replacedRoomLightIds.filter(id=>id!=='ENTRY');
+  p.notes.push({zh:'原过道A／入户区域并入客厅，合并地面轮廓和使用面积；原过道C改名为过道A，对应门名同步更新。房间内部ID保留，入户电气点位归入客厅，灯具回路及开关关系保持。墙体、门窗和原有家具位置不变。',en:'Merge the entrance floor and its area into the living room. Rename passage C to passage A and update its door names. Retain stable room IDs and lighting circuits; associate entrance electrical fixtures with the living room. Walls, openings and existing furniture stay fixed.'});
+  p.notes.push({zh:'阳台B右侧靠厨房共用墙、两段窗洞之间新增壁挂热水器，朝向阳台；沿用通用热水器示意模板，平面宽800、进深450毫米，罐体中心高度约1950毫米，型号、尺寸及安装高度尚未实测。',en:'Add a wall-mounted water heater facing balcony B on the east shared wall, between the window openings. Use the existing illustrative water-heater template with an 800 by 450 mm footprint and tank center at about 1950 mm; model, dimensions and mounting height are unmeasured.'});
+  p.revision=58;doc.state.planRevision=58;
+}
+// Revision 59: current room names and uncluttered bathroom column faces.
+function upgradeRoomNames59(s,plan){
+  for(const change of plan.roomNamingSpec.renames){const room=s.rooms?.[change.id];if(room&&change.before.includes(room.name))room.name=change.name;}
+  function update(value){if(!value||typeof value!=='object')return;for(const [key,text] of Object.entries(value)){if(['name','label'].includes(key)&&typeof text==='string')value[key]=renameRoomText59(text,plan);else if(text&&typeof text==='object')update(text);}}
+  update(s.furniture);
+}
+function findPlanDoor(plan,name){return plan.doors.find(d=>d.name===name || d.referenceName===name);}
+function renameRoomText59(text,plan){return plan.roomNamingSpec.textReplacements.reduce((value,[from,to])=>value.replaceAll(from,to),text);}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan;
+  p.roomNamingSpec={revision:59,renames:[{id:'BED_C',before:['卧室C'],name:'主卧'},{id:'BED_B',before:['卧室B'],name:'次卧'},{id:'BED_A',before:['卧室A'],name:'多功能房'},{id:'BATH_B',before:['卫生间B'],name:'主卫'},{id:'BATH_A',before:['卫生间A'],name:'客卫A'},{id:'WC_C',before:['卫生间C','卫C'],name:'客卫B'}],textReplacements:[['卫生间B','主卫'],['卫生间A','客卫A'],['卫生间C','客卫B'],['卧室C','主卧'],['卧室B','次卧'],['卧室A','多功能房'],['卫C','客卫B']]};
+  for(const change of p.roomNamingSpec.renames)p.rooms.find(r=>r.id===change.id).name=change.name;
+  upgradeRoomNames59(doc.state,p);
+  for(const d of p.doors){const name=renameRoomText59(d.name,p);if(name!==d.name){d.referenceName=d.name;d.name=name;}}
+  function updateLabels(value){if(!value||typeof value!=='object')return;for(const [key,text] of Object.entries(value)){if(['name','label'].includes(key)&&typeof text==='string')value[key]=renameRoomText59(text,p);else if(text&&typeof text==='object')updateLabels(text);}}
+  for(const [key,value] of Object.entries(p))if(!['roomNamingSpec','notes','componentNamingSpec'].includes(key))updateLabels(value);
+  p.annotations=p.annotations.filter(a=>!['bath-a-column-label','bath-b-column-label'].includes(a.id));
+  p.notes.push({zh:'卧室C、B、A分别改名为主卧、次卧、多功能房；卫生间B、A、C分别改名为主卫、客卫A、客卫B。对应门名和点位中的房间称谓同步更新，内部ID和控制关系保持。隐藏两根卫生间柱体表面的尺寸文字，柱体本身及已确认尺寸保持不变。',en:'Rename bedrooms C/B/A to primary bedroom, secondary bedroom and multipurpose room, and bathrooms B/A/C to primary bathroom, guest bathroom A and guest bathroom B. Update related door and fixture labels while retaining stable IDs and controls. Remove the two bathroom-column dimension labels without changing column geometry.'});
+  p.revision=59;doc.state.planRevision=59;
 }
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
@@ -19153,6 +19194,8 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<55) fitBedroomBWardrobe55(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<56) upgradeBalconyB56(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<57) upgradeComponentNames57(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<58) upgradeEntryRooms58(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<59) upgradeRoomNames59(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -19710,7 +19753,7 @@ function dimensionColor(horizontal){ return horizontal ? '#2563a6' : '#b45309'; 
 function renderPlanAnnotations(){
   const annotations=measuredDimensionAnnotations(activePlan,state.furniture,resolvedPlanAnnotations(activePlan,state.mep)).filter(a=>!a.mepId || mepVisible(getMep(a.mepId)));
   return annotations.map(a=>{
-    const color=a.type==='dimension' ? dimensionColor(Math.abs(a.b[0]-a.a[0])>=Math.abs(a.b[1]-a.a[1])) : a.color || '#4e6267', fs=a.fontSize || 80, label=esc(tr(a.label,a.labelEn || a.label));
+    const color=a.type==='dimension' ? dimensionColor(Math.abs(a.b[0]-a.a[0])>=Math.abs(a.b[1]-a.a[1])) : a.color || '#4e6267', fs=a.fontSize || 80, label=esc(tr(activePlan.roomNamingSpec?renameRoomText59(a.label,activePlan):a.label,a.labelEn || a.label));
     const style=`stroke="${color}" stroke-width="1.3" vector-effect="non-scaling-stroke"`;
     const text=at=>`<text x="${at[0]}" y="${at[1]}" font-size="${fs}" transform="rotate(${Number.isFinite(a.labelRotation)?a.labelRotation:0} ${at[0]} ${at[1]})" text-anchor="middle" fill="${color}" stroke="#fbf9f4" stroke-width="12" paint-order="stroke">${label}</text>`;
     if(a.type==='text') return (a.leader ? `<polyline points="${a.leader.map(p=>p.join(',')).join(' ')}" fill="none" ${style}/>` : '')+text(a.at);
@@ -20026,13 +20069,14 @@ function browsePanel(){
   return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，布局已锁定，可操作灯光。确认后进入编辑界面。','Browsing: the layout is locked and lighting controls remain available. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>'+browseLightingControls();
 }
 
+function currentRoomLabels(markup){return activePlan.roomNamingSpec ? renameRoomText59(markup,activePlan) : markup;}
 function renderPanel(){
   renderFab();
   const p = $('#panel');
   if(!ui.editing){p.innerHTML=browsePanel();bindBrowseLighting();$('#confirmEdit').onclick=enterEditMode;$('#previewClose').onclick=()=>{select(null);drawer('panel',false);};return;}
-  if (ui.sel?.kind === 'furn'){ const f = getF(ui.sel.id); if (f){ p.innerHTML = furnPanel(f); bindFurnPanel(f); return; } }
+  if (ui.sel?.kind === 'furn'){ const f = getF(ui.sel.id); if (f){ p.innerHTML = currentRoomLabels(furnPanel(f)); bindFurnPanel(f); return; } }
   if (ui.sel?.kind === 'mep'){ const d=getMep(ui.sel.id); if(d){p.innerHTML=mepPanel(d);bindMepPanel(d);return;} }
-  if (ui.sel?.kind === 'room'){ p.innerHTML = roomPanel(ROOMS.find(r => r.id === ui.sel.id)); bindRoomPanel(); return; }
+  if (ui.sel?.kind === 'room'){ p.innerHTML = currentRoomLabels(roomPanel(ROOMS.find(r => r.id === ui.sel.id))); bindRoomPanel(); return; }
   p.innerHTML = overviewPanel(); bindOverview();
 }
 
