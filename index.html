@@ -399,7 +399,8 @@ body.browsing #plan [data-fid],body.browsing #plan [data-mid]{cursor:pointer!imp
         <button class="btn" id="exportPng" data-en="Export image">导出图片</button>
         <button class="btn" id="exportJson" data-en="Export layout JSON">导出户型 JSON</button>
         <button class="btn edit-only" id="importJson" data-en="Import layout / plan">导入户型 / 方案</button>
-        <button class="btn danger edit-only" id="reset" data-en="Reset to default">重置为默认方案</button>
+        <button class="btn danger" id="reset" data-en="Restore website layout">恢复线上版本</button>
+        <button class="btn" id="recoverLayout" data-en="Recover previous layout" hidden>找回恢复前的布局</button>
       </div></details>
     <input type="file" id="fileIn" accept=".json,application/json" hidden>
     </div>
@@ -18705,6 +18706,19 @@ function upgradeWardrobeTemplate54(s,plan){
   p.notes.push({zh:'所有衣柜统一使用卧室A、B现有的通用衣柜模板及浅色柜体配色；卧室C原衣柜和进门嵌入式衣柜不再使用单独的二维对开门画法。各柜位置、宽深高、朝向及已有柜门数量保持。',en:'All wardrobes use the existing standard wardrobe template and light finish from bedrooms A and B. Bedroom C main and entrance wardrobes no longer use a separate paired-door 2D symbol. Placement, dimensions, orientation and existing leaf counts stay unchanged.'});
   p.revision=54;doc.state.planRevision=54;
 }
+// Revision 55: fit bedroom B built-in wardrobe to the existing three wall faces.
+function fitBedroomBWardrobe55(s,plan){
+  const target=plan.bedroomBWardrobeFit,f=s.furniture.find(f=>f.id===target.furnitureId);
+  if(f)Object.assign(f,target.pose);
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,front=p.bedroomBSpec.wardrobeFrontX,back=p.walls[45][0],north=p.walls[43][3],south=p.walls[32][1];
+  p.bedroomBWardrobeFit={revision:55,furnitureId:'fmw3b6q15110',wallIndices:[43,45,32],rect:[front,north,back,south],pose:{cx:(front+back)/2,cy:(north+south)/2,w:south-north,d:back-front,rot:90},lengthMeasured:false,dimensionReference:'existing-wall-recess'};
+  fitBedroomBWardrobe55(doc.state,p);fitBedroomBWardrobe55(p,p);
+  p.bedroomBSpec.wardrobeLength=south-north;p.bedroomBSpec.wardrobeLengthMeasured=false;
+  p.notes.push({zh:'卧室B嵌入式衣柜按现有三侧墙面填满凹位：长度由2000调整为2150毫米，深600毫米；北端贴上侧墙下沿11894，南端贴南墙内沿14044，柜背贴右墙内面12243，柜门面仍为11643。取消两端原13及137毫米间隙；柜前1100毫米通道、房间实测尺寸、墙体、门窗及衣柜模板保持。2150毫米取现有模型凹位跨度，现场定制前待复核。',en:'Bedroom B built-in wardrobe fills the existing three-wall recess: length changes from 2000 to 2150 mm, depth stays 600 mm. Ends meet Y=11894 and Y=14044, back meets X=12243, and front remains X=11643. Former 13 and 137 mm end gaps are removed. The 1100 mm front clearance, measured room dimensions, walls, openings and wardrobe template stay fixed. The 2150 mm length follows the current modeled recess and requires site verification before fabrication.'});
+  p.revision=55;doc.state.planRevision=55;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -18714,6 +18728,7 @@ const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
 const ACTIVE_PLAN_KEY = 'huxing-active-plan-v1';
 const planStoreKey = id => id==='original' ? 'huxing-design-v1' : 'huxing-design-'+id+(id==='img-0914' ? '-v2' : '-v1');
 const planSnapshotKey = id => 'huxing-snapshot-'+id+'-v1';
+const layoutRecoveryKey = id => 'huxing-layout-recovery-'+id+'-v1';
 // 用户要求直接删除上一版“我的户型”；新结构使用 v2 保存键，避免旧家具错位。
 try {
   localStorage.removeItem('huxing-design-img-0914-v1');
@@ -18945,11 +18960,11 @@ function activatePlanData(plan){
   SLIDES=copyData(plan.slides); ROOMS=copyData(plan.rooms);
 }
 activatePlanData(activePlan);
-function defaultFurniture(){ return copyData(activePlan.furniture).map(f=>({...f,id:uid()})); }
-function defaultState(){
-  const rooms = {}; ROOMS.forEach(r => rooms[r.id] = {name:r.name, mat:r.mat});
-  const base={planId:PLAN_ID,planRevision:activePlan.revision || 1, furniture:defaultFurniture(), rooms, demolished:[], measures:[], mep:copyData(activePlan.mep || emptyMep())};
-  return {...base,...copyData(BUILTIN_INITIAL_STATES[PLAN_ID] || {}),planId:PLAN_ID};
+function defaultFurniture(plan=activePlan){ return copyData(plan.furniture).map(f=>({...f,id:uid()})); }
+function defaultState(plan=activePlan){
+  const rooms = {}; plan.rooms.forEach(r => rooms[r.id] = {name:r.name, mat:r.mat});
+  const base={planId:plan.id,planRevision:plan.revision || 1,furniture:defaultFurniture(plan),rooms,demolished:[],measures:[],mep:copyData(plan.mep || emptyMep())};
+  return {...base,...copyData(BUILTIN_INITIAL_STATES[plan.id] || {}),planId:plan.id};
 }
 let STORE = planStoreKey(PLAN_ID);
 function load(){
@@ -19089,6 +19104,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<52) upgradeBathroomAWindow52(s,activePlan,oldRevision);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<53) upgradeFurniture53(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<54) upgradeWardrobeTemplate54(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<55) fitBedroomBWardrobe55(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -19168,6 +19184,7 @@ const svg = $('#plan');
 
 /* ======================= 状态 / 历史 / 存储 ======================= */
 let state = load() || defaultState();
+let layoutRecovery = readLayoutRecovery();
 const ui = {editing:false, tool:'select', sel:null, mA:null, mCur:null, libraryMode:'furniture', mepType:null, mepLocked:false, mepLabels:true,
   mepVisible:Object.fromEntries(Object.keys(MEP_SYSTEMS).map(k=>[k,true])),
   layers:{dims:true, labels:true, furn:true, grid:false, bearing:false, wallSnap:true}};
@@ -19183,6 +19200,47 @@ function saveCurrentPlan(){
     toast(tr('当前户型和布置已保存','Current layout and furniture saved'));
   } catch(e){ toast(tr('布置已保存，完整备份失败，请导出备份','Furniture saved; full snapshot failed. Export a backup.')); }
 }
+function readLayoutRecovery(){
+  try {
+    const saved=JSON.parse(localStorage.getItem(layoutRecoveryKey(PLAN_ID)));
+    return saved?.planId===PLAN_ID && validFurniture(saved.furniture) && validMep(saved.mep,activePlan,saved.demolished) ? saved : null;
+  } catch(e){ return null; }
+}
+function replaceSavedLayout(plan,next,backUp){
+  endDrag(false);window.View3D?.finishDrag?.();
+  const before=JSON.stringify(state),writes=[
+    ...(backUp?[[layoutRecoveryKey(PLAN_ID),before]]:[]),
+    [STORE,JSON.stringify(next)],
+    [planSnapshotKey(PLAN_ID),JSON.stringify({format:'floorplan-3d',version:3,plan:copyData(plan),state:next})]
+  ],completed=[];
+  try {
+    for(const [key,value] of writes){const previous=localStorage.getItem(key);localStorage.setItem(key,value);completed.push([key,previous]);}
+  } catch(e){
+    for(const [key,value] of completed.reverse()){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(ignored){}}
+    toast(tr('恢复失败：浏览器存储空间不足或不可用，当前布局已保留，请先导出备份','Restore failed: browser storage is unavailable or full. Current layout kept; export a backup.'));return false;
+  }
+  activatePlanData(plan);BOUNDS={...plan.bounds};state=next;
+  if(backUp)layoutRecovery=JSON.parse(before);
+  undoStack.push(before);if(undoStack.length>150)undoStack.shift();redoStack.length=0;
+  ui.sel=null;ui.mA=null;ui.mCur=null;touches.clear();
+  if(libDrag){libDrag.ghost?.remove();libDrag.el.classList.remove('dragging');libDrag=null;}
+  setTool('select');renderOpenings();renderDims();fitView();window.View3D?.resetPlan();renderAll();return true;
+}
+function restoreWebsiteLayout(){
+  if(switching || changingPlan)return false;
+  const published=BUILTIN_PLANS.find(p=>p.id===PLAN_ID),plan=published || activePlan;
+  const message=published?tr('恢复当前户型的线上默认布局？\n会替换这台浏览器里保存的当前布局。恢复前的布局会保留，可在「文件」中找回。','Restore the website default for this plan?\nThis replaces this browser’s saved layout. A recovery copy will be kept in File.'):tr('恢复当前自建户型的初始布局？\n恢复前的布局会保留，可在「文件」中找回。','Restore this custom plan’s initial layout?\nA recovery copy will be kept in File.');
+  if(!confirm(message))return false;
+  if(!replaceSavedLayout(plan,defaultState(plan),true))return false;
+  toast(published?tr('已恢复线上版本；原布局可在「文件」中找回','Website layout restored. Recover your previous layout from File.'):tr('已恢复初始方案；原布局可在「文件」中找回','Initial layout restored. Recover your previous layout from File.'));return true;
+}
+function recoverPreviousLayout(){
+  if(switching || changingPlan)return false;
+  const saved=readLayoutRecovery();if(!saved)return toast(tr('当前户型没有可找回的布局','No recovery copy for this plan'));
+  if(!confirm(tr('找回上次恢复前的本机布局？会替换当前布局。','Recover the layout from before the last restore? This replaces the current layout.')))return false;
+  if(!replaceSavedLayout(activePlan,fixState(copyData(saved)),false))return false;
+  layoutRecovery=saved;toast(tr('已找回恢复前的布局','Previous layout recovered'));return true;
+}
 const snap = () => JSON.stringify(state);
 function commit(before){ if(!ui.editing) return; undoStack.push(before); if (undoStack.length > 150) undoStack.shift(); redoStack.length = 0; save(); }
 function mutate(fn){ if(!ui.editing) return false; const b = snap(); fn(); commit(b); renderAll(); }
@@ -19196,6 +19254,9 @@ function syncEditingUI(){
   document.body.classList.toggle('browsing',!ui.editing);
   $('#editModeLabel').textContent=ui.editing?tr('编辑模式','Editing'):tr('浏览模式','Browsing');
   $('#panelHeading').textContent=ui.editing?tr('属性面板','Properties'):tr('组件详情','Component details');
+  const published=BUILTIN_PLANS.some(p=>p.id===PLAN_ID);
+  $('#reset').textContent=published?tr('恢复线上版本','Restore website layout'):tr('恢复初始方案','Restore initial layout');
+  $('#recoverLayout').hidden=!layoutRecovery;
   $('#tip').textContent=TIPS()[viewMode];
   syncPaneBtns();
 }
@@ -20578,6 +20639,7 @@ async function switchPlan(id,importedState){
     if(was3D) await setView('2d');
     activatePlanData(plan); STORE=planStoreKey(PLAN_ID); BOUNDS={...plan.bounds};
     state=importedState ? fixState(copyData(importedState)) : load() || defaultState();
+    layoutRecovery=readLayoutRecovery();
     ui.editing=false; ui.sel=null; ui.mA=null; ui.mCur=null; drag=null; touches.clear();
     if(libDrag){ libDrag.ghost?.remove(); libDrag.el.classList.remove('dragging'); libDrag=null; }
     undoStack.length=0; redoStack.length=0; setTool('select');
@@ -20830,7 +20892,8 @@ $('#fileIn').onchange = async e => {
   try { await importPlanDocument(doc); }
   catch(err){ toast(err.message); }
 };
-$('#reset').onclick = () => { if(!ui.editing) return; if (confirm(tr('恢复为默认设计方案？（可撤销）', 'Reset to the default design? (undoable)'))){ const b = snap(); state = defaultState(); ui.sel = null; commit(b); renderAll(); } };
+$('#reset').onclick=restoreWebsiteLayout;
+$('#recoverLayout').onclick=recoverPreviousLayout;
 // 横竖屏切换、表头换行等都会改变画布尺寸；尺寸从 0 恢复（如首次布局）时重新适应窗口
 // 其余尺寸变化（收起 / 展开面板等）保持画面中心不动
 let lastW = 0, lastH = 0;
