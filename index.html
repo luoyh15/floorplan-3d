@@ -292,6 +292,22 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
 .mep-schedule{max-height:320px;overflow:auto;margin-top:6px}
 .mep-list-point{display:block;border:0;background:none;text-align:left;padding:6px 0;cursor:pointer;color:var(--ink);font:inherit;width:100%;min-height:44px}
 .mep-list-point small{display:block;color:var(--muted);margin-top:2px;font-size:11px}
+/* Browsing is the default; editing controls appear only after explicit confirmation. */
+body.browsing .edit-only,body:not(.browsing) .browse-only{display:none!important}
+body.browsing aside.lib{visibility:hidden;pointer-events:none;overflow:hidden;border:0}
+body.browsing #plan [data-fid],body.browsing #plan [data-mid]{cursor:pointer!important}
+#editModeLabel{font-size:11px;color:var(--accent);padding:3px 6px;white-space:nowrap}
+.preview-note{padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin:12px 0}
+.preview-details td{padding:8px 0;vertical-align:top}
+.preview-details td:last-child{text-align:right;overflow-wrap:anywhere}
+@media(min-width:1101px){
+ body.browsing .app{grid-template-columns:0 minmax(0,1fr) 300px}
+ body.browsing .app.hide-panel{grid-template-columns:0 minmax(0,1fr) 0}
+}
+@media(max-width:960px){
+ .plan-controls{flex-wrap:wrap}
+ #editLayout,#finishEdit{min-height:44px;padding:6px 9px;font-size:12px}
+}
 </style>
 <script type="importmap">
 {"imports":{
@@ -300,16 +316,19 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
 }}
 </script>
 </head>
-<body>
+<body class="browsing">
 <div class="app">
   <header>
     <div class="grp" id="paneBtns">
-      <button class="btn chip" id="tgLib" data-en="◧ Library">◧ 家具库</button>
+      <button class="btn chip edit-only" id="tgLib" data-en="◧ Library">◧ 家具库</button>
       <button class="btn chip" id="tgPanel" data-en="Properties ◨">属性 ◨</button>
     </div>
     <div class="grp plan-controls">
       <label class="plan-picker"><span data-en="Layout">户型</span><select id="planSelect" aria-label="切换户型"></select></label>
-      <button class="btn" id="savePlan" data-en="Save layout">保存户型</button>
+      <button class="btn edit-only" id="savePlan" data-en="Save layout">保存户型</button>
+      <span id="editModeLabel">浏览模式</span>
+      <button class="btn browse-only" id="editLayout" data-en="Edit layout">编辑布局</button>
+      <button class="btn primary edit-only" id="finishEdit" data-en="Finish editing">完成编辑</button>
     </div>
     <div class="brand"><b id="planHeading">四室两厅四卫 · 装修设计</b><span id="subtitle">新户型图 · 层高 3.3 m · 尺寸单位 mm</span></div>
     <div class="grp seg" id="viewSeg" title="切换 2D / 3D (T)" data-en-title="Switch 2D / 3D (T)">
@@ -320,7 +339,7 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
     <button class="btn mobile-only" id="mobileToolsBtn" aria-controls="toolbarMore" aria-expanded="false" data-en="More ⋯">更多 ⋯</button>
     <div id="toolbarMore">
     <div class="mobile-only mobile-tools-head"><b data-en="Tools & settings">工具与设置</b><button class="btn" id="closeTools" data-en="Close">关闭</button></div>
-    <div class="grp only2d" id="tools">
+    <div class="grp only2d edit-only" id="tools">
       <button class="btn on" data-tool="select" title="选择 / 移动 (V)" data-en-title="Select / Move (V)" data-en="Select">选择</button>
       <button class="btn" data-tool="measure" title="测量 (M)" data-en-title="Measure (M)" data-en="Measure">测量</button>
       <button class="btn" data-tool="demolish" title="拆改非承重墙 (X)" data-en-title="Demolish non-bearing walls (X)" data-en="Demolish">拆改墙体</button>
@@ -340,7 +359,7 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
       <button class="btn" id="vIso" data-en="Iso">斜视</button>
       <button class="btn" id="vTop" data-en="Top">俯视</button>
     </div>
-    <div class="grp">
+    <div class="grp edit-only">
       <button class="btn" id="undo" title="撤销 (Ctrl+Z)" data-en-title="Undo (Ctrl+Z)" data-en="Undo">撤销</button>
       <button class="btn" id="redo" title="重做 (Ctrl+Shift+Z)" data-en-title="Redo (Ctrl+Shift+Z)" data-en="Redo">重做</button>
       <button class="btn danger" id="clearAll" title="清空所有家具家电（可撤销）" data-en-title="Remove all furniture and appliances (undoable)" data-en="Clear">清空布置</button>
@@ -351,7 +370,7 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
       <button class="btn chip on" data-layer="furn" data-en="Furniture">家具</button>
       <button class="btn chip" data-layer="grid" data-en="Grid">网格</button>
       <button class="btn chip" data-layer="bearing" id="wallLayer">待核实墙</button>
-      <button class="btn chip on" data-layer="wallSnap" title="拖动家具时贴墙吸附" data-en-title="Snap furniture to walls while dragging" data-en="Wall snap">贴墙吸附</button>
+      <button class="btn chip on edit-only" data-layer="wallSnap" title="拖动家具时贴墙吸附" data-en-title="Snap furniture to walls while dragging" data-en="Wall snap">贴墙吸附</button>
     </div>
     <div class="grp only3d">
       <button class="btn chip on" data-cut="3.3" data-en="Full walls">全高墙</button>
@@ -374,8 +393,8 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
       <div class="menu-pop">
         <button class="btn" id="exportPng" data-en="Export image">导出图片</button>
         <button class="btn" id="exportJson" data-en="Export layout JSON">导出户型 JSON</button>
-        <button class="btn" id="importJson" data-en="Import layout / plan">导入户型 / 方案</button>
-        <button class="btn danger" id="reset" data-en="Reset to default">重置为默认方案</button>
+        <button class="btn edit-only" id="importJson" data-en="Import layout / plan">导入户型 / 方案</button>
+        <button class="btn danger edit-only" id="reset" data-en="Reset to default">重置为默认方案</button>
       </div></details>
     <input type="file" id="fileIn" accept=".json,application/json" hidden>
     </div>
@@ -426,7 +445,7 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
   </main>
 
   <div id="drawerBackdrop" hidden aria-hidden="true"></div>
-  <aside class="right"><div class="drawer-head"><b data-en="Properties">属性面板</b><button class="btn" data-close-drawer data-en="Close properties">关闭属性面板</button></div><div id="panel"></div></aside>
+  <aside class="right"><div class="drawer-head"><b id="panelHeading" data-en="Properties">属性面板</b><button class="btn" data-close-drawer data-en="Close properties">关闭属性面板</button></div><div id="panel"></div></aside>
 
   <footer>
     <span class="only2d">X <b id="cx">—</b></span><span class="only2d">Y <b id="cy">—</b></span>
@@ -18922,7 +18941,7 @@ const svg = $('#plan');
 
 /* ======================= 状态 / 历史 / 存储 ======================= */
 let state = load() || defaultState();
-const ui = {tool:'select', sel:null, mA:null, mCur:null, libraryMode:'furniture', mepType:null, mepLocked:false, mepLabels:true,
+const ui = {editing:false, tool:'select', sel:null, mA:null, mCur:null, libraryMode:'furniture', mepType:null, mepLocked:false, mepLabels:true,
   mepVisible:Object.fromEntries(Object.keys(MEP_SYSTEMS).map(k=>[k,true])),
   layers:{dims:true, labels:true, furn:true, grid:false, bearing:false, wallSnap:true}};
 let view = {x0:0, y0:0, s:.06};
@@ -18938,13 +18957,35 @@ function saveCurrentPlan(){
   } catch(e){ toast(tr('布置已保存，完整备份失败，请导出备份','Furniture saved; full snapshot failed. Export a backup.')); }
 }
 const snap = () => JSON.stringify(state);
-function commit(before){ undoStack.push(before); if (undoStack.length > 150) undoStack.shift(); redoStack.length = 0; save(); }
-function mutate(fn){ const b = snap(); fn(); commit(b); renderAll(); }
-function undo(){ if (!undoStack.length) return toast(tr('没有可撤销的操作', 'Nothing to undo')); redoStack.push(snap()); state = JSON.parse(undoStack.pop()); validateSel(); save(); renderAll(); }
-function redo(){ if (!redoStack.length) return; undoStack.push(snap()); state = JSON.parse(redoStack.pop()); validateSel(); save(); renderAll(); }
+function commit(before){ if(!ui.editing) return; undoStack.push(before); if (undoStack.length > 150) undoStack.shift(); redoStack.length = 0; save(); }
+function mutate(fn){ if(!ui.editing) return false; const b = snap(); fn(); commit(b); renderAll(); }
+function undo(){ if(!ui.editing) return; if (!undoStack.length) return toast(tr('没有可撤销的操作', 'Nothing to undo')); redoStack.push(snap()); state = JSON.parse(undoStack.pop()); validateSel(); save(); renderAll(); }
+function redo(){ if(!ui.editing) return; if (!redoStack.length) return; undoStack.push(snap()); state = JSON.parse(redoStack.pop()); validateSel(); save(); renderAll(); }
 function validateSel(){ if ((ui.sel?.kind==='furn' && !getF(ui.sel.id)) || (ui.sel?.kind==='mep' && !getMep(ui.sel.id))) ui.sel = null; }
 const getMep = id => state.mep.devices.find(d=>d.id===id);
 const getF = id => state.furniture.find(f => f.id === id);
+
+function syncEditingUI(){
+  document.body.classList.toggle('browsing',!ui.editing);
+  $('#editModeLabel').textContent=ui.editing?tr('编辑模式','Editing'):tr('浏览模式','Browsing');
+  $('#panelHeading').textContent=ui.editing?tr('属性面板','Properties'):tr('组件详情','Component details');
+  $('#tip').textContent=TIPS()[viewMode];
+  syncPaneBtns();
+}
+function enterEditMode(){
+  if(ui.editing) return;
+  ui.editing=true;setTool('select');renderAll();drawer('panel',true);
+  toast(tr('已进入编辑模式，可移动和修改构件','Editing enabled. You can move and modify components.'));
+}
+function finishEditMode(){
+  if(!ui.editing) return;
+  endDrag(false);window.View3D?.finishDrag?.();
+  if(libDrag){libDrag.ghost?.remove();libDrag.el.classList.remove('dragging');libDrag=null;}
+  if(!save()) return toast(tr('保存失败，请先导出备份后再退出编辑','Save failed. Export a backup before leaving the editor.'));
+  ui.editing=false;ui.sel=null;setTool('select');closeDrawers();renderAll();
+  toast(tr('已保存，返回浏览模式','Saved. Back to browsing.'));
+}
+
 
 /* ======================= 几何工具 ======================= */
 const area = poly => Math.abs(poly.reduce((a,p,i) => { const q = poly[(i+1)%poly.length]; return a + p[0]*q[1] - q[0]*p[1]; }, 0)) / 2 / 1e6;
@@ -19389,11 +19430,11 @@ function renderSel(){
       const sx = f.w/2+p, sy = f.d/2+p;
       s += `<g transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">
         <rect x="${-f.w/2-p}" y="${-f.d/2-p}" width="${f.w+2*p}" height="${f.d+2*p}" fill="none" ${A} stroke-width="1.5" stroke-dasharray="5 3" pointer-events="none"/>
-        <line x1="0" y1="${-f.d/2-p}" x2="0" y2="${-f.d/2-ro}" ${A} stroke-width="1" pointer-events="none"/>
+        ${ui.editing?`<line x1="0" y1="${-f.d/2-p}" x2="0" y2="${-f.d/2-ro}" ${A} stroke-width="1" pointer-events="none"/>
         <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${hit}" fill="transparent"/>
         <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${6*hs*k}" fill="#fff" ${A} stroke-width="1.5"><title>${tr('拖动旋转（Shift 自由角度）','Drag to rotate (Shift for free angle)')}</title></circle>
         <circle data-handle="size" cx="${sx}" cy="${sy}" r="${hit}" fill="transparent"/>
-        <rect data-handle="size" x="${sx-5*hs*k}" y="${sy-5*hs*k}" width="${10*hs*k}" height="${10*hs*k}" fill="#b5653a"><title>${tr('拖动调整尺寸','Drag to resize')}</title></rect></g>`;
+        <rect data-handle="size" x="${sx-5*hs*k}" y="${sy-5*hs*k}" width="${10*hs*k}" height="${10*hs*k}" fill="#b5653a"><title>${tr('拖动调整尺寸','Drag to resize')}</title></rect>`:''}</g>`;
       const {hh} = aabb(f);
       s += `<text x="${f.cx}" y="${f.cy+hh+24*k}" font-size="${12*k}" text-anchor="middle" fill="#b5653a" font-weight="600" pointer-events="none"
         stroke="#fff" stroke-width="${3*k}" paint-order="stroke">${f.w} × ${f.d}</text>`;
@@ -19409,7 +19450,7 @@ function renderSel(){
 function mepName(d){ const def=MEP_CATALOG[d.type];return d.name===def.zh ? tr(def.zh,def.en) : d.name; }
 function mepMountName(mount){ return ({wall:tr('墙面','Wall'),ceiling:tr('顶面','Ceiling'),floor:tr('地面','Floor')})[mount]; }
 function mepVisible(d){ return ui.mepVisible[MEP_CATALOG[d.type].system]; }
-function canEditMep(){ if(ui.mepLocked){toast(tr('机电图层已锁定，请先在构件库解锁','MEP layer is locked. Unlock it in the library.'));return false;}return true; }
+function canEditMep(){ if(!ui.editing) return false; if(ui.mepLocked){toast(tr('机电图层已锁定，请先在构件库解锁','MEP layer is locked. Unlock it in the library.'));return false;}return true; }
 function moveMep(d,x,y,tolerance=250){
   return placeMepDevice(d,x,y,activePlan,state.demolished,ui.layers.wallSnap ? tolerance : 0);
 }
@@ -19570,6 +19611,7 @@ function bindMepPanel(d){
 }
 
 function renderAll(){
+  syncEditingUI();
   syncSocialSwitchVisuals(state,activePlan);
   if(activePlan.socialElectrical)renderOpenings();
   if(ui.libraryMode==='mep') buildMepLibrary();
@@ -19583,16 +19625,29 @@ function updateHeader(){
   $('#planHeading').textContent=tr(activePlan.summary || activePlan.name,activePlan.summaryEn || activePlan.nameEn || activePlan.name)+' · '+tr('装修设计','Interior Design');
   $('#wallLayer').textContent=activePlan.unverified ? tr('待核实墙','Unverified walls') : tr('承重墙','Bearing walls');
   document.querySelector('[data-cut]:not([data-cut="1.2"])').dataset.cut=CEILING_HEIGHT;
-  $('#undo').disabled = !undoStack.length; $('#redo').disabled = !redoStack.length;
+  $('#undo').disabled = !ui.editing || !undoStack.length; $('#redo').disabled = !ui.editing || !redoStack.length;
   $('#undo').style.opacity = undoStack.length ? 1 : .4; $('#redo').style.opacity = redoStack.length ? 1 : .4;
 }
 
 /* ======================= 右侧面板 ======================= */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+function browsePanel(){
+  const selected=ui.sel, rows=[];let title=tr('浏览户型','Browse layout');
+  if(selected?.kind==='furn'){
+    const f=getF(selected.id);if(f){title=nm(f.name);rows.push([tr('尺寸（宽 × 深）','Size (width × depth)'),f.w+' × '+f.d+' mm'],[tr('中心位置','Center position'),Math.round(f.cx)+' / '+Math.round(f.cy)+' mm'],[tr('旋转角度','Rotation'),f.rot+'°']);}
+  }else if(selected?.kind==='mep'){
+    const d=getMep(selected.id);if(d){title=d.code+' · '+mepName(d);rows.push([tr('尺寸（宽 × 深 × 高）','Size (W × D × H)'),d.w+' × '+d.d+' × '+d.h+' mm'],[tr('中心标高','Center height'),Math.round(d.z)+' mm']);}
+  }else if(selected?.kind==='room'){
+    const r=ROOMS.find(r=>r.id===selected.id);if(r){title=nm(state.rooms[r.id].name);rows.push([tr('使用面积','Floor area'),fmt(area(r.poly))+' m²'],[tr('地面材料','Flooring'),nm(MATS[state.rooms[r.id].mat].name)]);}
+  }else rows.push([tr('当前户型','Current layout'),tr(activePlan.name,activePlan.nameEn||activePlan.name)],[tr('家具 / 设备','Furniture / devices'),state.furniture.length+' / '+state.mep.devices.length]);
+  return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，构件不会被拖动或修改。确认后进入编辑界面。','Browsing only: components cannot be moved or changed. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>';
+}
+
 function renderPanel(){
   renderFab();
   const p = $('#panel');
+  if(!ui.editing){p.innerHTML=browsePanel();$('#confirmEdit').onclick=enterEditMode;$('#previewClose').onclick=()=>{select(null);drawer('panel',false);};return;}
   if (ui.sel?.kind === 'furn'){ const f = getF(ui.sel.id); if (f){ p.innerHTML = furnPanel(f); bindFurnPanel(f); return; } }
   if (ui.sel?.kind === 'mep'){ const d=getMep(ui.sel.id); if(d){p.innerHTML=mepPanel(d);bindMepPanel(d);return;} }
   if (ui.sel?.kind === 'room'){ p.innerHTML = roomPanel(ROOMS.find(r => r.id === ui.sel.id)); bindRoomPanel(); return; }
@@ -19663,7 +19718,7 @@ function bindOverview(){
 // 底部浮动工具条：触屏没有键盘，旋转 / 复制 / 删除都放在这里
 function renderFab(){
   const fab = $('#fab'), f = ui.sel?.kind === 'furn' ? getF(ui.sel.id) : ui.sel?.kind==='mep' ? getMep(ui.sel.id) : null, r = ui.sel?.kind === 'room' && ROOMS.find(r => r.id === ui.sel.id);
-  if (!f && !r){ fab.classList.remove('show'); return; }
+  if (!ui.editing || (!f && !r)){ fab.classList.remove('show'); return; }
   fab.innerHTML = f
     ? `<span class="name">${esc(nm(f.name))}</span><button class="btn" data-a="rotL">↺</button><button class="btn" data-a="rotR">↻ ${tr('旋转','Rotate')}</button>
        <button class="btn" data-a="dup">${tr('复制','Duplicate')}</button><button class="btn danger" data-a="del">${tr('删除','Delete')}</button><span class="sep"></span>
@@ -19676,7 +19731,7 @@ function renderFab(){
   })[b.dataset.a]());
 }
 
-function clearLayout(){
+function clearLayout(){ if(!ui.editing) return;
   const n = state.furniture.length;
   if (!n) return toast(tr('当前没有布置任何家具', 'There is no furniture to clear'));
   if (!confirm(tr(`确定清空全部 ${n} 件家具 / 家电吗？\n墙体、地面材料和测量线会保留，可点「撤销」恢复。`, `Remove all ${n} furniture / appliance items?\nWalls, flooring and measurements are kept. You can Undo this.`))) return;
@@ -19723,7 +19778,7 @@ function syncPaneBtns(){
   $('#tgLib').classList.toggle('on', vis('lib')); $('#tgPanel').classList.toggle('on', vis('panel'));
   $('#tgLib').setAttribute('aria-expanded',String(vis('lib'))); $('#tgPanel').setAttribute('aria-expanded',String(vis('panel')));
   $('#tgLib').textContent=mobileLayout.matches ? tr('构件库','Library') : tr('◧ 构件库','◧ Library');
-  $('#tgPanel').textContent=mobileLayout.matches ? tr('属性','Edit') : tr('属性 ◨','Properties ◨');
+  $('#tgPanel').textContent=ui.editing ? (mobileLayout.matches ? tr('属性','Edit') : tr('属性 ◨','Properties ◨')) : tr('详情 ◨','Details ◨');
   $('#tgLib').title = vis('lib') ? tr('收起构件库 ( [ )', 'Hide library ( [ )') : tr('展开构件库 ( [ )', 'Show library ( [ )');
   $('#tgPanel').title = vis('panel') ? tr('收起属性面板 ( ] )', 'Hide properties ( ] )') : tr('展开属性面板 ( ] )', 'Show properties ( ] )');
   $('#stage').classList.toggle('drawer-panel', n && vis('panel'));   // 属性抽屉盖住画面时让出底部工具条
@@ -19806,10 +19861,10 @@ function bindFurnPanel(f){
 }
 
 /* ======================= 操作 ======================= */
-function select(sel){ ui.sel = sel; renderSel(); renderMep(); renderPanel(); }
+function select(sel){ ui.sel = sel; renderSel(); renderMep(); renderPanel(); if(!ui.editing && sel) drawer('panel',true); }
 function rotateSel(d){ if(ui.sel?.kind==='mep'){ rotateMep(d);return; } if (ui.sel?.kind==='furn') mutate(() => { const f = getF(ui.sel.id); f.rot = norm(f.rot + d); }); }
-function deleteSel(){ if(ui.sel?.kind==='mep'){ deleteMep();return; } if (ui.sel?.kind==='furn'){ const id = ui.sel.id; ui.sel = null; mutate(() => state.furniture = state.furniture.filter(f => f.id !== id)); } }
-function duplicateSel(){
+function deleteSel(){ if(!ui.editing) return; if(ui.sel?.kind==='mep'){ deleteMep();return; } if (ui.sel?.kind==='furn'){ const id = ui.sel.id; ui.sel = null; mutate(() => state.furniture = state.furniture.filter(f => f.id !== id)); } }
+function duplicateSel(){ if(!ui.editing) return;
   if(ui.sel?.kind==='mep'){ duplicateMep();return; }
   if (ui.sel?.kind !== 'furn') return;
   const f = getF(ui.sel.id), n = {...f, id:uid(), cx:f.cx+200, cy:f.cy+200};
@@ -19829,7 +19884,7 @@ function pushOut(f){
     if (!moved) return;
   }
 }
-function addItem(it, x, y){
+function addItem(it, x, y){ if(!ui.editing) return;
   const [type,name,w,d,color] = it, f = F(type,name,Math.round(x/10)*10,Math.round(y/10)*10,w,d,0,color);
   pushOut(f);
   ui.sel = {kind:'furn', id:f.id};
@@ -19837,7 +19892,7 @@ function addItem(it, x, y){
   closeDrawers();
   toast(tr(`已添加「${name}」${w}×${d}`, `Added "${nm(name)}" ${w}×${d}`));
 }
-function toggleWall(id){
+function toggleWall(id){ if(!ui.editing) return;
   const w = WALLS[+id.slice(1)];
   if (w[4]==='b') return toast(tr('承重墙（黑色）不可拆除', 'Load-bearing walls (black) cannot be removed'));
   if (w[4]==='u') return toast(tr('该墙承重属性待核实，当前不能标记拆除', 'Wall structure is unverified; removal is disabled'));
@@ -19851,6 +19906,7 @@ function toggleWall(id){
 }
 
 function setTool(t){
+  if(!ui.editing && t!=='select') return;
   if(t!=='mepPlace') ui.mepType=null;
   ui.tool = t; ui.mA = null; ui.mCur = null;
   svg.setAttribute('class', 'tool-' + t);
@@ -19941,7 +19997,7 @@ function endDrag(cancel){
     renderMeasure(); return;                   // 没拖动：保留起点，等第二次点击
   }
   if (d.kind === 'pan'){
-    if (!cancel && !d.moved && ui.tool === 'select') select(d.room ? {kind:'room', id:d.room} : null);
+    if (!cancel && !d.moved && ui.tool === 'select') select(d.browse ? d.selection : d.room ? {kind:'room', id:d.room} : null);
     return;
   }
   if(d.kind==='mepMove' && cancel){state=JSON.parse(d.before);renderAll();return;}
@@ -19963,6 +20019,12 @@ svg.addEventListener('pointerdown', e => {
   }
   if (pinch) return;
   const p = toMM(e), t = e.target;
+  if(!ui.editing){
+    const mep=t.closest('[data-mid]'),furn=t.closest('[data-fid]'),room=t.closest('[data-room]');
+    const selection=mep?{kind:'mep',id:mep.dataset.mid}:furn?{kind:'furn',id:furn.dataset.fid}:room?{kind:'room',id:room.dataset.room}:null;
+    drag={kind:'pan',browse:true,selection,sx:e.clientX,sy:e.clientY,x0:view.x0,y0:view.y0,moved:false};
+    svg.setPointerCapture(e.pointerId);return;
+  }
   if(ui.tool==='mepPlace'){ if(ui.mepType) addMep(ui.mepType,p.x,p.y);return; }
   const mepTarget=t.closest('[data-mid]');
   if(ui.tool==='select' && mepTarget){
@@ -20057,7 +20119,7 @@ svg.addEventListener('wheel', e => {
   const r = svg.getBoundingClientRect();
   zoomAt(view.s*Math.exp(-e.deltaY*(e.ctrlKey ? .01 : .0015)), e.clientX-r.left, e.clientY-r.top);
 }, {passive:false});
-svg.addEventListener('dblclick', e => { if (ui.tool==='select' && e.target.closest('[data-fid]')) rotateSel(90); });
+svg.addEventListener('dblclick', e => { if (ui.editing && ui.tool==='select' && e.target.closest('[data-fid]')) rotateSel(90); });
 svg.addEventListener('contextmenu', e => { if (ui.tool==='measure'){ e.preventDefault(); ui.mA = null; renderMeasure(); } });
 
 
@@ -20066,6 +20128,7 @@ document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea')) return;
   if (window.View3D?.walking()) return;
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if(!ui.editing && ((mod && ['z','y','d'].includes(k)) || (!mod && (['r','delete','backspace','m','x','['].includes(k) || k.startsWith('arrow'))))){e.preventDefault();return;}
   if (mod && k === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y'){ e.preventDefault(); redo(); return; }
   if (mod && k === 'd'){ e.preventDefault(); duplicateSel(); return; }
@@ -20104,7 +20167,7 @@ function buildLib(){
     `Furniture is drawn at real size (mm). ${mobileLayout.matches ? 'Tap to add; the library closes so you can drag the item into place. Swipe to browse, then select Properties to edit dimensions.' : COARSE ? 'Tap to place at the center, or hold and drag right onto the plan / 3D floor (swipe up/down to scroll).' : 'Click to add at the center, or drag onto the plan / 3D floor.'} Edit size and color after adding.`)}</div>`;
   buildMepLibrary();
   document.querySelectorAll('#lib .item').forEach(el => el.addEventListener('pointerdown', e => {
-    if (e.button) return;
+    if (e.button || !ui.editing) return;
     libDrag = {el, id:e.pointerId, sx:e.clientX, sy:e.clientY, it:itemOf(el), ghost:null};
   }));
 }
@@ -20191,7 +20254,10 @@ function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add
 /* ======================= 2D / 3D 切换 ======================= */
 let viewMode = '2d', switching = false;
 const is3D = () => viewMode === '3d';
-const TIPS = () => mobileLayout.matches
+const TIPS = () => !ui.editing
+  ? {'2d':tr('浏览模式 · 拖动平移、双指缩放 · 点击组件查看详情，确认后编辑','Browse · drag to pan, pinch to zoom · select a component and confirm to edit'),
+     '3d':tr('浏览模式 · 旋转 / 缩放场景 · 点击组件查看详情，确认后编辑','Browse · orbit / zoom · select a component and confirm to edit')}
+  : mobileLayout.matches
   ? {'2d':tr('单指平移 · 双指缩放 · 点选构件可编辑', 'Drag to pan · pinch to zoom · tap components to edit'),
      '3d':tr('单指旋转 · 双指缩放 · 更多中切换视角', 'Drag to orbit · pinch to zoom · views in More')}
   : COARSE
@@ -20228,7 +20294,7 @@ async function switchPlan(id,importedState){
     if(was3D) await setView('2d');
     activatePlanData(plan); STORE=planStoreKey(PLAN_ID); BOUNDS={...plan.bounds};
     state=importedState ? fixState(copyData(importedState)) : load() || defaultState();
-    ui.sel=null; ui.mA=null; ui.mCur=null; drag=null; touches.clear();
+    ui.editing=false; ui.sel=null; ui.mA=null; ui.mCur=null; drag=null; touches.clear();
     if(libDrag){ libDrag.ghost?.remove(); libDrag.el.classList.remove('dragging'); libDrag=null; }
     undoStack.length=0; redoStack.length=0; setTool('select');
     renderPlanOptions(); renderOpenings(); renderDims(); fitView(); renderAll();
@@ -20433,7 +20499,9 @@ $('#fullscreen').onclick = toggleFullscreen;
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(t => document.addEventListener(t, syncFullscreen));
 // 已从主屏幕以独立 App 方式打开时本就是全屏，隐藏按钮
 if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) $('#fullscreen').hidden = true;
-$('#tgLib').onclick = () => drawer('lib');
+$('#tgLib').onclick = () => {if(ui.editing) drawer('lib');};
+$('#editLayout').onclick=()=>{select(null);drawer('panel',true);};
+$('#finishEdit').onclick=finishEditMode;
 $('#tgPanel').onclick = () => drawer('panel');
 $('#mobileToolsBtn').onclick=()=>setMobileTools(!mobileToolsOpen);
 $('#closeTools').onclick=()=>setMobileTools(false);
@@ -20465,9 +20533,9 @@ addEventListener('resize',syncViewportHeight);
 syncViewportHeight();
 $('#exportPng').onclick = exportPNG;
 $('#exportJson').onclick = () => download(tr('户型装修方案', 'floor-plan-design') + '.json', new Blob([JSON.stringify(exportPlanDocument(), null, 2)], {type:'application/json'}));
-$('#importJson').onclick = () => $('#fileIn').click();
+$('#importJson').onclick = () => {if(ui.editing) $('#fileIn').click();};
 $('#fileIn').onchange = async e => {
-  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  const file=e.target.files[0]; e.target.value=''; if(!file || !ui.editing) return;
   let doc;
   try { doc=JSON.parse(await file.text()); }
   catch {
@@ -20478,7 +20546,7 @@ $('#fileIn').onchange = async e => {
   try { await importPlanDocument(doc); }
   catch(err){ toast(err.message); }
 };
-$('#reset').onclick = () => { if (confirm(tr('恢复为默认设计方案？（可撤销）', 'Reset to the default design? (undoable)'))){ const b = snap(); state = defaultState(); ui.sel = null; commit(b); renderAll(); } };
+$('#reset').onclick = () => { if(!ui.editing) return; if (confirm(tr('恢复为默认设计方案？（可撤销）', 'Reset to the default design? (undoable)'))){ const b = snap(); state = defaultState(); ui.sel = null; commit(b); renderAll(); } };
 // 横竖屏切换、表头换行等都会改变画布尺寸；尺寸从 0 恢复（如首次布局）时重新适应窗口
 // 其余尺寸变化（收起 / 展开面板等）保持画面中心不动
 let lastW = 0, lastH = 0;
@@ -20538,6 +20606,7 @@ let furnitureScene;
 let archFloor, archUp, furnG, labelG, lampG, mepG, colliders = [], selKey = null, selHelper = null;
 let sigArch = '', sigFurn = '', sigLabels = '', grow = 1, furnGrow = 1;
 const doors = [], keys = {};
+let finishFurnitureDrag=()=>{};
 
 /* ======================= 初始化 ======================= */
 function init(){
@@ -20594,14 +20663,14 @@ function init(){
   // 在父元素上用捕获阶段监听，赶在 OrbitControls 之前关掉它，避免同时旋转镜头
   let fdrag = null;
   host.addEventListener('pointerdown', e => {
-    if (e.target !== cv || !e.isPrimary || anim || opt.mode !== 'orbit' || ui.sel?.kind !== 'furn') return;
+    if (!ui.editing || e.target !== cv || !e.isPrimary || anim || opt.mode !== 'orbit' || ui.sel?.kind !== 'furn') return;
     const h = pick(e), f = h?.fid === ui.sel.id && getF(h.fid), g = f && groundAt(e.clientX, e.clientY);
     if (!g) return;
     fdrag = {id:f.id, pid:e.pointerId, sx:e.clientX, sy:e.clientY, ox:g.x - f.cx, oy:g.y - f.cy, before:snap(), moved:false};
     orbit.enabled = false; fly = null; cv.setPointerCapture(e.pointerId);
   }, true);
   cv.addEventListener('pointermove', e => {
-    if (!fdrag || e.pointerId !== fdrag.pid) return;
+    if (!ui.editing || !fdrag || e.pointerId !== fdrag.pid) return;
     if (!fdrag.moved && Math.hypot(e.clientX - fdrag.sx, e.clientY - fdrag.sy) < TAP) return;
     const f = getF(fdrag.id), g = groundAt(e.clientX, e.clientY); if (!f || !g) return;
     fdrag.moved = true; cv.style.cursor = 'grabbing';
@@ -20614,6 +20683,7 @@ function init(){
     const d = fdrag; fdrag = null; orbit.enabled = true; cv.style.cursor = '';
     if (d.moved){ commit(d.before); renderAll(); }
   };
+  finishFurnitureDrag=()=>{if(fdrag) endF({pointerId:fdrag.pid});};
   cv.addEventListener('pointerup', endF); cv.addEventListener('pointercancel', endF);
 
   cv.addEventListener('pointerup', e => {
@@ -22013,7 +22083,7 @@ function resetPlan(){
   sigArch=sigFurn=sigLabels=''; selKey=null; fly=null;
   syncCutBtns(); if(inited){ sync(true); setPose(isoWhole()); }
 }
-window.View3D = {enter, exit, relang, resetPlan, sync:() => sync(), shot, exportUSDZ, groundAt, flyToRoom:id => active && !anim && flyToRoom(id), walking:() => active && opt.mode === 'walk'};
+window.View3D = {enter, exit, relang, resetPlan, finishDrag:()=>finishFurnitureDrag(), sync:() => sync(), shot, exportUSDZ, groundAt, flyToRoom:id => active && !anim && flyToRoom(id), walking:() => active && opt.mode === 'walk'};
 </script>
 </body>
 </html>
