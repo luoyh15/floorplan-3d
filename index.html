@@ -19229,9 +19229,11 @@ function replaceSavedLayout(plan,next,backUp){
 function restoreWebsiteLayout(){
   if(switching || changingPlan)return false;
   const published=BUILTIN_PLANS.find(p=>p.id===PLAN_ID),plan=published || activePlan;
+  const next=defaultState(plan);
+  if(JSON.stringify(state)===JSON.stringify(next)){toast(tr('当前已是默认布局，原恢复备份已保留','Already at the default layout. The recovery copy is kept.'));return true;}
   const message=published?tr('恢复当前户型的线上默认布局？\n会替换这台浏览器里保存的当前布局。恢复前的布局会保留，可在「文件」中找回。','Restore the website default for this plan?\nThis replaces this browser’s saved layout. A recovery copy will be kept in File.'):tr('恢复当前自建户型的初始布局？\n恢复前的布局会保留，可在「文件」中找回。','Restore this custom plan’s initial layout?\nA recovery copy will be kept in File.');
   if(!confirm(message))return false;
-  if(!replaceSavedLayout(plan,defaultState(plan),true))return false;
+  if(!replaceSavedLayout(plan,next,true))return false;
   toast(published?tr('已恢复线上版本；原布局可在「文件」中找回','Website layout restored. Recover your previous layout from File.'):tr('已恢复初始方案；原布局可在「文件」中找回','Initial layout restored. Recover your previous layout from File.'));return true;
 }
 function recoverPreviousLayout(){

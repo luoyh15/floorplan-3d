@@ -238,6 +238,7 @@ test('saved changes can restore the website layout after reload and recover the 
   const recoveryKey=b.run('layoutRecoveryKey(PLAN_ID)'),store=b.run('STORE'),snapshotKey=b.run('planSnapshotKey(PLAN_ID)');
   assert.equal(b.w.localStorage.getItem(recoveryKey),moved);assert.equal(b.w.localStorage.getItem(store),original);assert.deepEqual(JSON.parse(b.w.localStorage.getItem(snapshotKey)).state,JSON.parse(original));
   assert.equal(b.w.document.getElementById('recoverLayout').hidden,false);
+  const restoredStorage=storageEntries(b),restoredHistory=b.run('undoStack.length');b.click('reset');assert.deepEqual(storageEntries(b),restoredStorage);assert.equal(b.run('undoStack.length'),restoredHistory);assert.equal(b.w.localStorage.getItem(recoveryKey),moved);
   await b.run("switchPlan('original')");assert.equal(b.w.document.getElementById('recoverLayout').hidden,true);
   await b.run("switchPlan('home-renovation')");assert.equal(b.w.document.getElementById('recoverLayout').hidden,false);
   const c=app(storageEntries(b));t.after(c.close);c.w.confirm=()=>true;c.click('recoverLayout');assert.equal(c.run('JSON.stringify(state)'),moved);assert.equal(c.run('ui.editing'),false);
