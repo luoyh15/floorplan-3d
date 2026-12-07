@@ -62,7 +62,7 @@ test('browsing drag pans the plan and cannot move furniture or run edit shortcut
   a.drag(80,60,'touch');assert.notEqual(a.run('view.x0'),x);
   for(const key of ['Delete','Backspace','r','ArrowRight','m','x'])a.key(key);
   a.key('d',{ctrlKey:true});a.key('z',{ctrlKey:true});a.key('y',{ctrlKey:true});
-  a.click('clearAll');a.click('reset');
+  a.click('clearAll');
   assert.equal(a.run('JSON.stringify(state)'),before);
   assert.equal(a.run('undoStack.length'),0);
   assert.equal(a.run('ui.tool'),'select');
@@ -224,4 +224,35 @@ test('3D loads only on demand, blocks duplicate switches and recovers after down
   const a=app();t.after(a.close);const before=a.run('JSON.stringify(state)');let requests=0,ready;a.w.loadView3D=()=>{requests++;return new Promise(resolve=>{ready=resolve;});};
   assert.equal(requests,0);const pending=a.run("setView('3d')");assert.equal(requests,1);assert.equal(a.run('switching'),true);await a.run("setView('3d')");assert.equal(requests,1);assert.equal(a.run('viewMode'),'2d');let enters=0,exits=0;a.w.View3D={enter:async()=>{enters++;},exit:async()=>{exits++;}};ready(a.w.View3D);await pending;assert.equal(a.run('viewMode'),'3d');assert.equal(a.run('switching'),false);assert.equal(enters,1);await a.run("setView('2d')");assert.equal(exits,1);assert.equal(a.run('JSON.stringify(state)'),before);
   const b=app();t.after(b.close);b.w.loadView3D=async()=>{throw Error('Download failed');};await b.run("setView('3d')");assert.equal(b.run('viewMode'),'2d');assert.equal(b.run('switching'),false);assert.equal(b.w.document.body.classList.contains('busy'),false);assert.match(b.w.document.getElementById('toast').textContent,/加载失败/);b.w.loadView3D=async()=>{b.w.View3D={enter:async()=>{},exit:async()=>{}};return b.w.View3D;};await b.run("setView('3d')");assert.equal(b.run('viewMode'),'3d');
+});
+
+const storageEntries=a=>Object.fromEntries(Array.from({length:a.w.localStorage.length},(_,i)=>{const k=a.w.localStorage.key(i);return[k,a.w.localStorage.getItem(k)];}));
+
+test('saved changes can restore the website layout after reload and recover the old layout after another reload',async t=>{
+  const a=app({'huxing-active-plan-v1':'home-renovation'});t.after(a.close);
+  const original=a.run('JSON.stringify(state)');a.tap();a.click('confirmEdit');a.drag();a.click('savePlan');a.click('finishEdit');
+  const moved=a.run('JSON.stringify(state)');assert.notEqual(moved,original);
+  const b=app(storageEntries(a));t.after(b.close);assert.equal(b.run('undoStack.length'),0);assert.equal(b.run('ui.editing'),false);
+  assert.notEqual(b.w.getComputedStyle(b.w.document.getElementById('reset')).display,'none');assert.match(b.w.document.getElementById('reset').textContent,/恢复线上版本/);
+  b.w.confirm=()=>true;b.click('reset');assert.equal(b.run('JSON.stringify(state)'),original);assert.equal(b.run('ui.editing'),false);
+  const recoveryKey=b.run('layoutRecoveryKey(PLAN_ID)'),store=b.run('STORE'),snapshotKey=b.run('planSnapshotKey(PLAN_ID)');
+  assert.equal(b.w.localStorage.getItem(recoveryKey),moved);assert.equal(b.w.localStorage.getItem(store),original);assert.deepEqual(JSON.parse(b.w.localStorage.getItem(snapshotKey)).state,JSON.parse(original));
+  assert.equal(b.w.document.getElementById('recoverLayout').hidden,false);
+  await b.run("switchPlan('original')");assert.equal(b.w.document.getElementById('recoverLayout').hidden,true);
+  await b.run("switchPlan('home-renovation')");assert.equal(b.w.document.getElementById('recoverLayout').hidden,false);
+  const c=app(storageEntries(b));t.after(c.close);c.w.confirm=()=>true;c.click('recoverLayout');assert.equal(c.run('JSON.stringify(state)'),moved);assert.equal(c.run('ui.editing'),false);
+  assert.equal(c.w.localStorage.getItem(recoveryKey),moved);c.run('enterEditMode()');c.click('undo');assert.equal(c.run('JSON.stringify(state)'),original);
+});
+
+test('canceling a website restore leaves state, storage and history untouched',t=>{
+  const a=app({'huxing-active-plan-v1':'home-renovation'});t.after(a.close);a.run('state.furniture[0].cx+=50;saveCurrentPlan()');
+  const state=a.run('JSON.stringify(state)'),storage=storageEntries(a);let confirmations=0;a.w.confirm=()=>{confirmations++;return false;};a.click('reset');
+  assert.equal(confirmations,1);assert.equal(a.run('JSON.stringify(state)'),state);assert.deepEqual(storageEntries(a),storage);assert.equal(a.run('undoStack.length'),0);assert.equal(a.w.document.getElementById('recoverLayout').hidden,true);
+});
+
+test('a failed restore rolls back all saved keys and retains the edited layout',t=>{
+  const a=app({'huxing-active-plan-v1':'home-renovation'});t.after(a.close);a.run('state.furniture[0].cx+=50;saveCurrentPlan()');
+  const state=a.run('JSON.stringify(state)'),storage=storageEntries(a),snapshot=a.run('planSnapshotKey(PLAN_ID)'),prototype=Object.getPrototypeOf(a.w.localStorage),set=prototype.setItem;let fail=true;
+  prototype.setItem=function(key,value){if(fail&&key===snapshot){fail=false;throw new a.w.DOMException('Quota exceeded','QuotaExceededError');}return set.call(this,key,value);};
+  a.w.confirm=()=>true;a.click('reset');assert.equal(fail,false);assert.equal(a.run('JSON.stringify(state)'),state);assert.deepEqual(storageEntries(a),storage);assert.equal(a.run('undoStack.length'),0);assert.equal(a.w.document.getElementById('recoverLayout').hidden,true);
 });

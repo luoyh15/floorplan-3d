@@ -5343,9 +5343,13 @@
       {
         "zh": "所有衣柜统一使用卧室A、B现有的通用衣柜模板及浅色柜体配色；卧室C原衣柜和进门嵌入式衣柜不再使用单独的二维对开门画法。各柜位置、宽深高、朝向及已有柜门数量保持。",
         "en": "All wardrobes use the existing standard wardrobe template and light finish from bedrooms A and B. Bedroom C main and entrance wardrobes no longer use a separate paired-door 2D symbol. Placement, dimensions, orientation and existing leaf counts stay unchanged."
+      },
+      {
+        "zh": "卧室B嵌入式衣柜按现有三侧墙面填满凹位：长度由2000调整为2150毫米，深600毫米；北端贴上侧墙下沿11894，南端贴南墙内沿14044，柜背贴右墙内面12243，柜门面仍为11643。取消两端原13及137毫米间隙；柜前1100毫米通道、房间实测尺寸、墙体、门窗及衣柜模板保持。2150毫米取现有模型凹位跨度，现场定制前待复核。",
+        "en": "Bedroom B built-in wardrobe fills the existing three-wall recess: length changes from 2000 to 2150 mm, depth stays 600 mm. Ends meet Y=11894 and Y=14044, back meets X=12243, and front remains X=11643. Former 13 and 137 mm end gaps are removed. The 1100 mm front clearance, measured room dimensions, walls, openings and wardrobe template stay fixed. The 2150 mm length follows the current modeled recess and requires site verification before fabrication."
       }
     ],
-    "revision": 54,
+    "revision": 55,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -5381,7 +5385,9 @@
       "radiatorBottom": 0,
       "radiatorTop": 1020,
       "radiatorFloorMounted": true,
-      "radiatorWallProjection": 150
+      "radiatorWallProjection": 150,
+      "wardrobeLength": 2150,
+      "wardrobeLengthMeasured": false
     },
     "annotations": [
       {
@@ -11162,11 +11168,35 @@
         "fmw3b6z61111",
         "fmw3b6q15110"
       ]
+    },
+    "bedroomBWardrobeFit": {
+      "revision": 55,
+      "furnitureId": "fmw3b6q15110",
+      "wallIndices": [
+        43,
+        45,
+        32
+      ],
+      "rect": [
+        11643,
+        11894,
+        12243,
+        14044
+      ],
+      "pose": {
+        "cx": 11943,
+        "cy": 12969,
+        "w": 2150,
+        "d": 600,
+        "rot": 90
+      },
+      "lengthMeasured": false,
+      "dimensionReference": "existing-wall-recess"
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 54,
+    "planRevision": 55,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -11493,8 +11523,8 @@
         "type": "wardrobe",
         "name": "衣柜",
         "cx": 11943,
-        "cy": 12907,
-        "w": 2000,
+        "cy": 12969,
+        "w": 2150,
         "d": 600,
         "rot": 90,
         "color": "#fff2d5",
