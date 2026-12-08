@@ -1,0 +1,22 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),doc=JSON.parse(fs.readFileSync(path.join(root,'floorplans/home-renovation.json'),'utf8'));
+function runtime(){const code=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1],ctx=vm.createContext({setTimeout,clearTimeout,localStorage:{getItem:()=>null,setItem(){},removeItem(){}},document:{querySelector:()=>({})},matchMedia:()=>({matches:false}),window:{}});vm.runInContext(code.slice(0,code.indexOf('/* ======================= 颜色')),ctx);const run=s=>vm.runInContext(s,ctx);run('activatePlanData(RENOVATION_DOCUMENT.plan);state=copyData(RENOVATION_DOCUMENT.state)');return run;}
+test('confirmed new points match their neighboring panel edges and top elevations',()=>{
+ const p=doc.plan,get=id=>doc.state.furniture.find(f=>f.id===id),low=get('store-window-socket-2'),socket=get('store-ac-socket'),ac=get('hvac-bed-c'),sw=get('bed-c-hvac-main-passage-switch');
+ assert.equal(socket.cx-socket.w/2,low.cx-low.w/2);assert.equal(socket.cx+socket.w/2,low.cx+low.w/2);assert.equal(socket.cy,low.cy);assert.equal(socket.scanElevation+socket.scanHeight,2400);assert.equal(socket.supply,'always-on');
+ assert.equal(sw.cx-sw.w/2,ac.cx+ac.w/2);assert.equal(sw.cy,ac.cy);assert.equal(sw.scanElevation+sw.scanHeight,1300);assert.equal(sw.multiControl,true);
+ assert.equal(p.storageDepthSpec.southFinishedFace-p.storageDepthSpec.northFinishedFace,2500);assert.equal(p.storageDepthSpec.dimensionVisible,false);assert.equal(low.cy+low.d/2,p.storageDepthSpec.southFinishedFace);
+ const bed=get('store-bedside-switch');assert.equal(bed.cy-bed.w/2-p.storageDepthSpec.northFinishedFace,1000);
+});
+test('new two-gang multi-control synchronizes all four locations and leaves AC power and other rooms unchanged',()=>{
+ const run=runtime();run("const savedSocket=JSON.stringify(state.furniture.find(f=>f.id==='store-ac-socket'));const other=state.bedroomBMainOn;applyBedroomCSwitch(state,activePlan,'bed-c-hvac-main-passage-switch',0)");
+ assert.equal(run('state.bedroomCMainOn'),false);assert.equal(run('state.bedroomCPassageOn'),true);assert.equal(run("state.furniture.find(f=>f.id==='bed-c-left-switch').switchStates[0]"),false);
+ run("applyBedroomCSwitch(state,activePlan,'bed-c-hvac-main-passage-switch',1)");assert.equal(run('state.bedroomCPassageOn'),false);assert.equal(run("state.furniture.find(f=>f.id==='bed-c-entry-switch').switchStates[1]"),false);
+ run("applyBedroomCSwitch(state,activePlan,'bed-c-right-switch',0)");assert.equal(run("state.furniture.find(f=>f.id==='bed-c-hvac-main-passage-switch').switchStates[0]"),true);assert.equal(run('state.bedroomBMainOn===other'),true);assert.equal(run("JSON.stringify(state.furniture.find(f=>f.id==='store-ac-socket'))===savedSocket"),true);
+ assert.equal(run("applyBedroomCSwitch(state,activePlan,'bed-c-hvac-main-passage-switch',2)"),false);
+});
+test('revision 65 saves upgrade once, preserve local poses and switch state, and retain later edits',()=>{
+ const run=runtime();run("state.planRevision=65;state.furniture=state.furniture.filter(f=>!['store-ac-socket','bed-c-hvac-main-passage-switch'].includes(f.id));for(const m of activePlan.pointDrawingSync66.fixtureMoves)state.furniture.find(f=>f.id===m.id).cy=m.beforeCy;state.furniture[0].cx+=123;const other=state.furniture[0].cx;state.furniture.find(f=>f.id==='store-window-socket-2').cx+=15;state.furniture.find(f=>f.id==='hvac-bed-c').cx+=20;state.bedroomCMainOn=false;state.bedroomCPassageOn=false;state=fixState(state)");
+ assert.equal(run('state.planRevision'),66);assert.equal(run('state.furniture[0].cx===other'),true);assert.equal(run("state.furniture.find(f=>f.id==='store-ac-socket').cx===state.furniture.find(f=>f.id==='store-window-socket-2').cx"),true);assert.equal(run("state.furniture.find(f=>f.id==='bed-c-hvac-main-passage-switch').cx-state.furniture.find(f=>f.id==='hvac-bed-c').cx"),86);assert.equal(run("state.furniture.find(f=>f.id==='bed-c-hvac-main-passage-switch').switchStates.every(v=>v===false)"),true);
+ run("state.furniture.find(f=>f.id==='store-ac-socket').scanElevation+=10;state.furniture.find(f=>f.id==='bed-c-hvac-main-passage-switch').cx+=10;const once=JSON.stringify(state);state=fixState(state)");assert.equal(run('JSON.stringify(state)===once'),true);
+});

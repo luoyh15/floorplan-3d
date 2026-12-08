@@ -18,7 +18,7 @@ test('explicitly mounted storage wall AC fits its 2400 to 2700 mm elevation with
   const build=await builder(),current=JSON.parse(fs.readFileSync(path.join(root,'floorplans/home-renovation.json'),'utf8')),f=current.state.furniture.find(f=>f.id==='store-wall-ac'),g=build(f);
   g.position.set(f.cx/1000,f.scanElevation/1000,f.cy/1000);g.rotation.set(0,-f.rot*Math.PI/180,0);
   const b=new THREE.Box3().setFromObject(g,true);
-  for(const [value,expected]of [[b.min.y*1000,2400],[b.max.y*1000,2700],[b.max.z*1000,2919],[(b.max.x-b.min.x)*1000,900]])assert.ok(Math.abs(value-expected)<.02,`${value} vs ${expected}`);
+  for(const [value,expected]of [[b.min.y*1000,2400],[b.max.y*1000,2700],[b.max.z*1000,current.plan.storageDepthSpec.southFinishedFace],[(b.max.x-b.min.x)*1000,900]])assert.ok(Math.abs(value-expected)<.02,`${value} vs ${expected}`);
   g.traverse(o=>o.geometry?.dispose());
 });
 

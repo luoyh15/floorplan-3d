@@ -1,6 +1,6 @@
 {
   "format": "floorplan-3d",
-  "version": 3,
+  "version": 2,
   "plan": {
     "id": "home-renovation",
     "name": "我家-装修版",
@@ -43,7 +43,7 @@
       [
         8211,
         2919,
-        9902,
+        9802,
         3192,
         "e"
       ],
@@ -77,49 +77,49 @@
       ],
       [
         10702,
-        2919,
+        2752,
         11196,
-        3192,
+        3025,
         "e",
         [
           [
             10702,
-            3192
+            3025
           ],
           [
             11003,
-            3192
+            3025
           ],
           [
             11003,
-            3087
+            2920
           ],
           [
             11196,
-            3087
+            2920
           ],
           [
             11196,
-            2919
+            2752
           ],
           [
             10702,
-            2919
+            2752
           ]
         ]
       ],
       [
         12096,
-        2919,
+        2752,
         12476.5,
-        3192,
+        3025,
         "e"
       ],
       [
         10835,
-        3108,
+        2941,
         11003,
-        3234,
+        3067,
         "e"
       ],
       [
@@ -646,6 +646,13 @@
         16380,
         2609,
         "e"
+      ],
+      [
+        9802,
+        2752,
+        9902,
+        3025,
+        "e"
       ]
     ],
     "windows": [
@@ -667,11 +674,11 @@
         "id": "W02_STORE_SOUTH",
         "a": [
           9902,
-          3045
+          2878
         ],
         "b": [
           10702,
-          3045
+          2878
         ],
         "t": 147,
         "sill": 0.9,
@@ -684,7 +691,7 @@
         "id": "W03_BALCONY_B_WEST",
         "a": [
           10929.5,
-          3192
+          3025
         ],
         "b": [
           10929.5,
@@ -1157,13 +1164,13 @@
         "name": "保姆房门",
         "rect": [
           11196,
-          2919,
+          2752,
           12096,
-          3192
+          3025
         ],
         "h": [
           12096,
-          3045
+          2878
         ],
         "c": [
           -1,
@@ -2277,27 +2284,27 @@
         "poly": [
           [
             11003,
-            3087
+            2920
           ],
           [
             11196,
-            3087
+            2920
           ],
           [
             11196,
-            3045
+            2878
           ],
           [
             12096,
-            3045
+            2878
           ],
           [
             12096,
-            3192
+            3025
           ],
           [
             12303,
-            3192
+            3025
           ],
           [
             12303,
@@ -2407,43 +2414,43 @@
           ],
           [
             12303,
-            2919
+            2752
           ],
           [
             12096,
-            2919
+            2752
           ],
           [
             12096,
-            3045
+            2878
           ],
           [
             11196,
-            3045
+            2878
           ],
           [
             11196,
-            2919
+            2752
           ],
           [
             10702,
-            2919
+            2752
           ],
           [
             10702,
-            2971.5
+            2804.5
           ],
           [
             9902,
-            2971.5
+            2804.5
           ],
           [
             9902,
-            2919
+            2752
           ],
           [
             9802,
-            2919
+            2752
           ],
           [
             9802,
@@ -2465,7 +2472,7 @@
         "mat": "wood",
         "at": [
           11025,
-          1659
+          1502
         ]
       },
       {
@@ -4644,6 +4651,34 @@
         "leftEdgeClearance": 100
       },
       {
+        "id": "bed-c-hvac-main-passage-switch",
+        "type": "bedSwitch2",
+        "name": "主灯与过道灯双开多控",
+        "cx": 6109,
+        "cy": 9700,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "electricalRoom": "BED_C",
+        "roomId": "BED_C",
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "requestedCenterHeight": 1257,
+        "productDimensionsMeasured": false,
+        "adjacentFixtureId": "hvac-bed-c",
+        "panelGap": 0,
+        "multiControl": true,
+        "leftWallEdgeClearance": 186,
+        "switchStates": [
+          true,
+          true
+        ]
+      },
+      {
         "id": "hvac-bed-a",
         "type": "hvacControl",
         "name": "空调控制面板",
@@ -5060,7 +5095,7 @@
         "type": "bedSocket",
         "name": "窗边五孔插座1",
         "cx": 10845,
-        "cy": 2913,
+        "cy": 2746,
         "w": 86,
         "d": 12,
         "rot": 180,
@@ -5085,7 +5120,7 @@
         "type": "bedSocket",
         "name": "窗边五孔插座2",
         "cx": 10931,
-        "cy": 2913,
+        "cy": 2746,
         "w": 86,
         "d": 12,
         "rot": 180,
@@ -5106,11 +5141,38 @@
         "windowEdgeClearance": 186
       },
       {
+        "id": "store-ac-socket",
+        "type": "bedSocket",
+        "name": "空调专用插座",
+        "cx": 10931,
+        "cy": 2746,
+        "w": 86,
+        "d": 12,
+        "rot": 180,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 2314,
+        "electricalPoint": true,
+        "electricalRoom": "STORE",
+        "roomId": "STORE",
+        "heightReference": "top",
+        "requestedMountHeight": 2400,
+        "requestedCenterHeight": 2357,
+        "supply": "always-on",
+        "socketKind": "dedicated-ac",
+        "purpose": "air-conditioner",
+        "productDimensionsMeasured": false,
+        "heightProvisional": false,
+        "adjacentFixtureId": "store-window-socket-2",
+        "horizontalAlignment": "matching-left-and-right-edges",
+        "rightWallEdgeClearance": 1086
+      },
+      {
         "id": "store-entry-switch",
         "type": "bedSwitch1",
         "name": "门口主灯双控",
         "cx": 11053,
-        "cy": 2913,
+        "cy": 2746,
         "w": 86,
         "d": 12,
         "rot": 180,
@@ -5156,7 +5218,10 @@
         ],
         "wallReference": "east-bed-head-wall",
         "headboardClearancePending": false,
-        "bedEdgeClearance": 100
+        "bedEdgeClearance": 100,
+        "wallEdgeReference": "north-inner-finished-face",
+        "requestedWallEdgeClearance": 1000,
+        "positionReference": "wall-edge"
       },
       {
         "id": "store-bedside-socket",
@@ -5184,14 +5249,17 @@
         "holeCount": 5,
         "wallReference": "east-bed-head-wall",
         "headboardClearancePending": false,
-        "bedEdgeClearance": 186
+        "bedEdgeClearance": 186,
+        "wallEdgeReference": "north-inner-finished-face",
+        "requestedWallEdgeClearance": 1086,
+        "positionReference": "wall-edge"
       },
       {
         "id": "store-wall-ac",
         "type": "acwall",
         "name": "挂机空调",
         "cx": 10302,
-        "cy": 2794,
+        "cy": 2627,
         "w": 900,
         "d": 250,
         "rot": 180,
@@ -5543,11 +5611,11 @@
         "en": "The upper-half-glazed kitchen/balcony B door opens into the kitchen. From the kitchen facing the balcony, the balcony B light switch is on the kitchen-side wall to the right, 100 mm from the opening to the nearest panel edge (143 mm to center), top 1300 mm. It controls balcony B only."
       },
       {
-        "zh": "保姆房右墙内侧拉齐至X=12303，与厨房旁下段墙内面共线；上段外墙平移60毫米并保留252毫米原厚度。预留单人床贴到拉直后的床头墙。床头开关移到床侧边外，面板近床边净距100毫米，插座紧邻其后；面板上沿850毫米、中心807毫米。",
-        "en": "Align the storage east inner wall to X=12303, flush with the lower wall beside the kitchen. Shift the upper exterior wall by 60 mm while preserving its 252 mm thickness. Keep the future bed against the straightened wall. Put the bedside switch outside the bed side, 100 mm clear from bed edge to nearest panel edge, followed by the socket. Panel tops remain 850 mm, centers 807 mm."
+        "zh": "同步点位图：保姆房进深按2500毫米示意，不标进深尺寸，房间真实尺寸尚未复核。床头开关左沿距室内正视左墙1000毫米，插座在右侧相接，上沿850毫米。窗与房门横墙新增空调专用插座，与室内正视低位双插座左侧那块左右沿对齐，上沿2400毫米。主卧空调面板右侧增加双开多控，面板相接、上沿1300毫米，分别控制主灯和主卧内过道灯，并与原有控制点同步。",
+        "en": "Sync the point drawings: illustrate the nanny room at 2500 mm depth without a depth label; room dimensions remain unverified. Bedside switch left edge is 1000 mm from the room-facing left wall, with the socket touching on its right and tops at 850 mm. Add a dedicated AC socket above the left low socket in the wall elevation, matching both side edges, top 2400 mm. Add a touching two-gang multi-location main/passage control to the right of the primary-bedroom AC panel, top 1300 mm, synchronized with existing controls."
       }
     ],
-    "revision": 65,
+    "revision": 66,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -9957,7 +10025,8 @@
         "bed-c-innerwall-data",
         "bed-c-innerwall-socket-1",
         "bed-c-innerwall-socket-2",
-        "bed-c-curtain-socket"
+        "bed-c-curtain-socket",
+        "bed-c-hvac-main-passage-switch"
       ],
       "rowOrders": {
         "left": [
@@ -10011,6 +10080,14 @@
             "main",
             "passage"
           ]
+        },
+        {
+          "id": "bed-c-hvac-main-passage-switch",
+          "label": "空调面板旁双开多控",
+          "targets": [
+            "main",
+            "passage"
+          ]
         }
       ],
       "mainFixture": {
@@ -10027,7 +10104,8 @@
           10144
         ]
       },
-      "networkModuleRemoved": true
+      "networkModuleRemoved": true,
+      "controlLocationCount": 4
     },
     "bedroomCMainOn": true,
     "bedroomCPassageOn": true,
@@ -12103,7 +12181,7 @@
       ]
     },
     "storageElectrical": {
-      "revision": 64,
+      "revision": 66,
       "roomId": "STORE",
       "windowId": "W02_STORE_SOUTH",
       "windowWidth": 800,
@@ -12115,7 +12193,7 @@
           "type": "bedSocket",
           "name": "窗边五孔插座1",
           "cx": 10845,
-          "cy": 2913,
+          "cy": 2746,
           "w": 86,
           "d": 12,
           "rot": 180,
@@ -12140,7 +12218,7 @@
           "type": "bedSocket",
           "name": "窗边五孔插座2",
           "cx": 10931,
-          "cy": 2913,
+          "cy": 2746,
           "w": 86,
           "d": 12,
           "rot": 180,
@@ -12165,7 +12243,7 @@
           "type": "bedSwitch1",
           "name": "门口主灯双控",
           "cx": 11053,
-          "cy": 2913,
+          "cy": 2746,
           "w": 86,
           "d": 12,
           "rot": 180,
@@ -12205,7 +12283,10 @@
           "futureBedPoint": true,
           "wallReference": "east-bed-head-wall",
           "headboardClearancePending": false,
-          "bedEdgeClearance": 100
+          "bedEdgeClearance": 100,
+          "wallEdgeReference": "north-inner-finished-face",
+          "requestedWallEdgeClearance": 1000,
+          "positionReference": "wall-edge"
         },
         {
           "id": "store-bedside-socket",
@@ -12233,14 +12314,17 @@
           "holeCount": 5,
           "wallReference": "east-bed-head-wall",
           "headboardClearancePending": false,
-          "bedEdgeClearance": 186
+          "bedEdgeClearance": 186,
+          "wallEdgeReference": "north-inner-finished-face",
+          "requestedWallEdgeClearance": 1086,
+          "positionReference": "wall-edge"
         },
         {
           "id": "store-wall-ac",
           "type": "acwall",
           "name": "挂机空调",
           "cx": 10302,
-          "cy": 2794,
+          "cy": 2627,
           "w": 900,
           "d": 250,
           "rot": 180,
@@ -12255,6 +12339,61 @@
           "heightProvisional": true,
           "installationClearancePending": true,
           "windowId": "W02_STORE_SOUTH"
+        },
+        {
+          "id": "store-ac-socket",
+          "type": "bedSocket",
+          "name": "空调专用插座",
+          "cx": 10931,
+          "cy": 2746,
+          "w": 86,
+          "d": 12,
+          "rot": 180,
+          "color": "#f5f3eb",
+          "scanHeight": 86,
+          "scanElevation": 2314,
+          "electricalPoint": true,
+          "electricalRoom": "STORE",
+          "roomId": "STORE",
+          "heightReference": "top",
+          "requestedMountHeight": 2400,
+          "requestedCenterHeight": 2357,
+          "supply": "always-on",
+          "socketKind": "dedicated-ac",
+          "purpose": "air-conditioner",
+          "productDimensionsMeasured": false,
+          "heightProvisional": false,
+          "adjacentFixtureId": "store-window-socket-2",
+          "horizontalAlignment": "matching-left-and-right-edges",
+          "rightWallEdgeClearance": 1086
+        },
+        {
+          "id": "bed-c-hvac-main-passage-switch",
+          "type": "bedSwitch2",
+          "name": "主灯与过道灯双开多控",
+          "cx": 6109,
+          "cy": 9700,
+          "w": 86,
+          "d": 12,
+          "rot": 0,
+          "color": "#f5f3eb",
+          "scanHeight": 86,
+          "scanElevation": 1214,
+          "electricalPoint": true,
+          "electricalRoom": "BED_C",
+          "roomId": "BED_C",
+          "heightReference": "top",
+          "requestedMountHeight": 1300,
+          "requestedCenterHeight": 1257,
+          "productDimensionsMeasured": false,
+          "adjacentFixtureId": "hvac-bed-c",
+          "panelGap": 0,
+          "multiControl": true,
+          "leftWallEdgeClearance": 186,
+          "switchStates": [
+            true,
+            true
+          ]
         }
       ],
       "fixtureIds": [
@@ -12263,7 +12402,8 @@
         "store-entry-switch",
         "store-bedside-switch",
         "store-bedside-socket",
-        "store-wall-ac"
+        "store-wall-ac",
+        "store-ac-socket"
       ],
       "switches": [
         {
@@ -12300,7 +12440,12 @@
       "bedsideWall": "east",
       "panelBedEdgeClearance": 100,
       "panelTopHeight": 850,
-      "headboardClearancePending": false
+      "headboardClearancePending": false,
+      "bedsideReference": "left-finished-wall-to-switch-left-edge",
+      "bedsideWallEdgeClearance": 1000,
+      "acSocketTopHeight": 2400,
+      "acPowerPointProvided": true,
+      "acDrainagePending": true
     },
     "storageWindowSpec": {
       "revision": 61,
@@ -12345,7 +12490,7 @@
       ]
     },
     "storageBedsideWallSpec": {
-      "revision": 64,
+      "revision": 66,
       "roomId": "STORE",
       "wall": "east",
       "wallFace": 12303,
@@ -12356,7 +12501,7 @@
         ],
         [
           12303,
-          2919
+          2752
         ]
       ],
       "fixtures": [
@@ -12377,7 +12522,10 @@
       "panelBottomHeight": 764,
       "bedSouthEdge": 1152,
       "panelBedEdgeClearance": 100,
-      "headboardClearancePending": false
+      "headboardClearancePending": false,
+      "reference": "north-wall-finished-face",
+      "switchLeftEdgeClearance": 1000,
+      "socketLeftEdgeClearance": 1086
     },
     "balconyBElectrical": {
       "revision": 63,
@@ -12443,11 +12591,102 @@
       "bedSouthEdge": 1152,
       "panelBedEdgeClearance": 100,
       "panelTopHeight": 850
+    },
+    "storageDepthSpec": {
+      "revision": 66,
+      "depth": 2500,
+      "northFinishedFace": 252,
+      "southFinishedFace": 2752,
+      "measured": false,
+      "dimensionVisible": false,
+      "wallReturnIndex": 67
+    },
+    "pointDrawingSync66": {
+      "revision": 66,
+      "fixtureMoves": [
+        {
+          "id": "store-window-socket-1",
+          "beforeCy": 2913,
+          "afterCy": 2746
+        },
+        {
+          "id": "store-window-socket-2",
+          "beforeCy": 2913,
+          "afterCy": 2746
+        },
+        {
+          "id": "store-entry-switch",
+          "beforeCy": 2913,
+          "afterCy": 2746
+        },
+        {
+          "id": "store-wall-ac",
+          "beforeCy": 2794,
+          "afterCy": 2627
+        }
+      ],
+      "acSocket": {
+        "id": "store-ac-socket",
+        "type": "bedSocket",
+        "name": "空调专用插座",
+        "cx": 10931,
+        "cy": 2746,
+        "w": 86,
+        "d": 12,
+        "rot": 180,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 2314,
+        "electricalPoint": true,
+        "electricalRoom": "STORE",
+        "roomId": "STORE",
+        "heightReference": "top",
+        "requestedMountHeight": 2400,
+        "requestedCenterHeight": 2357,
+        "supply": "always-on",
+        "socketKind": "dedicated-ac",
+        "purpose": "air-conditioner",
+        "productDimensionsMeasured": false,
+        "heightProvisional": false,
+        "adjacentFixtureId": "store-window-socket-2",
+        "horizontalAlignment": "matching-left-and-right-edges",
+        "rightWallEdgeClearance": 1086
+      },
+      "masterSwitch": {
+        "id": "bed-c-hvac-main-passage-switch",
+        "type": "bedSwitch2",
+        "name": "主灯与过道灯双开多控",
+        "cx": 6109,
+        "cy": 9700,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "electricalRoom": "BED_C",
+        "roomId": "BED_C",
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "requestedCenterHeight": 1257,
+        "productDimensionsMeasured": false,
+        "adjacentFixtureId": "hvac-bed-c",
+        "panelGap": 0,
+        "multiControl": true,
+        "leftWallEdgeClearance": 186,
+        "switchStates": [
+          true,
+          true
+        ]
+      },
+      "horizontalReference": "door-or-wall-finished-face-to-panel-edge",
+      "verticalReference": "finished-floor-to-panel-top"
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 65,
+    "planRevision": 66,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -14706,6 +14945,34 @@
         "leftEdgeClearance": 100
       },
       {
+        "id": "bed-c-hvac-main-passage-switch",
+        "type": "bedSwitch2",
+        "name": "主灯与过道灯双开多控",
+        "cx": 6109,
+        "cy": 9700,
+        "w": 86,
+        "d": 12,
+        "rot": 0,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "electricalRoom": "BED_C",
+        "roomId": "BED_C",
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "requestedCenterHeight": 1257,
+        "productDimensionsMeasured": false,
+        "adjacentFixtureId": "hvac-bed-c",
+        "panelGap": 0,
+        "multiControl": true,
+        "leftWallEdgeClearance": 186,
+        "switchStates": [
+          true,
+          true
+        ]
+      },
+      {
         "id": "hvac-bed-a",
         "type": "hvacControl",
         "name": "空调控制面板",
@@ -15029,7 +15296,7 @@
         "type": "bedSocket",
         "name": "窗边五孔插座1",
         "cx": 10845,
-        "cy": 2913,
+        "cy": 2746,
         "w": 86,
         "d": 12,
         "rot": 180,
@@ -15054,7 +15321,7 @@
         "type": "bedSocket",
         "name": "窗边五孔插座2",
         "cx": 10931,
-        "cy": 2913,
+        "cy": 2746,
         "w": 86,
         "d": 12,
         "rot": 180,
@@ -15075,11 +15342,38 @@
         "windowEdgeClearance": 186
       },
       {
+        "id": "store-ac-socket",
+        "type": "bedSocket",
+        "name": "空调专用插座",
+        "cx": 10931,
+        "cy": 2746,
+        "w": 86,
+        "d": 12,
+        "rot": 180,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 2314,
+        "electricalPoint": true,
+        "electricalRoom": "STORE",
+        "roomId": "STORE",
+        "heightReference": "top",
+        "requestedMountHeight": 2400,
+        "requestedCenterHeight": 2357,
+        "supply": "always-on",
+        "socketKind": "dedicated-ac",
+        "purpose": "air-conditioner",
+        "productDimensionsMeasured": false,
+        "heightProvisional": false,
+        "adjacentFixtureId": "store-window-socket-2",
+        "horizontalAlignment": "matching-left-and-right-edges",
+        "rightWallEdgeClearance": 1086
+      },
+      {
         "id": "store-entry-switch",
         "type": "bedSwitch1",
         "name": "门口主灯双控",
         "cx": 11053,
-        "cy": 2913,
+        "cy": 2746,
         "w": 86,
         "d": 12,
         "rot": 180,
@@ -15125,7 +15419,10 @@
         ],
         "wallReference": "east-bed-head-wall",
         "headboardClearancePending": false,
-        "bedEdgeClearance": 100
+        "bedEdgeClearance": 100,
+        "wallEdgeReference": "north-inner-finished-face",
+        "requestedWallEdgeClearance": 1000,
+        "positionReference": "wall-edge"
       },
       {
         "id": "store-bedside-socket",
@@ -15153,14 +15450,17 @@
         "holeCount": 5,
         "wallReference": "east-bed-head-wall",
         "headboardClearancePending": false,
-        "bedEdgeClearance": 186
+        "bedEdgeClearance": 186,
+        "wallEdgeReference": "north-inner-finished-face",
+        "requestedWallEdgeClearance": 1086,
+        "positionReference": "wall-edge"
       },
       {
         "id": "store-wall-ac",
         "type": "acwall",
         "name": "挂机空调",
         "cx": 10302,
-        "cy": 2794,
+        "cy": 2627,
         "w": 900,
         "d": 250,
         "rot": 180,
@@ -15267,16 +15567,6 @@
     },
     "demolished": [],
     "measures": [],
-    "mep": {
-      "version": 1,
-      "devices": [],
-      "routes": [],
-      "connections": [],
-      "systems": [],
-      "circuits": [],
-      "controls": [],
-      "zones": []
-    },
     "bedroomBMainOn": true,
     "bedroomCMainOn": true,
     "bedroomCPassageOn": true,

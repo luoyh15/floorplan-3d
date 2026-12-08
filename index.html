@@ -12806,10 +12806,10 @@ function upgradeBedroomCElectrical(s,plan){
 function bedroomCElectricalPanel(id){
   const scheme=activePlan.bedroomCElectrical;if(!scheme)return '';
   const points=state.furniture.filter(f=>scheme.fixtureIds.includes(f.id));if(id&&!points.some(f=>f.id===id))return '';
-  const names={main:'主灯',passage:'过道C灯','bed-c-left-reading':'左阅读灯','bed-c-right-reading':'右阅读灯'};
+  const names={main:'主灯',passage:'过道灯','bed-c-left-reading':'左阅读灯','bed-c-right-reading':'右阅读灯'};
   const buttons=scheme.switches.filter(s=>!id||s.id===id).map(s=>'<div class="actions">'+s.targets.map((target,key)=>'<button type="button" class="btn" data-bed-c-switch="'+esc(s.id)+'" data-bed-c-key="'+key+'">'+esc(s.label)+' · '+names[target]+'：'+(bedroomCTargetOn(state,target)?'开':'关')+'</button>').join('')+'</div>').join('');
   const rows=(id?points.filter(f=>f.id===id):points).map(f=>'<tr><td>'+esc(f.name)+'</td><td>上沿 '+Math.round((f.scanElevation||0)+f.scanHeight)+' mm</td></tr>').join('');
-  return '<section><h3>主卧开关与插座</h3><p>主灯和过道C灯：门外左手墙、左右床头三处控制。左右阅读灯各自独立，插座常供电。</p><p class="muted">过道C灯对应主卧门内的90厘米连接走廊。床头从近床一侧向外：阅读灯开关、双开、两个五孔插座。面板相接，整排近床边缘距床10厘米。</p>'+buttons+bedroomCInnerWallElevation(activePlan,state,id)+'<table><thead><tr><th>点位</th><th>离地高度</th></tr></thead><tbody>'+rows+'</tbody></table><p class="muted">床头面板上沿85厘米，阅读灯上沿160厘米，门外双开上沿130厘米，面板靠门边缘距门洞边缘10厘米。南窗左侧三连五孔插座上沿37厘米，近窗面板边缘距窗洞10厘米。靠卧室B墙面低位网口及两插座上沿37厘米、距过道下沿10厘米；窗帘插座上沿230厘米，距暂定吊顶20厘米、距窗帘盒内沿10厘米。面板外形暂按86毫米示意。</p></section>';
+  return '<section><h3>主卧开关与插座</h3><p>主灯和主卧过道灯：门外、左右床头及空调面板旁四处控制。左右阅读灯各自独立，插座常供电。</p><p class="muted">过道C灯对应主卧门内的90厘米连接走廊。床头从近床一侧向外：阅读灯开关、双开、两个五孔插座。面板相接，整排近床边缘距床10厘米。</p>'+buttons+bedroomCInnerWallElevation(activePlan,state,id)+'<table><thead><tr><th>点位</th><th>离地高度</th></tr></thead><tbody>'+rows+'</tbody></table><p class="muted">床头面板上沿85厘米，阅读灯上沿160厘米，门外双开上沿130厘米，面板靠门边缘距门洞边缘10厘米。南窗左侧三连五孔插座上沿37厘米，近窗面板边缘距窗洞10厘米。靠卧室B墙面低位网口及两插座上沿37厘米、距过道下沿10厘米；窗帘插座上沿230厘米，距暂定吊顶20厘米、距窗帘盒内沿10厘米。面板外形暂按86毫米示意。</p></section>';
 }
 function bindBedroomCControls(){
   if(!activePlan.bedroomCElectrical)return;
@@ -18828,7 +18828,7 @@ function storageElectricalPanel(){
   if(!storageSelection())return '';
   const spec=activePlan.storageElectrical,on=state.otherRoomLights?.STORE!==false;
   const buttons=spec.switches.map(sw=>'<button class="btn '+(on?'on':'')+'" data-storage-switch="'+esc(sw.id)+'" aria-pressed="'+on+'">'+esc(sw.label)+'：'+tr(on?'开':'关',on?'On':'Off')+'</button>').join('');
-  return '<section><h3>'+tr('保姆房兼卧室预留','Nanny room / future bedroom')+'</h3><p>'+tr('预留90×200厘米单人床，沿图上方墙横放，床头靠右墙。虚线为未来床位，不是现有家具。','Reserve a 900 × 2000 mm single bed along the north wall, head to the east. Dashed outline shows a future bed, not existing furniture.')+'</p><p>'+tr('主灯由门口与床头双控；床头开关和插座位于进门右手边拉齐后的墙上。开关面板离床侧边100毫米，插座紧邻。低位两个插座并排放在窗户右侧实墙。','Entry and bedside switches control the same main light. The bedside switch and always-on socket are on the east bed-head wall, on the right when entering. Two low sockets remain on the solid wall to the right of the window.')+'</p><div class="actions">'+buttons+'</div><table><tr><td>'+tr('低位插座','Low sockets')+'</td><td>'+tr('上沿370；中心327毫米','Top 370; center 327 mm')+'</td></tr><tr><td>'+tr('床头开关与插座','Bedside switch / socket')+'</td><td>'+tr('上沿850；中心807毫米','Top 850; center 807 mm')+'</td></tr><tr><td>'+tr('门口开关','Entry switch')+'</td><td>'+tr('上沿1300；中心1257毫米','Top 1300; center 1257 mm')+'</td></tr></table><p class="muted">'+tr('窗左边距左墙内完成面100毫米，窗宽800毫米；施工前复尺。窗顶2400、顶棚2800毫米；挂机外形和高度为示意，安装间隙、空调电源与冷凝水排放待结合实际机型核对。床头开关位于床侧边外，面板近床边净距100毫米，上沿850毫米。','Window starts 100 mm from the west inner wall and is 800 mm wide; verify on site. Window head 2400, ceiling 2800 mm. AC size and height are illustrative; verify installation clearances, power and drainage with the actual unit.')+'</p></section>';
+  return '<section><h3>'+tr('保姆房点位','Nanny room electrical points')+'</h3><p>'+tr('预留90×200厘米单人床。站在室内面向床头墙：开关在左、插座在右，面板相接；开关左沿距左墙完成面1000毫米，上沿850毫米。','Facing the bed-head wall from inside: switch left, socket right, faces touching; switch left edge 1000 mm from the left finished wall, top 850 mm.')+'</p><p>'+tr('空调专用插座在正视图低位双插座左侧那块正上方，左右沿对齐；上沿2400毫米，右沿距右墙1086毫米。','The dedicated AC socket is directly above the left low socket in the wall elevation, matching its side edges; top 2400 mm, right edge 1086 mm from the right wall.')+'</p><div class="actions">'+buttons+'</div><table><tr><td>'+tr('低位插座','Low sockets')+'</td><td>上沿370 mm</td></tr><tr><td>'+tr('床头开关与插座','Bedside switch / socket')+'</td><td>上沿850 mm</td></tr><tr><td>'+tr('门口开关','Entry switch')+'</td><td>上沿1300 mm</td></tr><tr><td>'+tr('空调专用插座','Dedicated AC socket')+'</td><td>上沿2400 mm</td></tr></table><p class="muted">'+tr('房间尺寸尚未复核，不显示进深尺寸。门口和床头双控主灯，插座常供电；挂机外形、安装间隙及排水按实际设备核对。','Room dimensions are unverified; no depth label is shown. Entry and bedside control the same main light; sockets stay powered. Check AC size, installation clearances and drainage against the actual unit.')+'</p></section>';
 }
 function bindStorageControls(){document.querySelectorAll('#panel [data-storage-switch]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.storageSwitch,0));}
 function renderStorageBedReserve(){
@@ -18951,6 +18951,57 @@ function upgradeNannyRoom65(s){if(s.rooms?.STORE&&['储藏间','储藏室'].incl
   upgradeNannyRoom65(doc.state);
   p.revision=65;doc.state.planRevision=65;
 }
+// Revision 66: synchronize the confirmed wall-edge points with the point drawings.
+function upgradePointDrawings66(s,plan){
+  const spec=plan.pointDrawingSync66;if(!spec)return;
+  for(const move of spec.fixtureMoves){
+    const f=s.furniture.find(f=>f.id===move.id);
+    if(f&&Math.abs(f.cy-move.beforeCy)<.001)f.cy=move.afterCy;
+  }
+  for(const [id,edge]of [['store-bedside-switch',1000],['store-bedside-socket',1086]]){
+    const f=s.furniture.find(f=>f.id===id);
+    if(f)Object.assign(f,{wallEdgeReference:'north-inner-finished-face',requestedWallEdgeClearance:edge,positionReference:'wall-edge',headboardClearancePending:false});
+  }
+  const add=(template,anchorId,offset)=>{
+    if(s.furniture.some(f=>f.id===template.id))return;
+    const anchor=s.furniture.find(f=>f.id===anchorId),f=copyData(template);
+    if(anchor)Object.assign(f,{cx:anchor.cx+offset,cy:anchor.cy,rot:anchor.rot});
+    const index=s.furniture.findIndex(f=>f.id===anchorId);s.furniture.splice(index<0?s.furniture.length:index+1,0,f);
+  };
+  add(spec.acSocket,'store-window-socket-2',0);
+  add(spec.masterSwitch,'hvac-bed-c',86);
+  syncBedroomCSwitchVisuals(s,plan);
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,depth=2500,north=252,oldSouth=2919,south=north+depth,dy=south-oldSouth;
+  const room=p.rooms.find(r=>r.id==='STORE'),balcony=p.rooms.find(r=>r.id==='BAL_B');
+  room.poly=room.poly.map(([x,y])=>[x,y>=oldSouth?y+dy:y]);room.at[1]=(north+south)/2;
+  const old=copyData(p.walls[3]);p.walls[3][2]=9802;const wallReturnIndex=p.walls.length;
+  p.walls.push([9802,old[1]+dy,old[2],old[3]+dy,old[4]]);
+  for(const i of [8,9,10]){const w=p.walls[i];w[1]+=dy;w[3]+=dy;if(w[5])w[5]=w[5].map(([x,y])=>[x,y+dy]);}
+  for(const w of p.windows){
+    if(w.id==='W02_STORE_SOUTH'){w.a[1]+=dy;w.b[1]+=dy;}
+    else if(w.id.startsWith('W03'))for(const q of [w.a,w.b])if(q[1]>=3045&&q[1]<=3234)q[1]+=dy;
+  }
+  const door=findPlanDoor(p,'储藏间门');door.rect[1]+=dy;door.rect[3]+=dy;door.h[1]+=dy;
+  balcony.poly=balcony.poly.map(([x,y])=>[x,y>=3045&&y<=3192?y+dy:y]);
+  const fixtureMoves=p.storageElectrical.fixtures.filter(f=>f.rot===180).map(f=>({id:f.id,beforeCy:f.cy,afterCy:f.cy+dy}));
+  p.storageDepthSpec={revision:66,depth,northFinishedFace:north,southFinishedFace:south,measured:false,dimensionVisible:false,wallReturnIndex};
+  const low=p.storageElectrical.fixtures.find(f=>f.id==='store-window-socket-2'),ac=doc.state.furniture.find(f=>f.id==='hvac-bed-c');
+  const acSocket={id:'store-ac-socket',type:'bedSocket',name:'空调专用插座',cx:low.cx,cy:low.cy+dy,w:86,d:12,rot:180,color:'#f5f3eb',scanHeight:86,scanElevation:2314,electricalPoint:true,electricalRoom:'STORE',roomId:'STORE',heightReference:'top',requestedMountHeight:2400,requestedCenterHeight:2357,supply:'always-on',socketKind:'dedicated-ac',purpose:'air-conditioner',productDimensionsMeasured:false,heightProvisional:false,adjacentFixtureId:low.id,horizontalAlignment:'matching-left-and-right-edges',rightWallEdgeClearance:1086};
+  const masterSwitch={id:'bed-c-hvac-main-passage-switch',type:'bedSwitch2',name:'主灯与过道灯双开多控',cx:ac.cx+86,cy:ac.cy,w:86,d:12,rot:ac.rot,color:'#f5f3eb',scanHeight:86,scanElevation:1214,electricalPoint:true,electricalRoom:'BED_C',roomId:'BED_C',heightReference:'top',requestedMountHeight:1300,requestedCenterHeight:1257,productDimensionsMeasured:false,adjacentFixtureId:ac.id,panelGap:0,multiControl:true,leftWallEdgeClearance:186,switchStates:[true,true]};
+  p.pointDrawingSync66={revision:66,fixtureMoves,acSocket,masterSwitch,horizontalReference:'door-or-wall-finished-face-to-panel-edge',verticalReference:'finished-floor-to-panel-top'};
+  const scheme=p.bedroomCElectrical;scheme.fixtureIds.push(masterSwitch.id);scheme.switches.push({id:masterSwitch.id,label:'空调面板旁双开多控',targets:['main','passage']});scheme.controlLocationCount=4;
+  p.storageElectrical.fixtureIds.push(acSocket.id);p.storageElectrical.fixtures.push(copyData(acSocket));
+  Object.assign(p.storageElectrical,{revision:66,bedsideReference:'left-finished-wall-to-switch-left-edge',bedsideWallEdgeClearance:1000,acSocketTopHeight:2400,acPowerPointProvided:true,acDrainagePending:true});
+  Object.assign(p.storageBedsideWallSpec,{revision:66,wallSegment:[[12303,north],[12303,south]],reference:'north-wall-finished-face',switchLeftEdgeClearance:1000,socketLeftEdgeClearance:1086});
+  for(const s of [doc.state,p])upgradePointDrawings66(s,p);
+  upgradePointDrawings66({furniture:p.storageElectrical.fixtures},p);
+  p.notes=p.notes.filter(n=>!n.zh?.startsWith('保姆房右墙内侧拉齐'));
+  p.notes.push({zh:'同步点位图：保姆房进深按2500毫米示意，不标进深尺寸，房间真实尺寸尚未复核。床头开关左沿距室内正视左墙1000毫米，插座在右侧相接，上沿850毫米。窗与房门横墙新增空调专用插座，与室内正视低位双插座左侧那块左右沿对齐，上沿2400毫米。主卧空调面板右侧增加双开多控，面板相接、上沿1300毫米，分别控制主灯和主卧内过道灯，并与原有控制点同步。',en:'Sync the point drawings: illustrate the nanny room at 2500 mm depth without a depth label; room dimensions remain unverified. Bedside switch left edge is 1000 mm from the room-facing left wall, with the socket touching on its right and tops at 850 mm. Add a dedicated AC socket above the left low socket in the wall elevation, matching both side edges, top 2400 mm. Add a touching two-gang multi-location main/passage control to the right of the primary-bedroom AC panel, top 1300 mm, synchronized with existing controls.'});
+  p.revision=66;doc.state.planRevision=66;
+}
+
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19347,6 +19398,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<63) upgradeBalconyBElectrical63(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<64) upgradeStorage64(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<65) upgradeNannyRoom65(s);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<66) upgradePointDrawings66(s,activePlan);
   syncBalconyBSwitchVisuals(s,activePlan);
   syncStorageSwitchVisuals(s,activePlan);
   s.planRevision=activePlan.revision || 1;
