@@ -18828,12 +18828,13 @@ function storageElectricalPanel(){
   if(!storageSelection())return '';
   const spec=activePlan.storageElectrical,on=state.otherRoomLights?.STORE!==false;
   const buttons=spec.switches.map(sw=>'<button class="btn '+(on?'on':'')+'" data-storage-switch="'+esc(sw.id)+'" aria-pressed="'+on+'">'+esc(sw.label)+'：'+tr(on?'开':'关',on?'On':'Off')+'</button>').join('');
-  return '<section><h3>'+tr('储藏室兼卧室预留','Storage / future bedroom')+'</h3><p>'+tr('预留90×200厘米单人床，沿图上方墙横放，床头靠右墙。虚线为未来床位，不是现有家具。','Reserve a 900 × 2000 mm single bed along the north wall, head to the east. Dashed outline shows a future bed, not existing furniture.')+'</p><p>'+tr('主灯由门口与床头双控；床头开关和常电插座位于进门右手边、床头靠的东侧墙上段。低位两个插座并排放在窗户右侧实墙。','Entry and bedside switches control the same main light. The bedside switch and always-on socket are on the east bed-head wall, on the right when entering. Two low sockets remain on the solid wall to the right of the window.')+'</p><div class="actions">'+buttons+'</div><table><tr><td>'+tr('低位插座','Low sockets')+'</td><td>'+tr('上沿370；中心327毫米','Top 370; center 327 mm')+'</td></tr><tr><td>'+tr('床头开关与插座','Bedside switch / socket')+'</td><td>'+tr('上沿850；中心807毫米','Top 850; center 807 mm')+'</td></tr><tr><td>'+tr('门口开关','Entry switch')+'</td><td>'+tr('上沿1300；中心1257毫米','Top 1300; center 1257 mm')+'</td></tr></table><p class="muted">'+tr('窗左边距左墙内完成面100毫米，窗宽800毫米；施工前复尺。窗顶2400、顶棚2800毫米；挂机外形和高度为示意，安装间隙、空调电源与冷凝水排放待结合实际机型核对。床头面板底沿764毫米，床头板确定后需核对遮挡。','Window starts 100 mm from the west inner wall and is 800 mm wide; verify on site. Window head 2400, ceiling 2800 mm. AC size and height are illustrative; verify installation clearances, power and drainage with the actual unit.')+'</p></section>';
+  return '<section><h3>'+tr('保姆房兼卧室预留','Nanny room / future bedroom')+'</h3><p>'+tr('预留90×200厘米单人床，沿图上方墙横放，床头靠右墙。虚线为未来床位，不是现有家具。','Reserve a 900 × 2000 mm single bed along the north wall, head to the east. Dashed outline shows a future bed, not existing furniture.')+'</p><p>'+tr('主灯由门口与床头双控；床头开关和插座位于进门右手边拉齐后的墙上。开关面板离床侧边100毫米，插座紧邻。低位两个插座并排放在窗户右侧实墙。','Entry and bedside switches control the same main light. The bedside switch and always-on socket are on the east bed-head wall, on the right when entering. Two low sockets remain on the solid wall to the right of the window.')+'</p><div class="actions">'+buttons+'</div><table><tr><td>'+tr('低位插座','Low sockets')+'</td><td>'+tr('上沿370；中心327毫米','Top 370; center 327 mm')+'</td></tr><tr><td>'+tr('床头开关与插座','Bedside switch / socket')+'</td><td>'+tr('上沿850；中心807毫米','Top 850; center 807 mm')+'</td></tr><tr><td>'+tr('门口开关','Entry switch')+'</td><td>'+tr('上沿1300；中心1257毫米','Top 1300; center 1257 mm')+'</td></tr></table><p class="muted">'+tr('窗左边距左墙内完成面100毫米，窗宽800毫米；施工前复尺。窗顶2400、顶棚2800毫米；挂机外形和高度为示意，安装间隙、空调电源与冷凝水排放待结合实际机型核对。床头开关位于床侧边外，面板近床边净距100毫米，上沿850毫米。','Window starts 100 mm from the west inner wall and is 800 mm wide; verify on site. Window head 2400, ceiling 2800 mm. AC size and height are illustrative; verify installation clearances, power and drainage with the actual unit.')+'</p></section>';
 }
 function bindStorageControls(){document.querySelectorAll('#panel [data-storage-switch]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.storageSwitch,0));}
 function renderStorageBedReserve(){
   if(!ui.layers.furn||!storageSelection())return '';
-  return '<g class="storage-bed-reservation" pointer-events="none" fill="none" stroke="#698b8d" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="7 5"><rect x="10243" y="252" width="2000" height="900" rx="30"/><rect x="11943" y="352" width="200" height="700" rx="25"/><text x="11243" y="752" fill="#527478" stroke="none" text-anchor="middle" font-size="100">'+tr('预留单人床 900×2000','Future single bed 900×2000')+'</text></g>';
+  const b=activePlan.storageElectrical.futureBed,x=b.cx-b.d/2,y=b.cy-b.w/2;
+  return '<g class="storage-bed-reservation" pointer-events="none" fill="none" stroke="#698b8d" stroke-width="1.5" stroke-dasharray="7 5"><rect x="'+x+'" y="'+y+'" width="'+b.d+'" height="'+b.w+'" rx="30" vector-effect="non-scaling-stroke"/><rect x="'+(x+b.d-300)+'" y="'+(y+100)+'" width="200" height="'+(b.w-200)+'" rx="25" vector-effect="non-scaling-stroke"/><text x="'+b.cx+'" y="'+(b.cy+50)+'" fill="#527478" stroke="none" text-anchor="middle" font-size="100">'+tr('预留单人床 '+b.w+'×'+b.d,'Future single bed '+b.w+'×'+b.d)+'</text></g>';
 }
 {
   const doc=RENOVATION_DOCUMENT,p=doc.plan,win=p.windows.find(w=>w.id==='W02_STORE_SOUTH'),oldRight=win.b[0],right=win.a[0]+600;
@@ -18915,6 +18916,38 @@ function bindBalconyBControls(){document.querySelectorAll('#panel [data-balcony-
   upgradeBalconyBElectrical63(doc.state,p);upgradeBalconyBElectrical63(p,p);
   p.notes.push({zh:'厨房至阳台B的上半玻璃门向厨房内开。站在厨房朝阳台看，阳台B主灯开关位于厨房侧右边墙面，面板近门边距门洞100毫米（中心143毫米），上沿离地1300毫米；开关只控制阳台B主灯。',en:'The upper-half-glazed kitchen/balcony B door opens into the kitchen. From the kitchen facing the balcony, the balcony B light switch is on the kitchen-side wall to the right, 100 mm from the opening to the nearest panel edge (143 mm to center), top 1300 mm. It controls balcony B only.'});
   p.revision=63;doc.state.planRevision=63;
+}
+// Revision 64: straighten the storage bed-head wall and locate the panels outside the bed edge.
+function upgradeStorage64(s,plan){
+  const spec=plan.storageRightWallSpec;if(!spec)return;
+  const sw=s.furniture.find(f=>f.id==='store-bedside-switch'),socket=s.furniture.find(f=>f.id==='store-bedside-socket');
+  const place=(f,cy)=>{if(!f)return;const h=f.scanHeight||86;Object.assign(f,{cx:spec.innerFace-f.d/2,cy,rot:90,scanElevation:850-h,heightReference:'top',requestedMountHeight:850,requestedCenterHeight:850-h/2,wallReference:'east-bed-head-wall',bedEdgeClearance:cy-f.w/2-spec.bedSouthEdge,headboardClearancePending:false});};
+  const start=spec.bedSouthEdge+100;place(sw,start+(sw?.w||86)/2);place(socket,start+(sw?.w||86)+(socket?.w||86)/2);
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,upper=p.walls[6],face=p.walls[7][0],before=copyData(upper),dx=face-upper[0];upper[0]+=dx;upper[2]+=dx;upper[3]=p.walls[7][1];if(upper[5])upper[5]=upper[5].map(([x,y])=>[x+dx,y]);
+  const room=p.rooms.find(r=>r.id==='STORE'),at=room.poly.findIndex(([x,y])=>x===before[0]&&y===252);room.poly.splice(at,4,[face,252],[face,2919]);
+  const bed=p.storageElectrical.futureBed;bed.cx=face-bed.d/2;bed.footClearance=face-bed.d-9802;
+  p.storageRightWallSpec={revision:64,innerFace:face,previousUpperWall:before,upperWallIndex:6,lowerWallIndex:7,upperWallShift:dx,exteriorThicknessPreserved:upper[2]-upper[0],bedSouthEdge:bed.cy+bed.w/2,panelBedEdgeClearance:100,panelTopHeight:850};
+  upgradeStorage64(doc.state,p);upgradeStorage64(p,p);upgradeStorage64({furniture:p.storageElectrical.fixtures},p);
+  Object.assign(p.storageElectrical,{revision:64,panelBedEdgeClearance:100,panelTopHeight:850,headboardClearancePending:false});
+  p.storageBedsideWallSpec={revision:64,roomId:'STORE',wall:'east',wallFace:face,wallSegment:[[face,252],[face,2919]],fixtures:p.storageElectrical.fixtures.filter(f=>f.id==='store-bedside-switch'||f.id==='store-bedside-socket').map(({id,cx,cy,rot})=>({id,cx,cy,rot})),panelTopHeight:850,panelBottomHeight:764,bedSouthEdge:bed.cy+bed.w/2,panelBedEdgeClearance:100,headboardClearancePending:false};
+  p.notes=p.notes.filter(n=>!n.zh?.startsWith('储藏室床头开关与常电插座移至进门右手边'));
+  p.notes.push({zh:'储藏室右墙内侧拉齐至X=12303，与厨房旁下段墙内面共线；上段外墙平移60毫米并保留252毫米原厚度。预留单人床贴到拉直后的床头墙。床头开关移到床侧边外，面板近床边净距100毫米，插座紧邻其后；面板上沿850毫米、中心807毫米。',en:'Align the storage east inner wall to X=12303, flush with the lower wall beside the kitchen. Shift the upper exterior wall by 60 mm while preserving its 252 mm thickness. Keep the future bed against the straightened wall. Put the bedside switch outside the bed side, 100 mm clear from bed edge to nearest panel edge, followed by the socket. Panel tops remain 850 mm, centers 807 mm.'});
+  p.revision=64;doc.state.planRevision=64;
+}
+// Revision 65: rename the storage room while retaining its stable layout bindings.
+function upgradeNannyRoom65(s){if(s.rooms?.STORE&&['储藏间','储藏室'].includes(s.rooms.STORE.name))s.rooms.STORE.name='保姆房';}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan;
+  p.roomNamingSpec.renames.push({id:'STORE',before:['储藏间','储藏室'],name:'保姆房'});
+  p.roomNamingSpec.textReplacements.unshift(['储藏间','保姆房'],['储藏室','保姆房']);
+  const rename=s=>s.replaceAll('储藏间','保姆房').replaceAll('储藏室','保姆房');
+  for(const door of p.doors)if(rename(door.name)!==door.name){door.referenceName=door.referenceName||door.name;door.name=rename(door.name);}
+  function labels(value){if(!value||typeof value!=='object')return;for(const [key,item]of Object.entries(value)){if(['name','label','zh'].includes(key)&&typeof item==='string')value[key]=rename(item);else if(item&&typeof item==='object')labels(item);}}
+  for(const [key,value]of Object.entries(p))if(!['roomNamingSpec','componentNamingSpec'].includes(key))labels(value);
+  upgradeNannyRoom65(doc.state);
+  p.revision=65;doc.state.planRevision=65;
 }
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
@@ -19310,6 +19343,8 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<61) upgradeStorage61(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<62) upgradeStorage62(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<63) upgradeBalconyBElectrical63(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<64) upgradeStorage64(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<65) upgradeNannyRoom65(s);
   syncBalconyBSwitchVisuals(s,activePlan);
   syncStorageSwitchVisuals(s,activePlan);
   s.planRevision=activePlan.revision || 1;

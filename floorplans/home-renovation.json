@@ -62,10 +62,10 @@
         "n"
       ],
       [
-        12243,
+        12303,
         0,
-        12495,
-        1323,
+        12555,
+        1302,
         "e"
       ],
       [
@@ -1154,7 +1154,7 @@
         "referenceName": "卫C门"
       },
       {
-        "name": "储藏间门",
+        "name": "保姆房门",
         "rect": [
           11196,
           2919,
@@ -1173,7 +1173,8 @@
           0,
           -1
         ],
-        "len": 900
+        "len": 900,
+        "referenceName": "储藏间门"
       },
       {
         "name": "过道A外门",
@@ -2394,23 +2395,15 @@
       },
       {
         "id": "STORE",
-        "name": "储藏间",
+        "name": "保姆房",
         "poly": [
           [
             9802,
             252
           ],
           [
-            12243,
-            252
-          ],
-          [
-            12243,
-            1302
-          ],
-          [
             12303,
-            1302
+            252
           ],
           [
             12303,
@@ -5141,8 +5134,8 @@
         "id": "store-bedside-switch",
         "type": "bedSwitch1",
         "name": "床头主灯双控",
-        "cx": 12237,
-        "cy": 1009,
+        "cx": 12297,
+        "cy": 1295,
         "w": 86,
         "d": 12,
         "rot": 90,
@@ -5162,14 +5155,15 @@
           true
         ],
         "wallReference": "east-bed-head-wall",
-        "headboardClearancePending": true
+        "headboardClearancePending": false,
+        "bedEdgeClearance": 100
       },
       {
         "id": "store-bedside-socket",
         "type": "bedSocket",
         "name": "床头五孔插座",
-        "cx": 12237,
-        "cy": 923,
+        "cx": 12297,
+        "cy": 1381,
         "w": 86,
         "d": 12,
         "rot": 90,
@@ -5189,7 +5183,8 @@
         "socketKind": "five-hole",
         "holeCount": 5,
         "wallReference": "east-bed-head-wall",
-        "headboardClearancePending": true
+        "headboardClearancePending": false,
+        "bedEdgeClearance": 186
       },
       {
         "id": "store-wall-ac",
@@ -5492,11 +5487,11 @@
         "en": "Bathroom A window shifts 50 mm left from revision 47. The toilet center follows 50 mm left and remains centered below the window. Window width, sill height and toilet depth position remain unchanged."
       },
       {
-        "zh": "厨房整理：复原厨房与过道C之间的竖墙和带门洞横墙；过道C右侧两管道井按现有边界定位，上井左缘对齐上方墙端，下井紧邻上井、右墙及下墙，两井Y向等长，下井X向窄200毫米。两井各深622毫米、上井宽987毫米、下井宽787毫米为根据原图墙线推定，尚未实测。移除厨房岛台、配套吧椅和右侧高柜，改为四周台面+吊柜；灶靠储藏室共墙，水槽左缘距左墙600毫米、宽约800毫米，冰箱背靠右墙且上端贴过道C隔墙下沿。洗碗机保留并放入水槽旁的台面下方。台面深600毫米、吊柜和电器外形沿用示意。",
+        "zh": "厨房整理：复原厨房与过道C之间的竖墙和带门洞横墙；过道C右侧两管道井按现有边界定位，上井左缘对齐上方墙端，下井紧邻上井、右墙及下墙，两井Y向等长，下井X向窄200毫米。两井各深622毫米、上井宽987毫米、下井宽787毫米为根据原图墙线推定，尚未实测。移除厨房岛台、配套吧椅和右侧高柜，改为四周台面+吊柜；灶靠保姆房共墙，水槽左缘距左墙600毫米、宽约800毫米，冰箱背靠右墙且上端贴过道C隔墙下沿。洗碗机保留并放入水槽旁的台面下方。台面深600毫米、吊柜和电器外形沿用示意。",
         "en": "Kitchen partitions are restored. Two stacked shafts occupy corridor C east: upper left aligns with the north wall end, lower touches the upper shaft and east/south walls, both have equal Y depth and lower is 200 mm narrower. Their inferred dimensions are 987/787 mm widths and 622 mm depths, pending measurement. Islands, stools and the east tall unit are replaced by perimeter counters and wall cabinets. Stove uses the storage shared wall; sink starts 600 mm from the west wall and is about 800 mm wide. Fridge backs east and touches the corridor partition below. Dishwasher remains under the counter beside the sink. Cabinet and appliance dimensions remain illustrative."
       },
       {
-        "zh": "门与房间修正：卧室B门改为右侧铰链，卧室C门改为上侧铰链，两门仍向卧室内开。餐厅至过道B保留原通道、无门扇。厨房至阳台B补上上半玻璃门，门洞沿用现有903毫米示意尺寸，开向阳台一侧暂作示意。卫生间A/B门净宽均按800毫米：A保持左侧铰链、右墙向左补100毫米；B保持右侧铰链、左墙向右补100毫米，相邻房间边界同步调整。储藏室移除床。卫C马桶转向朝上，背靠最下侧墙，保留原示意尺寸。",
+        "zh": "门与房间修正：卧室B门改为右侧铰链，卧室C门改为上侧铰链，两门仍向卧室内开。餐厅至过道B保留原通道、无门扇。厨房至阳台B补上上半玻璃门，门洞沿用现有903毫米示意尺寸，开向阳台一侧暂作示意。卫生间A/B门净宽均按800毫米：A保持左侧铰链、右墙向左补100毫米；B保持右侧铰链、左墙向右补100毫米，相邻房间边界同步调整。保姆房移除床。卫C马桶转向朝上，背靠最下侧墙，保留原示意尺寸。",
         "en": "Bedroom B hinges move right and bedroom C hinges move to the upper jamb; both doors still open inward. Dining to corridor B remains an open passage without a leaf. Kitchen to balcony B gains an upper-half-glazed door in the existing illustrative 903 mm opening, provisionally opening into the balcony. Bathroom A/B openings are 800 mm: A keeps its left hinge and extends the right jamb 100 mm; B keeps its right hinge and extends the left jamb 100 mm. Adjacent room polygons follow the adjusted jambs. The storage bed is removed. WC C toilet backs onto the south wall and faces north; its dimensions remain illustrative."
       },
       {
@@ -5540,19 +5535,19 @@
         "en": "Rename bedrooms C/B/A to primary bedroom, secondary bedroom and multipurpose room, and bathrooms B/A/C to primary bathroom, guest bathroom A and guest bathroom B. Update related door and fixture labels while retaining stable IDs and controls. Remove the two bathroom-column dimension labels without changing column geometry."
       },
       {
-        "zh": "储藏室窗左边距左墙内完成面100毫米，窗宽800毫米。同步补足窗左墙垛、收短窗右墙段并调整窗洞地面轮廓；挂机对齐窗中心。窗右两个低位插座保持近窗边净距100毫米，上沿离地370毫米；门口开关及床头点位保留。施工前现场复尺，挂机安装间隙、电源与排水仍待实机核对。",
+        "zh": "保姆房窗左边距左墙内完成面100毫米，窗宽800毫米。同步补足窗左墙垛、收短窗右墙段并调整窗洞地面轮廓；挂机对齐窗中心。窗右两个低位插座保持近窗边净距100毫米，上沿离地370毫米；门口开关及床头点位保留。施工前现场复尺，挂机安装间隙、电源与排水仍待实机核对。",
         "en": "Storage window starts 100 mm from the west inner finished wall face and is 800 mm wide. Adjust both jambs and the floor reveal, center the wall AC above the window, and keep the two low sockets 100 mm clear of the right window edge. Entry and bedside points remain fixed. Verify on site and confirm AC installation clearances, power and drainage."
-      },
-      {
-        "zh": "储藏室床头开关与常电插座移至进门右手边的东侧床头墙上段，面板上沿仍为850毫米；开关与插座中心距上段墙下端转角分别293、379毫米。门口与床头继续双控同一盏主灯。未来床位方向、窗户、挂机与低位插座保留；床头板尚未确定，需核对面板底沿764毫米是否被遮挡。",
-        "en": "Move storage bedside switch and always-on socket to the upper east wall behind the future bed head. Keep panel tops at 850 mm; switch/socket centers are 293/379 mm from the lower end of this wall segment. Entry and bedside continue controlling the same main light. Preserve the future bed, window, AC and low sockets. Verify the 764 mm panel bottom against the selected headboard."
       },
       {
         "zh": "厨房至阳台B的上半玻璃门向厨房内开。站在厨房朝阳台看，阳台B主灯开关位于厨房侧右边墙面，面板近门边距门洞100毫米（中心143毫米），上沿离地1300毫米；开关只控制阳台B主灯。",
         "en": "The upper-half-glazed kitchen/balcony B door opens into the kitchen. From the kitchen facing the balcony, the balcony B light switch is on the kitchen-side wall to the right, 100 mm from the opening to the nearest panel edge (143 mm to center), top 1300 mm. It controls balcony B only."
+      },
+      {
+        "zh": "保姆房右墙内侧拉齐至X=12303，与厨房旁下段墙内面共线；上段外墙平移60毫米并保留252毫米原厚度。预留单人床贴到拉直后的床头墙。床头开关移到床侧边外，面板近床边净距100毫米，插座紧邻其后；面板上沿850毫米、中心807毫米。",
+        "en": "Align the storage east inner wall to X=12303, flush with the lower wall beside the kitchen. Shift the upper exterior wall by 60 mm while preserving its 252 mm thickness. Keep the future bed against the straightened wall. Put the bedside switch outside the bed side, 100 mm clear from bed edge to nearest panel edge, followed by the socket. Panel tops remain 850 mm, centers 807 mm."
       }
     ],
-    "revision": 63,
+    "revision": 65,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -12058,9 +12053,25 @@
             "卫C"
           ],
           "name": "客卫B"
+        },
+        {
+          "id": "STORE",
+          "before": [
+            "储藏间",
+            "储藏室"
+          ],
+          "name": "保姆房"
         }
       ],
       "textReplacements": [
+        [
+          "储藏间",
+          "保姆房"
+        ],
+        [
+          "储藏室",
+          "保姆房"
+        ],
         [
           "卫生间B",
           "主卫"
@@ -12092,7 +12103,7 @@
       ]
     },
     "storageElectrical": {
-      "revision": 62,
+      "revision": 64,
       "roomId": "STORE",
       "windowId": "W02_STORE_SOUTH",
       "windowWidth": 800,
@@ -12175,8 +12186,8 @@
           "id": "store-bedside-switch",
           "type": "bedSwitch1",
           "name": "床头主灯双控",
-          "cx": 12237,
-          "cy": 1009,
+          "cx": 12297,
+          "cy": 1295,
           "w": 86,
           "d": 12,
           "rot": 90,
@@ -12193,14 +12204,15 @@
           "positionMeasured": false,
           "futureBedPoint": true,
           "wallReference": "east-bed-head-wall",
-          "headboardClearancePending": true
+          "headboardClearancePending": false,
+          "bedEdgeClearance": 100
         },
         {
           "id": "store-bedside-socket",
           "type": "bedSocket",
           "name": "床头五孔插座",
-          "cx": 12237,
-          "cy": 923,
+          "cx": 12297,
+          "cy": 1381,
           "w": 86,
           "d": 12,
           "rot": 90,
@@ -12220,7 +12232,8 @@
           "socketKind": "five-hole",
           "holeCount": 5,
           "wallReference": "east-bed-head-wall",
-          "headboardClearancePending": true
+          "headboardClearancePending": false,
+          "bedEdgeClearance": 186
         },
         {
           "id": "store-wall-ac",
@@ -12272,19 +12285,22 @@
       "socketsAlwaysOn": true,
       "futureBed": {
         "type": "bed",
-        "cx": 11243,
+        "cx": 11303,
         "cy": 702,
         "w": 900,
         "d": 2000,
         "rot": 90,
         "headWall": "east",
         "status": "reservation-only",
-        "footClearance": 441,
+        "footClearance": 501,
         "bathroomDoorAccessibleWidth": 882
       },
       "acPowerAndDrainagePending": true,
       "windowLeftClearance": 100,
-      "bedsideWall": "east"
+      "bedsideWall": "east",
+      "panelBedEdgeClearance": 100,
+      "panelTopHeight": 850,
+      "headboardClearancePending": false
     },
     "storageWindowSpec": {
       "revision": 61,
@@ -12329,37 +12345,39 @@
       ]
     },
     "storageBedsideWallSpec": {
-      "revision": 62,
+      "revision": 64,
       "roomId": "STORE",
       "wall": "east",
-      "wallFace": 12243,
+      "wallFace": 12303,
       "wallSegment": [
         [
-          12243,
+          12303,
           252
         ],
         [
-          12243,
-          1302
+          12303,
+          2919
         ]
       ],
       "fixtures": [
         {
           "id": "store-bedside-switch",
-          "cx": 12237,
-          "cy": 1009,
+          "cx": 12297,
+          "cy": 1295,
           "rot": 90
         },
         {
           "id": "store-bedside-socket",
-          "cx": 12237,
-          "cy": 923,
+          "cx": 12297,
+          "cy": 1381,
           "rot": 90
         }
       ],
       "panelTopHeight": 850,
       "panelBottomHeight": 764,
-      "headboardClearancePending": true
+      "bedSouthEdge": 1152,
+      "panelBedEdgeClearance": 100,
+      "headboardClearancePending": false
     },
     "balconyBElectrical": {
       "revision": 63,
@@ -12407,11 +12425,29 @@
       ],
       "panelTopHeight": 1300,
       "doorEdgeClearance": 100
+    },
+    "storageRightWallSpec": {
+      "revision": 64,
+      "innerFace": 12303,
+      "previousUpperWall": [
+        12243,
+        0,
+        12495,
+        1323,
+        "e"
+      ],
+      "upperWallIndex": 6,
+      "lowerWallIndex": 7,
+      "upperWallShift": 60,
+      "exteriorThicknessPreserved": 252,
+      "bedSouthEdge": 1152,
+      "panelBedEdgeClearance": 100,
+      "panelTopHeight": 850
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 63,
+    "planRevision": 65,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -15067,8 +15103,8 @@
         "id": "store-bedside-switch",
         "type": "bedSwitch1",
         "name": "床头主灯双控",
-        "cx": 12237,
-        "cy": 1009,
+        "cx": 12297,
+        "cy": 1295,
         "w": 86,
         "d": 12,
         "rot": 90,
@@ -15088,14 +15124,15 @@
           true
         ],
         "wallReference": "east-bed-head-wall",
-        "headboardClearancePending": true
+        "headboardClearancePending": false,
+        "bedEdgeClearance": 100
       },
       {
         "id": "store-bedside-socket",
         "type": "bedSocket",
         "name": "床头五孔插座",
-        "cx": 12237,
-        "cy": 923,
+        "cx": 12297,
+        "cy": 1381,
         "w": 86,
         "d": 12,
         "rot": 90,
@@ -15115,7 +15152,8 @@
         "socketKind": "five-hole",
         "holeCount": 5,
         "wallReference": "east-bed-head-wall",
-        "headboardClearancePending": true
+        "headboardClearancePending": false,
+        "bedEdgeClearance": 186
       },
       {
         "id": "store-wall-ac",
@@ -15211,7 +15249,7 @@
         "mat": "tile600"
       },
       "STORE": {
-        "name": "储藏间",
+        "name": "保姆房",
         "mat": "tile800x400"
       },
       "WC_C": {
