@@ -43,7 +43,7 @@
       [
         8211,
         2919,
-        9765,
+        9902,
         3192,
         "e"
       ],
@@ -76,14 +76,14 @@
         "n"
       ],
       [
-        10365,
+        10702,
         2919,
         11196,
         3192,
         "e",
         [
           [
-            10365,
+            10702,
             3192
           ],
           [
@@ -103,7 +103,7 @@
             2919
           ],
           [
-            10365,
+            10702,
             2919
           ]
         ]
@@ -666,18 +666,19 @@
       {
         "id": "W02_STORE_SOUTH",
         "a": [
-          9765,
+          9902,
           3045
         ],
         "b": [
-          10365,
+          10702,
           3045
         ],
         "t": 147,
         "sill": 0.9,
         "head": 2.4,
         "widthMeasured": false,
-        "widthReference": "owner-estimate-600mm"
+        "widthReference": "owner-request-800mm",
+        "leftWallClearance": 100
       },
       {
         "id": "W03_BALCONY_B_WEST",
@@ -2430,16 +2431,24 @@
             2919
           ],
           [
-            10365,
+            10702,
             2919
           ],
           [
-            10365,
+            10702,
             2971.5
           ],
           [
-            9802,
+            9902,
             2971.5
+          ],
+          [
+            9902,
+            2919
+          ],
+          [
+            9802,
+            2919
           ],
           [
             9802,
@@ -5055,7 +5064,7 @@
         "id": "store-window-socket-1",
         "type": "bedSocket",
         "name": "窗边五孔插座1",
-        "cx": 10508,
+        "cx": 10845,
         "cy": 2913,
         "w": 86,
         "d": 12,
@@ -5080,7 +5089,7 @@
         "id": "store-window-socket-2",
         "type": "bedSocket",
         "name": "窗边五孔插座2",
-        "cx": 10594,
+        "cx": 10931,
         "cy": 2913,
         "w": 86,
         "d": 12,
@@ -5180,7 +5189,7 @@
         "id": "store-wall-ac",
         "type": "acwall",
         "name": "挂机空调",
-        "cx": 10252,
+        "cx": 10302,
         "cy": 2794,
         "w": 900,
         "d": 250,
@@ -5499,11 +5508,11 @@
         "en": "Rename bedrooms C/B/A to primary bedroom, secondary bedroom and multipurpose room, and bathrooms B/A/C to primary bathroom, guest bathroom A and guest bathroom B. Update related door and fixture labels while retaining stable IDs and controls. Remove the two bathroom-column dimension labels without changing column geometry."
       },
       {
-        "zh": "储藏室窗户保留左边、向右加宽至约600毫米（待实测）；同一横墙上方设挂机，右侧实墙并排两个低位插座，上沿370毫米。预留900×2000单人床，沿上墙横放、床头靠右墙，不新增现有床。门口与床头双控主灯，床头开关旁设常电插座，上沿850毫米。挂机外形900×250×300及安装标高为示意；窗顶至顶棚400毫米，安装间隙、电源和排水需结合实际机型确认。",
-        "en": "Storage window expands rightward to an estimated 600 mm with its left edge fixed. Reserve a wall AC above and two low sockets on the solid south wall, top at 370 mm. Future 900 × 2000 single bed along the north wall, head east, is a reservation only. Entry and bedside switches control the main light; adjacent bedside socket remains always on, top at 850 mm. AC dimensions and elevation are illustrative; verify the 400 mm above-window space, power and drainage with the actual unit."
+        "zh": "储藏室窗左边距左墙内完成面100毫米，窗宽800毫米。同步补足窗左墙垛、收短窗右墙段并调整窗洞地面轮廓；挂机对齐窗中心。窗右两个低位插座保持近窗边净距100毫米，上沿离地370毫米；门口开关及床头点位保留。施工前现场复尺，挂机安装间隙、电源与排水仍待实机核对。",
+        "en": "Storage window starts 100 mm from the west inner finished wall face and is 800 mm wide. Adjust both jambs and the floor reveal, center the wall AC above the window, and keep the two low sockets 100 mm clear of the right window edge. Entry and bedside points remain fixed. Verify on site and confirm AC installation clearances, power and drainage."
       }
     ],
-    "revision": 60,
+    "revision": 61,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -12043,18 +12052,18 @@
       ]
     },
     "storageElectrical": {
-      "revision": 60,
+      "revision": 61,
       "roomId": "STORE",
       "windowId": "W02_STORE_SOUTH",
-      "windowWidth": 600,
+      "windowWidth": 800,
       "windowWidthMeasured": false,
-      "windowAnchor": "left-edge-fixed-expand-right",
+      "windowAnchor": "west-inner-finished-face-plus-100",
       "fixtures": [
         {
           "id": "store-window-socket-1",
           "type": "bedSocket",
           "name": "窗边五孔插座1",
-          "cx": 10508,
+          "cx": 10845,
           "cy": 2913,
           "w": 86,
           "d": 12,
@@ -12079,7 +12088,7 @@
           "id": "store-window-socket-2",
           "type": "bedSocket",
           "name": "窗边五孔插座2",
-          "cx": 10594,
+          "cx": 10931,
           "cy": 2913,
           "w": 86,
           "d": 12,
@@ -12173,7 +12182,7 @@
           "id": "store-wall-ac",
           "type": "acwall",
           "name": "挂机空调",
-          "cx": 10252,
+          "cx": 10302,
           "cy": 2794,
           "w": 900,
           "d": 250,
@@ -12229,12 +12238,55 @@
         "footClearance": 441,
         "bathroomDoorAccessibleWidth": 882
       },
-      "acPowerAndDrainagePending": true
+      "acPowerAndDrainagePending": true,
+      "windowLeftClearance": 100
+    },
+    "storageWindowSpec": {
+      "revision": 61,
+      "units": "mm",
+      "westInnerFace": 9802,
+      "leftWallClearance": 100,
+      "windowWidth": 800,
+      "fixtureMoves": [
+        {
+          "id": "store-window-socket-1",
+          "before": {
+            "cx": 10508,
+            "cy": 2913,
+            "rot": 180
+          },
+          "after": {
+            "cx": 10845
+          }
+        },
+        {
+          "id": "store-window-socket-2",
+          "before": {
+            "cx": 10594,
+            "cy": 2913,
+            "rot": 180
+          },
+          "after": {
+            "cx": 10931
+          }
+        },
+        {
+          "id": "store-wall-ac",
+          "before": {
+            "cx": 10252,
+            "cy": 2794,
+            "rot": 180
+          },
+          "after": {
+            "cx": 10302
+          }
+        }
+      ]
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 60,
+    "planRevision": 61,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -14815,7 +14867,7 @@
         "id": "store-window-socket-1",
         "type": "bedSocket",
         "name": "窗边五孔插座1",
-        "cx": 10508,
+        "cx": 10845,
         "cy": 2913,
         "w": 86,
         "d": 12,
@@ -14840,7 +14892,7 @@
         "id": "store-window-socket-2",
         "type": "bedSocket",
         "name": "窗边五孔插座2",
-        "cx": 10594,
+        "cx": 10931,
         "cy": 2913,
         "w": 86,
         "d": 12,
@@ -14940,7 +14992,7 @@
         "id": "store-wall-ac",
         "type": "acwall",
         "name": "挂机空调",
-        "cx": 10252,
+        "cx": 10302,
         "cy": 2794,
         "w": 900,
         "d": 250,
