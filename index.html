@@ -2550,7 +2550,7 @@ const MATS = {
 };
 // 家具库：[类型, 名称, 宽, 深, 颜色]
 const LIB = [
-  {cat:'床头电气',mep:true,items:[['bedSwitch1','单开主灯开关',86,12,'#f5f3eb'],['bedSwitch2','双开床头开关',86,12,'#f5f3eb'],['bedSocket','床头五孔插座',86,12,'#f5f3eb'],['bedReading','阅读灯',120,180,'#f5f3eb'],['bedNetwork','无线网络模块',86,12,'#f5f3eb'],['bedData','有线网络插口',86,12,'#f5f3eb'],['bedSwitch3','三开灯控开关',86,12,'#f5f3eb'],['powerTrack','轨道插座',600,12,'#f5f3eb'],['hvacControl','空调控制面板',86,12,'#f5f3eb'],['hvacVent','空调出风口',1200,12,'#dce8e8'],['sensorNightLight','感应夜灯',86,12,'#f5f3eb']]},
+  {cat:'床头电气',mep:true,items:[['bedSwitch1','单开主灯开关',86,12,'#f5f3eb'],['bedSwitch2','双开床头开关',86,12,'#f5f3eb'],['bedSocket','床头五孔插座',86,12,'#f5f3eb'],['bedReading','阅读灯',120,180,'#f5f3eb'],['bedNetwork','无线网络模块',86,12,'#f5f3eb'],['bedData','有线网络插口',86,12,'#f5f3eb'],['bedSwitch3','三开灯控开关',86,12,'#f5f3eb'],['powerTrack','轨道插座',600,12,'#f5f3eb'],['hvacControl','空调控制面板',86,12,'#f5f3eb'],['hvacVent','空调出风口',1200,12,'#dce8e8'],['acwall','挂机空调',900,250,'#f6f7f8'],['sensorNightLight','感应夜灯',86,12,'#f5f3eb']]},
   {cat:'卧室', items:[
     ['bed','双人床 1.8m',1800,2000,'#c9d6df'],['bed','双人床 1.5m',1500,2000,'#d8c7dc'],['bed','单人床',1200,2000,'#e8d5b5'],
     ['crib','婴儿床',1250,700,'#efe3d0'],['nightstand','床头柜',450,400,'#e8dccb'],['wardrobe','衣柜',2000,600,'#efe6d8'],
@@ -2573,7 +2573,7 @@ const LIB = [
     ['waterheater','电热水器',800,450,'#f4f4f2'],['cabinet','储物柜',1000,400,'#efe6d8']]},
   {cat:'家电', items:[
     ['tv','65 寸电视',1450,80,'#1d1d1f'],['tv','55 寸电视',1230,80,'#1d1d1f'],['fridge','对开门冰箱',910,700,'#c9ced3'],
-    ['radiator','暖气片（示意）',600,150,'#f2f2ed'],['aircon','柜机空调',500,380,'#f6f7f8'],['acwall','挂机空调',900,250,'#f6f7f8'],['dishwasher','洗碗机',600,600,'#c9ced3'],
+    ['radiator','暖气片（示意）',600,150,'#f2f2ed'],['aircon','柜机空调',500,380,'#f6f7f8'],['dishwasher','洗碗机',600,600,'#c9ced3'],
     ['ovencol','蒸烤箱高柜',600,600,'#efe6d8'],['dryer','烘干机',600,600,'#e6ebee'],['purifier','空气净化器',400,300,'#f4f4f2']]},
   {cat:'书房 · 休闲', items:[
     ['desk','长书桌',1600,700,'#d8c2a2'],['officechair','办公椅',620,620,'#4a4f55'],['bookshelf','大书架',1600,350,'#e2cfb4'],
@@ -11617,6 +11617,7 @@ function operateLighting(fn){
   renderAll();return true;
 }
 function toggleBedroomBControl(id,key){
+  if(storageSwitchTarget(activePlan,id,key)){operateLighting(()=>applyStorageSwitch(state,activePlan,id,key));return;}
   if(socialSwitchTarget(activePlan,id,key)){operateLighting(()=>applySocialSwitch(state,activePlan,id,key));return;}
   if(bedroomASwitchTarget(activePlan,id,key)){operateLighting(()=>applyBedroomASwitch(state,activePlan,id,key));return;}
   if(bedroomCSwitchTarget(activePlan,id,key)){operateLighting(()=>applyBedroomCSwitch(state,activePlan,id,key));return;}
@@ -11637,6 +11638,7 @@ function bedroomBElectricalPanel(id){
   return `<section><h3>卧室B灯控与点位</h3><p>主灯：门外、左右床头三处控制。阅读灯：左右独立。插座不受灯控开关影响。</p><p class="muted">三维视图可直接点按开关键；双开左键控制主灯，右键控制本侧阅读灯。</p>${switches}<table><thead><tr><th>点位</th><th>高度基准 / 边缘定位</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">床头开关及插座上沿距地 85 cm；阅读灯上沿距地 160 cm；门外开关上沿距地 130 cm。产品外形为可调整示意。</p></section>`;
 }
 function bindBedroomBControls(){
+  bindStorageControls();
   bindRoomAirOutlets();
   bindLivingAdditional();
   bindSocialElectrical();
@@ -13175,7 +13177,7 @@ function applySocialSwitch(s,plan,id,key){
     for(const f of s.furniture)if(['bedReading','sensorNightLight'].includes(f.type))f.powered=on;
     syncBedroomASwitchVisuals(s,plan);syncBedroomBSwitchVisuals(s,plan);syncBedroomCSwitchVisuals(s,plan);
   }else s.socialCircuits[target]=s.socialCircuits[target]===false;
-  syncSocialSwitchVisuals(s,plan);return true;
+  syncSocialSwitchVisuals(s,plan);syncStorageSwitchVisuals(s,plan);return true;
 }
 function upgradeSocialElectrical(s,plan){
   for(const f of socialElectricalFixtures(plan)){
@@ -18806,6 +18808,47 @@ function renameRoomText59(text,plan){return plan.roomNamingSpec.textReplacements
   p.notes.push({zh:'卧室C、B、A分别改名为主卧、次卧、多功能房；卫生间B、A、C分别改名为主卫、客卫A、客卫B。对应门名和点位中的房间称谓同步更新，内部ID和控制关系保持。隐藏两根卫生间柱体表面的尺寸文字，柱体本身及已确认尺寸保持不变。',en:'Rename bedrooms C/B/A to primary bedroom, secondary bedroom and multipurpose room, and bathrooms B/A/C to primary bathroom, guest bathroom A and guest bathroom B. Update related door and fixture labels while retaining stable IDs and controls. Remove the two bathroom-column dimension labels without changing column geometry.'});
   p.revision=59;doc.state.planRevision=59;
 }
+// Revision 60: storage-room window, wall AC and future single-bed electrical reservation.
+function storageSwitchTarget(plan,id,key){return Number.isInteger(key)&&key>=0?plan.storageElectrical?.switches.find(sw=>sw.id===id)?.targets[key]||null:null;}
+function syncStorageSwitchVisuals(s,plan){for(const sw of plan.storageElectrical?.switches||[]){const f=s.furniture.find(f=>f.id===sw.id);if(f)f.switchStates=sw.targets.map(()=>s.otherRoomLights?.STORE!==false);}}
+function applyStorageSwitch(s,plan,id,key){
+  if(!storageSwitchTarget(plan,id,key))return false;
+  s.otherRoomLights={...(s.otherRoomLights||{}),STORE:s.otherRoomLights?.STORE===false};
+  syncStorageSwitchVisuals(s,plan);syncSocialSwitchVisuals(s,plan);return true;
+}
+function upgradeStorage60(s,plan){
+  for(const f of plan.storageElectrical?.fixtures||[])if(!s.furniture.some(g=>g.id===f.id))s.furniture.push(copyData(f));
+  s.otherRoomLights={...(s.otherRoomLights||{})};if(typeof s.otherRoomLights.STORE!=='boolean')s.otherRoomLights.STORE=true;
+  syncStorageSwitchVisuals(s,plan);
+}
+function storageSelection(){return !!activePlan.storageElectrical&&(ui.sel?.kind==='room'&&ui.sel.id==='STORE'||ui.sel?.kind==='furn'&&getF(ui.sel.id)?.roomId==='STORE');}
+function storageElectricalPanel(){
+  if(!storageSelection())return '';
+  const spec=activePlan.storageElectrical,on=state.otherRoomLights?.STORE!==false;
+  const buttons=spec.switches.map(sw=>'<button class="btn '+(on?'on':'')+'" data-storage-switch="'+esc(sw.id)+'" aria-pressed="'+on+'">'+esc(sw.label)+'：'+tr(on?'开':'关',on?'On':'Off')+'</button>').join('');
+  return '<section><h3>'+tr('储藏室兼卧室预留','Storage / future bedroom')+'</h3><p>'+tr('预留90×200厘米单人床，沿图上方墙横放，床头靠右墙。虚线为未来床位，不是现有家具。','Reserve a 900 × 2000 mm single bed along the north wall, head to the east. Dashed outline shows a future bed, not existing furniture.')+'</p><p>'+tr('主灯由门口与床头双控；床头开关旁设常电插座。低位两个插座并排放在窗户右侧实墙。','Entry and bedside switches control the same main light. An always-on bedside socket and two low sockets on the solid wall to the right of the window are reserved.')+'</p><div class="actions">'+buttons+'</div><table><tr><td>'+tr('低位插座','Low sockets')+'</td><td>'+tr('上沿370；中心327毫米','Top 370; center 327 mm')+'</td></tr><tr><td>'+tr('床头开关与插座','Bedside switch / socket')+'</td><td>'+tr('上沿850；中心807毫米','Top 850; center 807 mm')+'</td></tr><tr><td>'+tr('门口开关','Entry switch')+'</td><td>'+tr('上沿1300；中心1257毫米','Top 1300; center 1257 mm')+'</td></tr></table><p class="muted">'+tr('窗宽暂按600毫米，待实测。窗顶2400、顶棚2800毫米；挂机外形和高度为示意，安装间隙、空调电源与冷凝水排放待结合实际机型核对。','Window width provisionally 600 mm. Window head 2400, ceiling 2800 mm. AC size and height are illustrative; verify installation clearances, power and drainage with the actual unit.')+'</p></section>';
+}
+function bindStorageControls(){document.querySelectorAll('#panel [data-storage-switch]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.storageSwitch,0));}
+function renderStorageBedReserve(){
+  if(!ui.layers.furn||!storageSelection())return '';
+  return '<g class="storage-bed-reservation" pointer-events="none" fill="none" stroke="#698b8d" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="7 5"><rect x="10243" y="252" width="2000" height="900" rx="30"/><rect x="11943" y="352" width="200" height="700" rx="25"/><text x="11243" y="752" fill="#527478" stroke="none" text-anchor="middle" font-size="100">'+tr('预留单人床 900×2000','Future single bed 900×2000')+'</text></g>';
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,win=p.windows.find(w=>w.id==='W02_STORE_SOUTH'),oldRight=win.b[0],right=win.a[0]+600;
+  win.b[0]=right;win.widthMeasured=false;win.widthReference='owner-estimate-600mm';
+  const wall=p.walls[8];wall[0]=right;if(wall[5])wall[5]=wall[5].map(([x,y])=>[x===oldRight?right:x,y]);
+  p.rooms.find(r=>r.id==='STORE').poly=p.rooms.find(r=>r.id==='STORE').poly.map(([x,y])=>[x===oldRight?right:x,y]);
+  const fixtures=[],add=(id,type,name,cx,cy,top,rot,extra={})=>fixtures.push({id,type,name,cx,cy,w:86,d:12,rot,color:'#f5f3eb',scanHeight:86,scanElevation:top-86,electricalPoint:true,electricalRoom:'STORE',roomId:'STORE',heightReference:'top',requestedMountHeight:top,requestedCenterHeight:top-43,productDimensionsMeasured:false,positionMeasured:false,...extra});
+  for(let i=1;i<=2;i++)add('store-window-socket-'+i,'bedSocket','窗边五孔插座'+i,right+143+(i-1)*86,2913,370,180,{supply:'always-on',socketKind:'five-hole',holeCount:5,windowEdgeClearance:i===1?100:186});
+  add('store-entry-switch','bedSwitch1','门口主灯双控',11053,2913,1300,180,{doorEdgeClearance:100});
+  add('store-bedside-switch','bedSwitch1','床头主灯双控',11800,258,850,0,{futureBedPoint:true});
+  add('store-bedside-socket','bedSocket','床头五孔插座',11714,258,850,0,{futureBedPoint:true,supply:'always-on',socketKind:'five-hole',holeCount:5});
+  fixtures.push({id:'store-wall-ac',type:'acwall',name:'挂机空调',cx:10252,cy:2794,w:900,d:250,rot:180,color:'#f6f7f8',scanHeight:300,scanElevation:2400,roomId:'STORE',hvacPoint:true,wallMounted:true,dimensionsMeasured:false,positionMeasured:false,heightProvisional:true,installationClearancePending:true,windowId:win.id});
+  p.storageElectrical={revision:60,roomId:'STORE',windowId:win.id,windowWidth:600,windowWidthMeasured:false,windowAnchor:'left-edge-fixed-expand-right',fixtures,fixtureIds:fixtures.map(f=>f.id),switches:[{id:'store-entry-switch',label:'门口主灯',targets:['storage-main']},{id:'store-bedside-switch',label:'床头主灯',targets:['storage-main']}],control:'two-location-two-way',socketsAlwaysOn:true,futureBed:{type:'bed',cx:11243,cy:702,w:900,d:2000,rot:90,headWall:'east',status:'reservation-only',footClearance:441,bathroomDoorAccessibleWidth:882},acPowerAndDrainagePending:true};
+  upgradeStorage60(doc.state,p);upgradeStorage60(p,p);
+  p.notes.push({zh:'储藏室窗户保留左边、向右加宽至约600毫米（待实测）；同一横墙上方设挂机，右侧实墙并排两个低位插座，上沿370毫米。预留900×2000单人床，沿上墙横放、床头靠右墙，不新增现有床。门口与床头双控主灯，床头开关旁设常电插座，上沿850毫米。挂机外形900×250×300及安装标高为示意；窗顶至顶棚400毫米，安装间隙、电源和排水需结合实际机型确认。',en:'Storage window expands rightward to an estimated 600 mm with its left edge fixed. Reserve a wall AC above and two low sockets on the solid south wall, top at 370 mm. Future 900 × 2000 single bed along the north wall, head east, is a reservation only. Entry and bedside switches control the main light; adjacent bedside socket remains always on, top at 850 mm. AC dimensions and elevation are illustrative; verify the 400 mm above-window space, power and drainage with the actual unit.'});
+  p.revision=60;doc.state.planRevision=60;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -18849,7 +18892,7 @@ const MEP_CATALOG = {
   thermostat:{zh:'地暖温控器',en:'Heating thermostat',system:'heating',prefix:'TH',symbol:'T',mount:'wall',w:86,d:20,h:86,z:1300,ports:[{id:'control',system:'heatingControl',at:[0,0,0]}]}
 };
 // Existing fixture IDs and storage stay intact; the library and MEP layers share this classification.
-const SERVICE_SYSTEM={bedSwitch1:'power',bedSwitch2:'power',bedSwitch3:'power',bedSocket:'power',bedReading:'power',powerTrack:'power',sensorNightLight:'power',bedNetwork:'data',bedData:'data',hvacControl:'hvac',hvacVent:'hvac'};
+const SERVICE_SYSTEM={bedSwitch1:'power',bedSwitch2:'power',bedSwitch3:'power',bedSocket:'power',bedReading:'power',powerTrack:'power',sensorNightLight:'power',bedNetwork:'data',bedData:'data',hvacControl:'hvac',hvacVent:'hvac',acwall:'hvac'};
 const serviceSystem=f=>f && SERVICE_SYSTEM[f.type] || null;
 const serviceFurniture=()=>state.furniture.filter(f=>serviceSystem(f));
 const mepPointCount=()=>state.mep.devices.length+serviceFurniture().length;
@@ -19196,6 +19239,8 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<57) upgradeComponentNames57(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<58) upgradeEntryRooms58(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<59) upgradeRoomNames59(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<60) upgradeStorage60(s,activePlan);
+  syncStorageSwitchVisuals(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
     const old=s.rooms?.[r.id] || {}, base=d.rooms[r.id];
@@ -19849,7 +19894,7 @@ function renderSel(){
     const r = ROOMS.find(r => r.id === ui.sel.id);
     s += `<polygon points="${r.poly.map(p=>p.join(',')).join(' ')}" fill="rgba(181,101,58,.08)" stroke="#b5653a" stroke-width="2" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
   }
-  $('#gSel').innerHTML = s;
+  $('#gSel').innerHTML = renderStorageBedReserve()+s;
 }
 
 /* ======================= 机电点位：交互与二维视图 ======================= */
@@ -20022,6 +20067,7 @@ function bindMepPanel(d){
 function renderAll(){
   syncEditingUI();
   syncSocialSwitchVisuals(state,activePlan);
+  syncStorageSwitchVisuals(state,activePlan);
   if(activePlan.socialElectrical)renderOpenings();
   if(ui.libraryMode==='mep') buildMepLibrary();
   renderGrid(); renderRooms(); renderFurn(); renderWalls(); renderMep(); renderDims(); renderLabels(); renderMeasure(); renderSel(); renderPanel(); updateHeader();
@@ -20044,17 +20090,18 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 function browseLightingControls(){
   if(ui.sel?.kind!=='furn')return '';
   const f=getF(ui.sel.id);if(!f)return '';
-  const control=[activePlan.bedroomBElectrical,activePlan.bedroomAElectrical,activePlan.bedroomCElectrical,activePlan.socialElectrical].flatMap(s=>s?.switches || []).find(s=>s.id===f.id);
+  const control=[activePlan.bedroomBElectrical,activePlan.bedroomAElectrical,activePlan.bedroomCElectrical,activePlan.socialElectrical,activePlan.storageElectrical].flatMap(s=>s?.switches || []).find(s=>s.id===f.id);
   if(!control)return '';
   const buttons=control.targets.map((target,key)=>{
     const fixture=state.furniture.find(f=>f.id===target),circuit=activePlan.socialElectrical?.circuits.find(c=>c.id===target);
-    const label=target==='main'?tr('主灯','Main light'):target==='passage'?tr('过道灯','Passage light'):target==='all-lights'?tr('全屋灯光','All lights'):fixture?nm(fixture.name):circuit?nm(circuit.label || circuit.name || control.label):tr('第'+(key+1)+'键','Key '+(key+1));
+    const label=target==='storage-main'?tr('主灯','Main light'):target==='main'?tr('主灯','Main light'):target==='passage'?tr('过道灯','Passage light'):target==='all-lights'?tr('全屋灯光','All lights'):fixture?nm(fixture.name):circuit?nm(circuit.label || circuit.name || control.label):tr('第'+(key+1)+'键','Key '+(key+1));
     const on=f.switchStates?.[key]===true;
     return '<button class="btn '+(on?'on':'')+'" data-preview-light="'+esc(f.id)+'" data-preview-light-key="'+key+'" aria-pressed="'+on+'">'+esc(label)+'：'+tr(on?'开':'关',on?'On':'Off')+'</button>';
   }).join('');
   return '<section class="preview-lighting"><h3>'+tr('灯光控制','Lighting controls')+'</h3><div class="actions">'+buttons+'</div><p class="muted">'+tr('可直接开关灯，布局保持锁定。','Operate lights while the layout stays locked.')+'</p></section>';
 }
 function bindBrowseLighting(){
+  bindStorageControls();
   document.querySelectorAll('#panel [data-preview-light-key]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.previewLight,Number(b.dataset.previewLightKey)));
 }
 function browsePanel(){
@@ -20066,7 +20113,7 @@ function browsePanel(){
   }else if(selected?.kind==='room'){
     const r=ROOMS.find(r=>r.id===selected.id);if(r){title=nm(state.rooms[r.id].name);rows.push([tr('使用面积','Floor area'),fmt(area(r.poly))+' m²'],[tr('地面材料','Flooring'),nm(MATS[state.rooms[r.id].mat].name)]);}
   }else rows.push([tr('当前户型','Current layout'),tr(activePlan.name,activePlan.nameEn||activePlan.name)],[tr('家具 / 设备','Furniture / devices'),state.furniture.filter(f=>!serviceSystem(f)).length+' / '+mepPointCount()]);
-  return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，布局已锁定，可操作灯光。确认后进入编辑界面。','Browsing: the layout is locked and lighting controls remain available. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>'+browseLightingControls();
+  return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，布局已锁定，可操作灯光。确认后进入编辑界面。','Browsing: the layout is locked and lighting controls remain available. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>'+browseLightingControls()+storageElectricalPanel();
 }
 
 function currentRoomLabels(markup){return activePlan.roomNamingSpec ? renameRoomText59(markup,activePlan) : markup;}
@@ -20227,7 +20274,7 @@ function roomPanel(r){
     <div class="total"><span>${tr('材料估价','Estimated cost')}</span><b>¥${Math.round(a*MATS[st.mat].price*1.05).toLocaleString()}</b></div></section>
   <section><h3>${tr('房间内家具','Furniture in room')} <small>${tr(`${inside.length} 件`, `${inside.length} items`)}</small></h3>
     <table>${inside.map(f => `<tr class="click" data-fid="${f.id}"><td>${esc(nm(f.name))}</td><td class="r muted">${f.w}×${f.d}</td></tr>`).join('') || `<tr><td class="muted">${tr('暂无','None')}</td></tr>`}</table>
-    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`+(r.id==='BED_B'?bedroomBElectricalPanel()+bedroomBWindowCornerPanel():'')+(r.id==='BED_C'?bedroomCElectricalPanel():'')+supplementalElectricalPanel(null,r.id)+roomRadiatorPanel(null,r.id)+socialElectricalPanel(null,r.id)+livingAdditionalPanel(null,r.id)+roomAirOutletPanel(null,r.id);
+    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`+(r.id==='BED_B'?bedroomBElectricalPanel()+bedroomBWindowCornerPanel():'')+(r.id==='BED_C'?bedroomCElectricalPanel():'')+supplementalElectricalPanel(null,r.id)+roomRadiatorPanel(null,r.id)+socialElectricalPanel(null,r.id)+livingAdditionalPanel(null,r.id)+roomAirOutletPanel(null,r.id)+storageElectricalPanel();
 }
 function bindRoomPanel(){
   bindBedroomBControls();
@@ -20260,7 +20307,7 @@ function furnPanel(f){
       <button class="btn" id="aTop">${tr('置于顶层','Bring to front')}</button><button class="btn" id="aBot">${tr('置于底层','Send to back')}</button>
       <button class="btn danger" id="aDel">${tr('删除','Delete')}</button><button class="btn" id="back">${tr('← 返回','← Back')}</button>
     </div></fieldset></section>
-  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id)+bedroomBWindowCornerPanel(f.id)+bedroomCElectricalPanel(f.id)+supplementalElectricalPanel(f.id)+roomRadiatorPanel(f.id)+socialElectricalPanel(f.id)+livingAdditionalPanel(f.id)+roomAirOutletPanel(f.id);
+  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id)+bedroomBWindowCornerPanel(f.id)+bedroomCElectricalPanel(f.id)+supplementalElectricalPanel(f.id)+roomRadiatorPanel(f.id)+socialElectricalPanel(f.id)+livingAdditionalPanel(f.id)+roomAirOutletPanel(f.id)+storageElectricalPanel();
 }
 function bindFurnPanel(f){
   bindBedroomBControls();
@@ -21864,13 +21911,13 @@ function buildFurniture(f){
       break;
     }
     case 'acwall': {
-      const h = .3, am = mat(c, {roughness:.3}), s = new THREE.Shape();
+      const h = .3, lift=Number.isFinite(f.scanElevation)?0:2.2, am = mat(c, {roughness:.3}), s = new THREE.Shape();
       s.moveTo(0, .02); s.lineTo(0, h); s.lineTo(d*.75, h); s.quadraticCurveTo(d, h, d, h*.55); s.quadraticCurveTo(d, 0, d*.55, 0); s.lineTo(.02, 0); s.lineTo(0, .02);
       const geo = new THREE.ExtrudeGeometry(s, {depth:w - .02, bevelEnabled:true, bevelThickness:.01, bevelSize:.006, bevelSegments:3, curveSegments:16});
-      geo.rotateY(-Math.PI/2); geo.translate((w - .02)/2, 2.2, bz); g.add(mesh(geo, am));
-      g.add(box(w - .12, .004, .07, '#3a3d40', 0, 2.19, bz + d*.55), rot(box(w - .12, .008, .06, am, 0, 2.18, bz + d*.72), .35));
-      g.add(box(.06, .018, .002, mat('#101214', {emissive:'#4fb3a5', emissiveIntensity:.7}), w*.3, 2.2 + h*.5, bz + d + .007));
-      for (let i = 0; i < 6; i++) g.add(box(w - .12, .003, .008, '#d5d9dc', 0, 2.2 + h + .006, bz + .03 + i*.022));
+      geo.rotateY(-Math.PI/2); geo.translate((w - .02)/2, lift, bz); g.add(mesh(geo, am));
+      g.add(box(w - .12, .004, .07, '#3a3d40', 0, lift-.01, bz + d*.55), rot(box(w - .12, .008, .06, am, 0, lift-.02, bz + d*.72), .35));
+      g.add(box(.06, .018, .002, mat('#101214', {emissive:'#4fb3a5', emissiveIntensity:.7}), w*.3, lift + h*.5, bz + d + .007));
+      for (let i = 0; i < 6; i++) g.add(box(w - .12, .003, .008, '#d5d9dc', 0, lift + h + .006, bz + .03 + i*.022));
       break;
     }
     case 'dishwasher': {
@@ -21943,6 +21990,7 @@ function buildFurniture(f){
     }
     default: g.add(box(w, .8, d, c));
   }
+  if(f.type==='acwall' && Number.isFinite(f.scanElevation)){const bottom=new THREE.Box3().setFromObject(g).min.y;for(const child of g.children)child.position.y-=bottom;}
   fitFurnitureFootprint(g,w,d);
   if(f.type==='toilet' && Number.isFinite(f.height)) g.scale.y=M(f.height)/.79;
   if(Number.isFinite(f.scanHeight) && f.scanHeight>0 && f.scanHeight<=30000){
