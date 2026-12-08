@@ -13168,7 +13168,8 @@ function socialAnyLightsOn(s,plan){
   return s.furniture.some(f=>['bedReading','sensorNightLight'].includes(f.type)&&f.powered===true);
 }
 function socialSwitchTarget(plan,id,key){return Number.isInteger(key)&&key>=0?plan.socialElectrical?.switches.find(s=>s.id===id)?.targets[key]||null:null;}
-function syncSocialSwitchVisuals(s,plan){for(const sw of plan.socialElectrical?.switches||[]){const f=s.furniture.find(f=>f.id===sw.id);if(f)f.switchStates=sw.targets.map(t=>t==='all-lights'?socialAnyLightsOn(s,plan):s.socialCircuits?.[t]!==false);}}
+function socialTargetOn(s,plan,target){return target==='balcony-b-main'?s.otherRoomLights?.BAL_B!==false:target==='all-lights'?socialAnyLightsOn(s,plan):s.socialCircuits?.[target]!==false;}
+function syncSocialSwitchVisuals(s,plan){for(const sw of plan.socialElectrical?.switches||[]){const f=s.furniture.find(f=>f.id===sw.id);if(f)f.switchStates=sw.targets.map(t=>socialTargetOn(s,plan,t));}}
 function applySocialSwitch(s,plan,id,key){
   const target=socialSwitchTarget(plan,id,key);if(!target)return false;
   if(target==='all-lights'){
@@ -13178,7 +13179,7 @@ function applySocialSwitch(s,plan,id,key){
     for(const k of Object.keys(s.otherRoomLights))s.otherRoomLights[k]=on;
     for(const f of s.furniture)if(['bedReading','sensorNightLight'].includes(f.type))f.powered=on;
     syncBedroomASwitchVisuals(s,plan);syncBedroomBSwitchVisuals(s,plan);syncBedroomCSwitchVisuals(s,plan);
-  }else s.socialCircuits[target]=s.socialCircuits[target]===false;
+  }else if(target==='balcony-b-main'){s.otherRoomLights={...(s.otherRoomLights||{}),BAL_B:s.otherRoomLights?.BAL_B===false};}else s.socialCircuits[target]=s.socialCircuits[target]===false;
   syncSocialSwitchVisuals(s,plan);syncStorageSwitchVisuals(s,plan);syncBalconyBSwitchVisuals(s,plan);return true;
 }
 function upgradeSocialElectrical(s,plan){
@@ -13198,8 +13199,8 @@ function renderSocialLightingSVG(){
 function socialElectricalPanel(id,roomId){
   const spec=activePlan.socialElectrical;if(!spec)return '';
   const points=state.furniture.filter(f=>spec.fixtureIds.includes(f.id)&&(!id||f.id===id)&&(!roomId||f.electricalRoom===roomId));if(!points.length)return '';
-  const labels=Object.fromEntries(spec.circuits.map(c=>[c.id,c.label]));labels['all-lights']='全屋所有灯（插座供电保留）';
-  const controls=spec.switches.filter(sw=>points.some(f=>f.id===sw.id)).map(sw=>'<p>'+esc(sw.label)+'</p><div class="actions">'+sw.targets.map((t,key)=>'<button class="btn" data-social-switch="'+esc(sw.id)+'" data-social-key="'+key+'">'+esc(labels[t])+'：'+((t==='all-lights'?socialAnyLightsOn(state,activePlan):state.socialCircuits[t]!==false)?'开':'关')+'</button>').join('')+'</div>').join('');
+  const labels=Object.fromEntries(spec.circuits.map(c=>[c.id,c.label]));labels['all-lights']='全屋所有灯（插座供电保留）';labels['balcony-b-main']='阳台B主灯';
+  const controls=spec.switches.filter(sw=>points.some(f=>f.id===sw.id)).map(sw=>'<p>'+esc(sw.label)+'</p><div class="actions">'+sw.targets.map((t,key)=>'<button class="btn" data-social-switch="'+esc(sw.id)+'" data-social-key="'+key+'">'+esc(labels[t])+'：'+((socialTargetOn(state,activePlan,t))?'开':'关')+'</button>').join('')+'</div>').join('');
   const rows=points.map(f=>'<tr class="click" data-social-point="'+esc(f.id)+'"><td>'+esc(f.name)+'</td><td>上沿 '+(f.scanElevation+f.scanHeight)+' mm</td></tr>').join('');
   const circuits=spec.circuits.map(c=>{const n=spec.switches.filter(s=>s.targets.includes(c.id)).length;return '<tr><td>'+esc(c.label)+'</td><td>'+n+'处控制'+(spec.thirdLocationPending.includes(c.id)?'，第三处待补':'')+'</td></tr>';}).join('');
   const night=points.some(f=>f.id==='social-dining-west-nightlight')?'<button class="btn" data-social-night>餐厅感应夜灯亮灯预览：'+(state.furniture.find(f=>f.id==='social-dining-west-nightlight')?.powered?'开':'关')+'</button>':'';
@@ -19002,6 +19003,38 @@ function upgradePointDrawings66(s,plan){
   p.revision=66;doc.state.planRevision=66;
 }
 
+
+// Revision 67: apply the confirmed point drawings and room-facing rocker order.
+function upgradePointDrawings67(s,plan){
+  const spec=plan.pointDrawingSync67;if(!spec)return;
+  const entry=s.furniture.find(f=>f.id==='bed-b-entry-switch');
+  if(entry){if(Math.abs(entry.cy-11600)<.001)entry.cy=11751;Object.assign(entry,{panelEdgeReference:'左墙完成面',panelEdgeSide:'左沿',panelEdgeClearance:100});}
+  if(!s.furniture.some(f=>f.id===spec.kitchenSwitch.id))s.furniture.push(copyData(spec.kitchenSwitch));
+  for(const f of s.furniture){
+    const ref=spec.panelReferences[f.id];if(ref)Object.assign(f,ref);
+  }
+  syncBedroomASwitchVisuals(s,plan);syncBedroomBSwitchVisuals(s,plan);syncBedroomCSwitchVisuals(s,plan);syncSocialSwitchVisuals(s,plan);
+}
+{
+ const doc=RENOVATION_DOCUMENT,p=doc.plan;
+ const order=(scheme,id,targets)=>{const sw=scheme.switches.find(s=>s.id===id);if(!sw)throw Error('Missing switch '+id);sw.targets=targets;};
+ order(p.bedroomCElectrical,'bed-c-left-switch',['passage','main']);
+ order(p.bedroomCElectrical,'bed-c-right-switch',['main','passage']);
+ order(p.bedroomBElectrical,'bed-b-right-switch',['bed-b-right-reading','main']);
+ order(p.bedroomAElectrical,'bed-a-right-switch',['bed-a-right-reading','main']);
+ order(p.socialElectrical,'social-entry-living2',['dining-main','living-main-2']);
+ order(p.socialElectrical,'social-entry-living1',['living-down-1','living-main-1']);
+ const kitchenSwitch={id:'kitchen-dining-entry-dual-switch',type:'bedSwitch2',name:'厨房灯与阳台B灯双开',cx:14660,cy:5688,w:86,d:12,rot:180,color:'#f5f3eb',scanHeight:86,scanElevation:1214,electricalPoint:true,electricalRoom:'KITCHEN',roomId:'KITCHEN',heightReference:'top',requestedMountHeight:1300,productDimensionsMeasured:false,panelEdgeReference:'餐厅门右边（厨房内面向餐厅）',panelEdgeSide:'左沿',panelEdgeClearance:100,oppositeFixtureId:'social-kitchen-all',switchStates:[true,true]};
+ p.socialElectrical.fixtureIds.push(kitchenSwitch.id);
+ p.socialElectrical.switches.push({id:kitchenSwitch.id,label:'厨房内门右侧双开',targets:['kitchen-all','balcony-b-main']});
+ const panelReferences={};
+ for(const [id,dist]of [['bed-c-right-reading-switch',1014],['bed-c-right-switch',928],['bed-c-right-socket-1',842],['bed-c-right-socket-2',756],['bed-c-right-reading',840]])panelReferences[id]={panelEdgeReference:'固定衣柜靠床侧起始边',panelEdgeSide:'右沿',panelEdgeClearance:dist};
+ p.pointDrawingSync67={revision:67,kitchenSwitch,panelReferences,bedsideOrder:'阅读灯最靠床，主灯次之，过道灯在外侧；左右镜像',bedroomBEntryLeftEdge:100};
+ for(const state of [doc.state,p])upgradePointDrawings67(state,p);
+ p.notes.push({zh:'按最新点位图：阅读灯控制键最靠床，主灯次之；左右床头镜像。入户左侧双开为餐厅主灯、客厅主灯2，中间双开为客厅筒灯1、客厅主灯1。次卧门口开关左沿距左墙100毫米、上沿1300毫米。厨房内面向餐厅，门右侧新增双开，与餐厅侧厨房灯开关背靠背，面板左沿距门100毫米、上沿1300毫米，分别控制厨房所有灯与阳台B主灯。',en:'Sync the latest point drawings: innermost reading keys, then main lights, with mirrored bedsides. Entry left pair: dining/main living 2; middle pair: living downlights 1/main living 1. Secondary-bedroom entry left edge 100 mm from the left wall, top 1300 mm. Add the kitchen-side two-gang kitchen/balcony B control, right of the dining door, back-to-back with the dining-side control, near edge 100 mm from the door and top 1300 mm.'});
+ p.revision=67;doc.state.planRevision=67;
+}
+
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19399,6 +19432,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<64) upgradeStorage64(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<65) upgradeNannyRoom65(s);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<66) upgradePointDrawings66(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<67) upgradePointDrawings67(s,activePlan);
   syncBalconyBSwitchVisuals(s,activePlan);
   syncStorageSwitchVisuals(s,activePlan);
   s.planRevision=activePlan.revision || 1;
@@ -20269,7 +20303,7 @@ function bindBrowseLighting(){
 function browsePanel(){
   const selected=ui.sel, rows=[];let title=tr('浏览户型','Browse layout');
   if(selected?.kind==='furn'){
-    const f=getF(selected.id);if(f){title=nm(f.name);const system=serviceSystem(f);if(system) rows.push([tr('分类','Category'),tr('水电暖通','MEP')+' · '+tr(MEP_SYSTEMS[system].zh,MEP_SYSTEMS[system].en)]);rows.push([tr('尺寸（宽 × 深）','Size (width × depth)'),f.w+' × '+f.d+' mm'],[tr('中心位置','Center position'),Math.round(f.cx)+' / '+Math.round(f.cy)+' mm'],[tr('旋转角度','Rotation'),f.rot+'°']);}
+    const f=getF(selected.id);if(f){title=nm(f.name);if(f.electricalPoint&&Number.isFinite(f.scanElevation)&&Number.isFinite(f.scanHeight))rows.push([tr('上沿离地','Top above floor'),(f.scanElevation+f.scanHeight)+' mm']);if(f.panelEdgeReference)rows.push([f.panelEdgeReference+' → '+f.panelEdgeSide,f.panelEdgeClearance+' mm']);const system=serviceSystem(f);if(system) rows.push([tr('分类','Category'),tr('水电暖通','MEP')+' · '+tr(MEP_SYSTEMS[system].zh,MEP_SYSTEMS[system].en)]);rows.push([tr('尺寸（宽 × 深）','Size (width × depth)'),f.w+' × '+f.d+' mm'],[tr('中心位置','Center position'),Math.round(f.cx)+' / '+Math.round(f.cy)+' mm'],[tr('旋转角度','Rotation'),f.rot+'°']);}
   }else if(selected?.kind==='mep'){
     const d=getMep(selected.id);if(d){title=d.code+' · '+mepName(d);rows.push([tr('尺寸（宽 × 深 × 高）','Size (W × D × H)'),d.w+' × '+d.d+' × '+d.h+' mm'],[tr('中心标高','Center height'),Math.round(d.z)+' mm']);}
   }else if(selected?.kind==='room'){

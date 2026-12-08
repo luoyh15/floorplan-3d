@@ -2855,8 +2855,8 @@
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
         "switchStates": [
-          true,
-          false
+          false,
+          true
         ]
       },
       {
@@ -2922,7 +2922,7 @@
         "type": "bedSwitch1",
         "name": "门外右手墙主灯开关",
         "cx": 10749,
-        "cy": 11600,
+        "cy": 11751,
         "w": 86,
         "d": 12,
         "rot": 270,
@@ -2936,7 +2936,10 @@
         "heightProvisional": false,
         "switchStates": [
           true
-        ]
+        ],
+        "panelEdgeReference": "左墙完成面",
+        "panelEdgeSide": "左沿",
+        "panelEdgeClearance": 100
       },
       {
         "id": "bed-b-window-chest",
@@ -3136,7 +3139,10 @@
         "requestedCenterHeight": 807,
         "switchStates": [
           false
-        ]
+        ],
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 1014
       },
       {
         "id": "bed-c-right-switch",
@@ -3158,7 +3164,10 @@
         "switchStates": [
           true,
           true
-        ]
+        ],
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 928
       },
       {
         "id": "bed-c-right-socket-1",
@@ -3179,7 +3188,10 @@
         "requestedCenterHeight": 807,
         "supply": "always-on",
         "socketKind": "five-hole",
-        "holeCount": 5
+        "holeCount": 5,
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 842
       },
       {
         "id": "bed-c-right-socket-2",
@@ -3200,7 +3212,10 @@
         "requestedCenterHeight": 807,
         "supply": "always-on",
         "socketKind": "five-hole",
-        "holeCount": 5
+        "holeCount": 5,
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 756
       },
       {
         "id": "bed-c-right-reading",
@@ -3219,7 +3234,10 @@
         "heightReference": "top",
         "requestedMountHeight": 1600,
         "requestedCenterHeight": 1485,
-        "powered": false
+        "powered": false,
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 840
       },
       {
         "id": "bed-c-entry-switch",
@@ -3562,8 +3580,8 @@
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
         "switchStates": [
-          true,
-          false
+          false,
+          true
         ]
       },
       {
@@ -5300,6 +5318,33 @@
         "switchStates": [
           true
         ]
+      },
+      {
+        "id": "kitchen-dining-entry-dual-switch",
+        "type": "bedSwitch2",
+        "name": "厨房灯与阳台B灯双开",
+        "cx": 14660,
+        "cy": 5688,
+        "w": 86,
+        "d": 12,
+        "rot": 180,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "electricalRoom": "KITCHEN",
+        "roomId": "KITCHEN",
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "productDimensionsMeasured": false,
+        "panelEdgeReference": "餐厅门右边（厨房内面向餐厅）",
+        "panelEdgeSide": "左沿",
+        "panelEdgeClearance": 100,
+        "oppositeFixtureId": "social-kitchen-all",
+        "switchStates": [
+          true,
+          true
+        ]
       }
     ],
     "unverified": false,
@@ -5613,9 +5658,13 @@
       {
         "zh": "同步点位图：保姆房进深按2500毫米示意，不标进深尺寸，房间真实尺寸尚未复核。床头开关左沿距室内正视左墙1000毫米，插座在右侧相接，上沿850毫米。窗与房门横墙新增空调专用插座，与室内正视低位双插座左侧那块左右沿对齐，上沿2400毫米。主卧空调面板右侧增加双开多控，面板相接、上沿1300毫米，分别控制主灯和主卧内过道灯，并与原有控制点同步。",
         "en": "Sync the point drawings: illustrate the nanny room at 2500 mm depth without a depth label; room dimensions remain unverified. Bedside switch left edge is 1000 mm from the room-facing left wall, with the socket touching on its right and tops at 850 mm. Add a dedicated AC socket above the left low socket in the wall elevation, matching both side edges, top 2400 mm. Add a touching two-gang multi-location main/passage control to the right of the primary-bedroom AC panel, top 1300 mm, synchronized with existing controls."
+      },
+      {
+        "zh": "按最新点位图：阅读灯控制键最靠床，主灯次之；左右床头镜像。入户左侧双开为餐厅主灯、客厅主灯2，中间双开为客厅筒灯1、客厅主灯1。次卧门口开关左沿距左墙100毫米、上沿1300毫米。厨房内面向餐厅，门右侧新增双开，与餐厅侧厨房灯开关背靠背，面板左沿距门100毫米、上沿1300毫米，分别控制厨房所有灯与阳台B主灯。",
+        "en": "Sync the latest point drawings: innermost reading keys, then main lights, with mirrored bedsides. Entry left pair: dining/main living 2; middle pair: living downlights 1/main living 1. Secondary-bedroom entry left edge 100 mm from the left wall, top 1300 mm. Add the kitchen-side two-gang kitchen/balcony B control, right of the dining door, back-to-back with the dining-side control, near edge 100 mm from the door and top 1300 mm."
       }
     ],
-    "revision": 66,
+    "revision": 67,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -7114,8 +7163,8 @@
           "id": "bed-b-right-switch",
           "label": "右床头双开",
           "targets": [
-            "main",
-            "bed-b-right-reading"
+            "bed-b-right-reading",
+            "main"
           ]
         }
       ],
@@ -10061,8 +10110,8 @@
           "id": "bed-c-left-switch",
           "label": "左床头双开",
           "targets": [
-            "main",
-            "passage"
+            "passage",
+            "main"
           ]
         },
         {
@@ -10266,8 +10315,8 @@
           "id": "bed-a-right-switch",
           "label": "靠门侧床头双开",
           "targets": [
-            "main",
-            "bed-a-right-reading"
+            "bed-a-right-reading",
+            "main"
           ]
         },
         {
@@ -10362,7 +10411,8 @@
         "social-dining-west-upper-socket-2",
         "social-dining-west-lower-socket-1",
         "social-dining-west-lower-socket-2",
-        "social-dining-west-nightlight"
+        "social-dining-west-nightlight",
+        "kitchen-dining-entry-dual-switch"
       ],
       "circuits": [
         {
@@ -10710,8 +10760,8 @@
           "id": "social-entry-living1",
           "label": "入户第二位双开",
           "targets": [
-            "living-main-1",
-            "living-down-1"
+            "living-down-1",
+            "living-main-1"
           ],
           "group": "entry"
         },
@@ -10719,8 +10769,8 @@
           "id": "social-entry-living2",
           "label": "入户第三位双开",
           "targets": [
-            "living-main-2",
-            "dining-main"
+            "dining-main",
+            "living-main-2"
           ],
           "group": "entry"
         },
@@ -10794,6 +10844,14 @@
             "living-down-3"
           ],
           "group": "dining"
+        },
+        {
+          "id": "kitchen-dining-entry-dual-switch",
+          "label": "厨房内门右侧双开",
+          "targets": [
+            "kitchen-all",
+            "balcony-b-main"
+          ]
         }
       ],
       "replacedRoomLightIds": [
@@ -12682,11 +12740,70 @@
       },
       "horizontalReference": "door-or-wall-finished-face-to-panel-edge",
       "verticalReference": "finished-floor-to-panel-top"
+    },
+    "pointDrawingSync67": {
+      "revision": 67,
+      "kitchenSwitch": {
+        "id": "kitchen-dining-entry-dual-switch",
+        "type": "bedSwitch2",
+        "name": "厨房灯与阳台B灯双开",
+        "cx": 14660,
+        "cy": 5688,
+        "w": 86,
+        "d": 12,
+        "rot": 180,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "electricalRoom": "KITCHEN",
+        "roomId": "KITCHEN",
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "productDimensionsMeasured": false,
+        "panelEdgeReference": "餐厅门右边（厨房内面向餐厅）",
+        "panelEdgeSide": "左沿",
+        "panelEdgeClearance": 100,
+        "oppositeFixtureId": "social-kitchen-all",
+        "switchStates": [
+          true,
+          true
+        ]
+      },
+      "panelReferences": {
+        "bed-c-right-reading-switch": {
+          "panelEdgeReference": "固定衣柜靠床侧起始边",
+          "panelEdgeSide": "右沿",
+          "panelEdgeClearance": 1014
+        },
+        "bed-c-right-switch": {
+          "panelEdgeReference": "固定衣柜靠床侧起始边",
+          "panelEdgeSide": "右沿",
+          "panelEdgeClearance": 928
+        },
+        "bed-c-right-socket-1": {
+          "panelEdgeReference": "固定衣柜靠床侧起始边",
+          "panelEdgeSide": "右沿",
+          "panelEdgeClearance": 842
+        },
+        "bed-c-right-socket-2": {
+          "panelEdgeReference": "固定衣柜靠床侧起始边",
+          "panelEdgeSide": "右沿",
+          "panelEdgeClearance": 756
+        },
+        "bed-c-right-reading": {
+          "panelEdgeReference": "固定衣柜靠床侧起始边",
+          "panelEdgeSide": "右沿",
+          "panelEdgeClearance": 840
+        }
+      },
+      "bedsideOrder": "阅读灯最靠床，主灯次之，过道灯在外侧；左右镜像",
+      "bedroomBEntryLeftEdge": 100
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 66,
+    "planRevision": 67,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -13149,8 +13266,8 @@
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
         "switchStates": [
-          true,
-          false
+          false,
+          true
         ]
       },
       {
@@ -13216,7 +13333,7 @@
         "type": "bedSwitch1",
         "name": "门外右手墙主灯开关",
         "cx": 10749,
-        "cy": 11600,
+        "cy": 11751,
         "w": 86,
         "d": 12,
         "rot": 270,
@@ -13230,7 +13347,10 @@
         "heightProvisional": false,
         "switchStates": [
           true
-        ]
+        ],
+        "panelEdgeReference": "左墙完成面",
+        "panelEdgeSide": "左沿",
+        "panelEdgeClearance": 100
       },
       {
         "id": "bed-b-window-chest",
@@ -13430,7 +13550,10 @@
         "requestedCenterHeight": 807,
         "switchStates": [
           false
-        ]
+        ],
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 1014
       },
       {
         "id": "bed-c-right-switch",
@@ -13452,7 +13575,10 @@
         "switchStates": [
           true,
           true
-        ]
+        ],
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 928
       },
       {
         "id": "bed-c-right-socket-1",
@@ -13473,7 +13599,10 @@
         "requestedCenterHeight": 807,
         "supply": "always-on",
         "socketKind": "five-hole",
-        "holeCount": 5
+        "holeCount": 5,
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 842
       },
       {
         "id": "bed-c-right-socket-2",
@@ -13494,7 +13623,10 @@
         "requestedCenterHeight": 807,
         "supply": "always-on",
         "socketKind": "five-hole",
-        "holeCount": 5
+        "holeCount": 5,
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 756
       },
       {
         "id": "bed-c-right-reading",
@@ -13513,7 +13645,10 @@
         "heightReference": "top",
         "requestedMountHeight": 1600,
         "requestedCenterHeight": 1485,
-        "powered": false
+        "powered": false,
+        "panelEdgeReference": "固定衣柜靠床侧起始边",
+        "panelEdgeSide": "右沿",
+        "panelEdgeClearance": 840
       },
       {
         "id": "bed-c-entry-switch",
@@ -13856,8 +13991,8 @@
         "requestedMountHeight": 850,
         "requestedCenterHeight": 807,
         "switchStates": [
-          true,
-          false
+          false,
+          true
         ]
       },
       {
@@ -15499,6 +15634,33 @@
         "wallSide": "kitchen",
         "productDimensionsMeasured": false,
         "switchStates": [
+          true
+        ]
+      },
+      {
+        "id": "kitchen-dining-entry-dual-switch",
+        "type": "bedSwitch2",
+        "name": "厨房灯与阳台B灯双开",
+        "cx": 14660,
+        "cy": 5688,
+        "w": 86,
+        "d": 12,
+        "rot": 180,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "electricalPoint": true,
+        "electricalRoom": "KITCHEN",
+        "roomId": "KITCHEN",
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "productDimensionsMeasured": false,
+        "panelEdgeReference": "餐厅门右边（厨房内面向餐厅）",
+        "panelEdgeSide": "左沿",
+        "panelEdgeClearance": 100,
+        "oppositeFixtureId": "social-kitchen-all",
+        "switchStates": [
+          true,
           true
         ]
       }
