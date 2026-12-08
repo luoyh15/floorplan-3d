@@ -28,6 +28,7 @@ test('storage east wall is straight, the future bed touches it and revision 63 p
  run("state.furniture.find(f=>f.id==='store-bedside-switch').cy+=10;const once=JSON.stringify(state);state=fixState(state)");assert.equal(run('JSON.stringify(state)===once'),true);
 });
 test('nanny-room naming updates room and door labels, retains old door references and preserves later custom names',()=>{
+ assert.ok(p.summary.includes('保姆房'));assert.ok(!p.summary.includes('储藏'));assert.equal(runtime()('activePlan.summary'),p.summary);
  assert.equal(p.rooms.find(r=>r.id==='STORE').name,'保姆房');assert.equal(doc.state.rooms.STORE.name,'保姆房');const door=p.doors.find(d=>d.name==='保姆房门');assert.ok(door);assert.equal(door.referenceName,'储藏间门');
  const run=runtime();run("state.planRevision=64;state.rooms.STORE.name='储藏室';state=fixState(state)");assert.equal(run('state.planRevision'),65);assert.equal(run('state.rooms.STORE.name'),'保姆房');assert.equal(run("findPlanDoor(activePlan,'储藏间门').name"),'保姆房门');run("state.rooms.STORE.name='客房';const once=JSON.stringify(state);state=fixState(state)");assert.equal(run('JSON.stringify(state)===once'),true);
 });

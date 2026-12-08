@@ -18943,6 +18943,8 @@ function upgradeNannyRoom65(s){if(s.rooms?.STORE&&['储藏间','储藏室'].incl
   p.roomNamingSpec.renames.push({id:'STORE',before:['储藏间','储藏室'],name:'保姆房'});
   p.roomNamingSpec.textReplacements.unshift(['储藏间','保姆房'],['储藏室','保姆房']);
   const rename=s=>s.replaceAll('储藏间','保姆房').replaceAll('储藏室','保姆房');
+  p.summary=rename(p.summary);
+  p.summaryEn=p.summaryEn.replace('storage','nanny room');
   for(const door of p.doors)if(rename(door.name)!==door.name){door.referenceName=door.referenceName||door.name;door.name=rename(door.name);}
   function labels(value){if(!value||typeof value!=='object')return;for(const [key,item]of Object.entries(value)){if(['name','label','zh'].includes(key)&&typeof item==='string')value[key]=rename(item);else if(item&&typeof item==='object')labels(item);}}
   for(const [key,value]of Object.entries(p))if(!['roomNamingSpec','componentNamingSpec'].includes(key))labels(value);
