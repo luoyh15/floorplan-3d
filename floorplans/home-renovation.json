@@ -5139,11 +5139,11 @@
         "id": "store-bedside-switch",
         "type": "bedSwitch1",
         "name": "床头主灯双控",
-        "cx": 11800,
-        "cy": 258,
+        "cx": 12237,
+        "cy": 1009,
         "w": 86,
         "d": 12,
-        "rot": 0,
+        "rot": 90,
         "color": "#f5f3eb",
         "scanHeight": 86,
         "scanElevation": 764,
@@ -5158,17 +5158,19 @@
         "futureBedPoint": true,
         "switchStates": [
           true
-        ]
+        ],
+        "wallReference": "east-bed-head-wall",
+        "headboardClearancePending": true
       },
       {
         "id": "store-bedside-socket",
         "type": "bedSocket",
         "name": "床头五孔插座",
-        "cx": 11714,
-        "cy": 258,
+        "cx": 12237,
+        "cy": 923,
         "w": 86,
         "d": 12,
-        "rot": 0,
+        "rot": 90,
         "color": "#f5f3eb",
         "scanHeight": 86,
         "scanElevation": 764,
@@ -5183,7 +5185,9 @@
         "futureBedPoint": true,
         "supply": "always-on",
         "socketKind": "five-hole",
-        "holeCount": 5
+        "holeCount": 5,
+        "wallReference": "east-bed-head-wall",
+        "headboardClearancePending": true
       },
       {
         "id": "store-wall-ac",
@@ -5510,9 +5514,13 @@
       {
         "zh": "储藏室窗左边距左墙内完成面100毫米，窗宽800毫米。同步补足窗左墙垛、收短窗右墙段并调整窗洞地面轮廓；挂机对齐窗中心。窗右两个低位插座保持近窗边净距100毫米，上沿离地370毫米；门口开关及床头点位保留。施工前现场复尺，挂机安装间隙、电源与排水仍待实机核对。",
         "en": "Storage window starts 100 mm from the west inner finished wall face and is 800 mm wide. Adjust both jambs and the floor reveal, center the wall AC above the window, and keep the two low sockets 100 mm clear of the right window edge. Entry and bedside points remain fixed. Verify on site and confirm AC installation clearances, power and drainage."
+      },
+      {
+        "zh": "储藏室床头开关与常电插座移至进门右手边的东侧床头墙上段，面板上沿仍为850毫米；开关与插座中心距上段墙下端转角分别293、379毫米。门口与床头继续双控同一盏主灯。未来床位方向、窗户、挂机与低位插座保留；床头板尚未确定，需核对面板底沿764毫米是否被遮挡。",
+        "en": "Move storage bedside switch and always-on socket to the upper east wall behind the future bed head. Keep panel tops at 850 mm; switch/socket centers are 293/379 mm from the lower end of this wall segment. Entry and bedside continue controlling the same main light. Preserve the future bed, window, AC and low sockets. Verify the 764 mm panel bottom against the selected headboard."
       }
     ],
-    "revision": 61,
+    "revision": 62,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -12052,7 +12060,7 @@
       ]
     },
     "storageElectrical": {
-      "revision": 61,
+      "revision": 62,
       "roomId": "STORE",
       "windowId": "W02_STORE_SOUTH",
       "windowWidth": 800,
@@ -12135,11 +12143,11 @@
           "id": "store-bedside-switch",
           "type": "bedSwitch1",
           "name": "床头主灯双控",
-          "cx": 11800,
-          "cy": 258,
+          "cx": 12237,
+          "cy": 1009,
           "w": 86,
           "d": 12,
-          "rot": 0,
+          "rot": 90,
           "color": "#f5f3eb",
           "scanHeight": 86,
           "scanElevation": 764,
@@ -12151,17 +12159,19 @@
           "requestedCenterHeight": 807,
           "productDimensionsMeasured": false,
           "positionMeasured": false,
-          "futureBedPoint": true
+          "futureBedPoint": true,
+          "wallReference": "east-bed-head-wall",
+          "headboardClearancePending": true
         },
         {
           "id": "store-bedside-socket",
           "type": "bedSocket",
           "name": "床头五孔插座",
-          "cx": 11714,
-          "cy": 258,
+          "cx": 12237,
+          "cy": 923,
           "w": 86,
           "d": 12,
-          "rot": 0,
+          "rot": 90,
           "color": "#f5f3eb",
           "scanHeight": 86,
           "scanElevation": 764,
@@ -12176,7 +12186,9 @@
           "futureBedPoint": true,
           "supply": "always-on",
           "socketKind": "five-hole",
-          "holeCount": 5
+          "holeCount": 5,
+          "wallReference": "east-bed-head-wall",
+          "headboardClearancePending": true
         },
         {
           "id": "store-wall-ac",
@@ -12239,7 +12251,8 @@
         "bathroomDoorAccessibleWidth": 882
       },
       "acPowerAndDrainagePending": true,
-      "windowLeftClearance": 100
+      "windowLeftClearance": 100,
+      "bedsideWall": "east"
     },
     "storageWindowSpec": {
       "revision": 61,
@@ -12282,11 +12295,44 @@
           }
         }
       ]
+    },
+    "storageBedsideWallSpec": {
+      "revision": 62,
+      "roomId": "STORE",
+      "wall": "east",
+      "wallFace": 12243,
+      "wallSegment": [
+        [
+          12243,
+          252
+        ],
+        [
+          12243,
+          1302
+        ]
+      ],
+      "fixtures": [
+        {
+          "id": "store-bedside-switch",
+          "cx": 12237,
+          "cy": 1009,
+          "rot": 90
+        },
+        {
+          "id": "store-bedside-socket",
+          "cx": 12237,
+          "cy": 923,
+          "rot": 90
+        }
+      ],
+      "panelTopHeight": 850,
+      "panelBottomHeight": 764,
+      "headboardClearancePending": true
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 61,
+    "planRevision": 62,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -14942,11 +14988,11 @@
         "id": "store-bedside-switch",
         "type": "bedSwitch1",
         "name": "床头主灯双控",
-        "cx": 11800,
-        "cy": 258,
+        "cx": 12237,
+        "cy": 1009,
         "w": 86,
         "d": 12,
-        "rot": 0,
+        "rot": 90,
         "color": "#f5f3eb",
         "scanHeight": 86,
         "scanElevation": 764,
@@ -14961,17 +15007,19 @@
         "futureBedPoint": true,
         "switchStates": [
           true
-        ]
+        ],
+        "wallReference": "east-bed-head-wall",
+        "headboardClearancePending": true
       },
       {
         "id": "store-bedside-socket",
         "type": "bedSocket",
         "name": "床头五孔插座",
-        "cx": 11714,
-        "cy": 258,
+        "cx": 12237,
+        "cy": 923,
         "w": 86,
         "d": 12,
-        "rot": 0,
+        "rot": 90,
         "color": "#f5f3eb",
         "scanHeight": 86,
         "scanElevation": 764,
@@ -14986,7 +15034,9 @@
         "futureBedPoint": true,
         "supply": "always-on",
         "socketKind": "five-hole",
-        "holeCount": 5
+        "holeCount": 5,
+        "wallReference": "east-bed-head-wall",
+        "headboardClearancePending": true
       },
       {
         "id": "store-wall-ac",

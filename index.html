@@ -18826,7 +18826,7 @@ function storageElectricalPanel(){
   if(!storageSelection())return '';
   const spec=activePlan.storageElectrical,on=state.otherRoomLights?.STORE!==false;
   const buttons=spec.switches.map(sw=>'<button class="btn '+(on?'on':'')+'" data-storage-switch="'+esc(sw.id)+'" aria-pressed="'+on+'">'+esc(sw.label)+'：'+tr(on?'开':'关',on?'On':'Off')+'</button>').join('');
-  return '<section><h3>'+tr('储藏室兼卧室预留','Storage / future bedroom')+'</h3><p>'+tr('预留90×200厘米单人床，沿图上方墙横放，床头靠右墙。虚线为未来床位，不是现有家具。','Reserve a 900 × 2000 mm single bed along the north wall, head to the east. Dashed outline shows a future bed, not existing furniture.')+'</p><p>'+tr('主灯由门口与床头双控；床头开关旁设常电插座。低位两个插座并排放在窗户右侧实墙。','Entry and bedside switches control the same main light. An always-on bedside socket and two low sockets on the solid wall to the right of the window are reserved.')+'</p><div class="actions">'+buttons+'</div><table><tr><td>'+tr('低位插座','Low sockets')+'</td><td>'+tr('上沿370；中心327毫米','Top 370; center 327 mm')+'</td></tr><tr><td>'+tr('床头开关与插座','Bedside switch / socket')+'</td><td>'+tr('上沿850；中心807毫米','Top 850; center 807 mm')+'</td></tr><tr><td>'+tr('门口开关','Entry switch')+'</td><td>'+tr('上沿1300；中心1257毫米','Top 1300; center 1257 mm')+'</td></tr></table><p class="muted">'+tr('窗左边距左墙内完成面100毫米，窗宽800毫米；施工前复尺。窗顶2400、顶棚2800毫米；挂机外形和高度为示意，安装间隙、空调电源与冷凝水排放待结合实际机型核对。','Window starts 100 mm from the west inner wall and is 800 mm wide; verify on site. Window head 2400, ceiling 2800 mm. AC size and height are illustrative; verify installation clearances, power and drainage with the actual unit.')+'</p></section>';
+  return '<section><h3>'+tr('储藏室兼卧室预留','Storage / future bedroom')+'</h3><p>'+tr('预留90×200厘米单人床，沿图上方墙横放，床头靠右墙。虚线为未来床位，不是现有家具。','Reserve a 900 × 2000 mm single bed along the north wall, head to the east. Dashed outline shows a future bed, not existing furniture.')+'</p><p>'+tr('主灯由门口与床头双控；床头开关和常电插座位于进门右手边、床头靠的东侧墙上段。低位两个插座并排放在窗户右侧实墙。','Entry and bedside switches control the same main light. The bedside switch and always-on socket are on the east bed-head wall, on the right when entering. Two low sockets remain on the solid wall to the right of the window.')+'</p><div class="actions">'+buttons+'</div><table><tr><td>'+tr('低位插座','Low sockets')+'</td><td>'+tr('上沿370；中心327毫米','Top 370; center 327 mm')+'</td></tr><tr><td>'+tr('床头开关与插座','Bedside switch / socket')+'</td><td>'+tr('上沿850；中心807毫米','Top 850; center 807 mm')+'</td></tr><tr><td>'+tr('门口开关','Entry switch')+'</td><td>'+tr('上沿1300；中心1257毫米','Top 1300; center 1257 mm')+'</td></tr></table><p class="muted">'+tr('窗左边距左墙内完成面100毫米，窗宽800毫米；施工前复尺。窗顶2400、顶棚2800毫米；挂机外形和高度为示意，安装间隙、空调电源与冷凝水排放待结合实际机型核对。床头面板底沿764毫米，床头板确定后需核对遮挡。','Window starts 100 mm from the west inner wall and is 800 mm wide; verify on site. Window head 2400, ceiling 2800 mm. AC size and height are illustrative; verify installation clearances, power and drainage with the actual unit.')+'</p></section>';
 }
 function bindStorageControls(){document.querySelectorAll('#panel [data-storage-switch]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.storageSwitch,0));}
 function renderStorageBedReserve(){
@@ -18872,6 +18872,21 @@ function upgradeStorage61(s,plan){
   p.notes=p.notes.filter(n=>!n.zh?.startsWith('储藏室窗户保留左边'));
   p.notes.push({zh:'储藏室窗左边距左墙内完成面100毫米，窗宽800毫米。同步补足窗左墙垛、收短窗右墙段并调整窗洞地面轮廓；挂机对齐窗中心。窗右两个低位插座保持近窗边净距100毫米，上沿离地370毫米；门口开关及床头点位保留。施工前现场复尺，挂机安装间隙、电源与排水仍待实机核对。',en:'Storage window starts 100 mm from the west inner finished wall face and is 800 mm wide. Adjust both jambs and the floor reveal, center the wall AC above the window, and keep the two low sockets 100 mm clear of the right window edge. Entry and bedside points remain fixed. Verify on site and confirm AC installation clearances, power and drainage.'});
   p.revision=61;doc.state.planRevision=61;
+}
+// Revision 62: put storage bedside controls on the east wall behind the reserved bed head.
+function upgradeStorage62(s,plan){
+  for(const target of plan.storageBedsideWallSpec?.fixtures||[]){const f=s.furniture.find(f=>f.id===target.id);if(f)Object.assign(f,{cx:target.cx,cy:target.cy,rot:target.rot,wallReference:'east-bed-head-wall',headboardClearancePending:true});}
+}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,spec=p.storageElectrical,face=p.walls[6][0],fixtures=[];
+  for(const [id,cy]of [['store-bedside-switch',1009],['store-bedside-socket',923]]){
+    const f=spec.fixtures.find(f=>f.id===id);Object.assign(f,{cx:face-6,cy,rot:90,wallReference:'east-bed-head-wall',headboardClearancePending:true});fixtures.push({id,cx:f.cx,cy:f.cy,rot:f.rot});
+  }
+  p.storageBedsideWallSpec={revision:62,roomId:'STORE',wall:'east',wallFace:face,wallSegment:[[face,252],[face,1302]],fixtures,panelTopHeight:850,panelBottomHeight:764,headboardClearancePending:true};
+  spec.revision=62;spec.bedsideWall='east';
+  upgradeStorage62(doc.state,p);upgradeStorage62(p,p);
+  p.notes.push({zh:'储藏室床头开关与常电插座移至进门右手边的东侧床头墙上段，面板上沿仍为850毫米；开关与插座中心距上段墙下端转角分别293、379毫米。门口与床头继续双控同一盏主灯。未来床位方向、窗户、挂机与低位插座保留；床头板尚未确定，需核对面板底沿764毫米是否被遮挡。',en:'Move storage bedside switch and always-on socket to the upper east wall behind the future bed head. Keep panel tops at 850 mm; switch/socket centers are 293/379 mm from the lower end of this wall segment. Entry and bedside continue controlling the same main light. Preserve the future bed, window, AC and low sockets. Verify the 764 mm panel bottom against the selected headboard.'});
+  p.revision=62;doc.state.planRevision=62;
 }
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
@@ -19265,6 +19280,7 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<59) upgradeRoomNames59(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<60) upgradeStorage60(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<61) upgradeStorage61(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<62) upgradeStorage62(s,activePlan);
   syncStorageSwitchVisuals(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
