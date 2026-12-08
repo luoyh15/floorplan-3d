@@ -1486,13 +1486,15 @@
           1
         ],
         "o": [
-          -1,
+          1,
           0
         ],
         "len": 903,
         "glazing": "upper-half",
-        "openingDirectionMeasured": false,
-        "widthMeasured": false
+        "openingDirectionMeasured": true,
+        "widthMeasured": false,
+        "opensInto": "KITCHEN",
+        "openingDirectionConfirmed": true
       }
     ],
     "slides": [],
@@ -5209,6 +5211,32 @@
         "heightProvisional": true,
         "installationClearancePending": true,
         "windowId": "W02_STORE_SOUTH"
+      },
+      {
+        "id": "balcony-b-entry-switch",
+        "type": "bedSwitch1",
+        "name": "阳台灯开关",
+        "cx": 12509,
+        "cy": 3133,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "roomId": "KITCHEN",
+        "electricalRoom": "BAL_B",
+        "lightingRoom": "BAL_B",
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "requestedCenterHeight": 1257,
+        "doorEdgeClearance": 100,
+        "wallSide": "kitchen",
+        "productDimensionsMeasured": false,
+        "switchStates": [
+          true
+        ]
       }
     ],
     "unverified": false,
@@ -5518,9 +5546,13 @@
       {
         "zh": "储藏室床头开关与常电插座移至进门右手边的东侧床头墙上段，面板上沿仍为850毫米；开关与插座中心距上段墙下端转角分别293、379毫米。门口与床头继续双控同一盏主灯。未来床位方向、窗户、挂机与低位插座保留；床头板尚未确定，需核对面板底沿764毫米是否被遮挡。",
         "en": "Move storage bedside switch and always-on socket to the upper east wall behind the future bed head. Keep panel tops at 850 mm; switch/socket centers are 293/379 mm from the lower end of this wall segment. Entry and bedside continue controlling the same main light. Preserve the future bed, window, AC and low sockets. Verify the 764 mm panel bottom against the selected headboard."
+      },
+      {
+        "zh": "厨房至阳台B的上半玻璃门向厨房内开。站在厨房朝阳台看，阳台B主灯开关位于厨房侧右边墙面，面板近门边距门洞100毫米（中心143毫米），上沿离地1300毫米；开关只控制阳台B主灯。",
+        "en": "The upper-half-glazed kitchen/balcony B door opens into the kitchen. From the kitchen facing the balcony, the balcony B light switch is on the kitchen-side wall to the right, 100 mm from the opening to the nearest panel edge (143 mm to center), top 1300 mm. It controls balcony B only."
       }
     ],
-    "revision": 62,
+    "revision": 63,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -12328,11 +12360,58 @@
       "panelTopHeight": 850,
       "panelBottomHeight": 764,
       "headboardClearancePending": true
+    },
+    "balconyBElectrical": {
+      "revision": 63,
+      "physicalRoom": "KITCHEN",
+      "lightingRoom": "BAL_B",
+      "doorId": "kitchen-balcony-b-door",
+      "doorOpening": "KITCHEN",
+      "sideReference": "standing-in-kitchen-facing-balcony-right",
+      "fixtures": [
+        {
+          "id": "balcony-b-entry-switch",
+          "type": "bedSwitch1",
+          "name": "阳台灯开关",
+          "cx": 12509,
+          "cy": 3133,
+          "w": 86,
+          "d": 12,
+          "rot": 270,
+          "color": "#f5f3eb",
+          "scanHeight": 86,
+          "scanElevation": 1214,
+          "roomId": "KITCHEN",
+          "electricalRoom": "BAL_B",
+          "lightingRoom": "BAL_B",
+          "electricalPoint": true,
+          "heightReference": "top",
+          "requestedMountHeight": 1300,
+          "requestedCenterHeight": 1257,
+          "doorEdgeClearance": 100,
+          "wallSide": "kitchen",
+          "productDimensionsMeasured": false
+        }
+      ],
+      "fixtureIds": [
+        "balcony-b-entry-switch"
+      ],
+      "switches": [
+        {
+          "id": "balcony-b-entry-switch",
+          "label": "阳台B主灯",
+          "targets": [
+            "balcony-b-main"
+          ]
+        }
+      ],
+      "panelTopHeight": 1300,
+      "doorEdgeClearance": 100
     }
   },
   "state": {
     "planId": "home-renovation",
-    "planRevision": 62,
+    "planRevision": 63,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -15058,6 +15137,32 @@
         "heightProvisional": true,
         "installationClearancePending": true,
         "windowId": "W02_STORE_SOUTH"
+      },
+      {
+        "id": "balcony-b-entry-switch",
+        "type": "bedSwitch1",
+        "name": "阳台灯开关",
+        "cx": 12509,
+        "cy": 3133,
+        "w": 86,
+        "d": 12,
+        "rot": 270,
+        "color": "#f5f3eb",
+        "scanHeight": 86,
+        "scanElevation": 1214,
+        "roomId": "KITCHEN",
+        "electricalRoom": "BAL_B",
+        "lightingRoom": "BAL_B",
+        "electricalPoint": true,
+        "heightReference": "top",
+        "requestedMountHeight": 1300,
+        "requestedCenterHeight": 1257,
+        "doorEdgeClearance": 100,
+        "wallSide": "kitchen",
+        "productDimensionsMeasured": false,
+        "switchStates": [
+          true
+        ]
       }
     ],
     "rooms": {
