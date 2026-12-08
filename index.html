@@ -11617,6 +11617,7 @@ function operateLighting(fn){
   renderAll();return true;
 }
 function toggleBedroomBControl(id,key){
+  if(balconyBSwitchTarget(activePlan,id,key)){operateLighting(()=>applyBalconyBSwitch(state,activePlan,id,key));return;}
   if(storageSwitchTarget(activePlan,id,key)){operateLighting(()=>applyStorageSwitch(state,activePlan,id,key));return;}
   if(socialSwitchTarget(activePlan,id,key)){operateLighting(()=>applySocialSwitch(state,activePlan,id,key));return;}
   if(bedroomASwitchTarget(activePlan,id,key)){operateLighting(()=>applyBedroomASwitch(state,activePlan,id,key));return;}
@@ -11638,6 +11639,7 @@ function bedroomBElectricalPanel(id){
   return `<section><h3>卧室B灯控与点位</h3><p>主灯：门外、左右床头三处控制。阅读灯：左右独立。插座不受灯控开关影响。</p><p class="muted">三维视图可直接点按开关键；双开左键控制主灯，右键控制本侧阅读灯。</p>${switches}<table><thead><tr><th>点位</th><th>高度基准 / 边缘定位</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">床头开关及插座上沿距地 85 cm；阅读灯上沿距地 160 cm；门外开关上沿距地 130 cm。产品外形为可调整示意。</p></section>`;
 }
 function bindBedroomBControls(){
+  bindBalconyBControls();
   bindStorageControls();
   bindRoomAirOutlets();
   bindLivingAdditional();
@@ -13177,7 +13179,7 @@ function applySocialSwitch(s,plan,id,key){
     for(const f of s.furniture)if(['bedReading','sensorNightLight'].includes(f.type))f.powered=on;
     syncBedroomASwitchVisuals(s,plan);syncBedroomBSwitchVisuals(s,plan);syncBedroomCSwitchVisuals(s,plan);
   }else s.socialCircuits[target]=s.socialCircuits[target]===false;
-  syncSocialSwitchVisuals(s,plan);syncStorageSwitchVisuals(s,plan);return true;
+  syncSocialSwitchVisuals(s,plan);syncStorageSwitchVisuals(s,plan);syncBalconyBSwitchVisuals(s,plan);return true;
 }
 function upgradeSocialElectrical(s,plan){
   for(const f of socialElectricalFixtures(plan)){
@@ -18888,6 +18890,32 @@ function upgradeStorage62(s,plan){
   p.notes.push({zh:'储藏室床头开关与常电插座移至进门右手边的东侧床头墙上段，面板上沿仍为850毫米；开关与插座中心距上段墙下端转角分别293、379毫米。门口与床头继续双控同一盏主灯。未来床位方向、窗户、挂机与低位插座保留；床头板尚未确定，需核对面板底沿764毫米是否被遮挡。',en:'Move storage bedside switch and always-on socket to the upper east wall behind the future bed head. Keep panel tops at 850 mm; switch/socket centers are 293/379 mm from the lower end of this wall segment. Entry and bedside continue controlling the same main light. Preserve the future bed, window, AC and low sockets. Verify the 764 mm panel bottom against the selected headboard.'});
   p.revision=62;doc.state.planRevision=62;
 }
+// Revision 63: kitchen-side opening and a kitchen-side switch for balcony B's light.
+function balconyBSwitchTarget(plan,id,key){return Number.isInteger(key)&&key>=0?plan.balconyBElectrical?.switches.find(sw=>sw.id===id)?.targets[key]||null:null;}
+function syncBalconyBSwitchVisuals(s,plan){for(const sw of plan.balconyBElectrical?.switches||[]){const f=s.furniture.find(f=>f.id===sw.id);if(f)f.switchStates=sw.targets.map(()=>s.otherRoomLights?.BAL_B!==false);}}
+function applyBalconyBSwitch(s,plan,id,key){
+  if(!balconyBSwitchTarget(plan,id,key))return false;
+  s.otherRoomLights={...(s.otherRoomLights||{}),BAL_B:s.otherRoomLights?.BAL_B===false};syncBalconyBSwitchVisuals(s,plan);syncSocialSwitchVisuals(s,plan);return true;
+}
+function upgradeBalconyBElectrical63(s,plan){
+  for(const f of plan.balconyBElectrical?.fixtures||[])if(!s.furniture.some(g=>g.id===f.id))s.furniture.push(copyData(f));
+  s.otherRoomLights={...(s.otherRoomLights||{})};if(typeof s.otherRoomLights.BAL_B!=='boolean')s.otherRoomLights.BAL_B=true;syncBalconyBSwitchVisuals(s,plan);
+}
+function balconyBElectricalPanel(){
+  const spec=activePlan.balconyBElectrical;if(!spec||!(ui.sel?.kind==='room'&&['KITCHEN','BAL_B'].includes(ui.sel.id)||ui.sel?.kind==='furn'&&spec.fixtureIds.includes(ui.sel.id)))return '';
+  const on=state.otherRoomLights?.BAL_B!==false;
+  return '<section><h3>'+tr('阳台B灯开关','Balcony B light switch')+'</h3><p>'+tr('站在厨房朝阳台看：门向厨房内开；开关在厨房侧右边实墙，面板近门边距门洞100毫米，上沿离地1300毫米。此开关只控制阳台B主灯。','Facing the balcony from the kitchen: the door opens into the kitchen. The switch is on the kitchen-side wall to the right, 100 mm from the door opening to the nearest panel edge, top at 1300 mm. It controls balcony B only.')+'</p><div class="actions"><button class="btn '+(on?'on':'')+'" data-balcony-b-switch="balcony-b-entry-switch" aria-pressed="'+on+'">'+tr('阳台B主灯','Balcony B main light')+'：'+tr(on?'开':'关',on?'On':'Off')+'</button></div></section>';
+}
+function bindBalconyBControls(){document.querySelectorAll('#panel [data-balcony-b-switch]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.balconyBSwitch,0));}
+{
+  const doc=RENOVATION_DOCUMENT,p=doc.plan,door=p.doors.find(d=>d.id==='kitchen-balcony-b-door');
+  door.o=[1,0];door.opensInto='KITCHEN';door.openingDirectionMeasured=true;door.openingDirectionConfirmed=true;
+  const fixture={id:'balcony-b-entry-switch',type:'bedSwitch1',name:'阳台灯开关',cx:12509,cy:door.rect[1]-143,w:86,d:12,rot:270,color:'#f5f3eb',scanHeight:86,scanElevation:1214,roomId:'KITCHEN',electricalRoom:'BAL_B',lightingRoom:'BAL_B',electricalPoint:true,heightReference:'top',requestedMountHeight:1300,requestedCenterHeight:1257,doorEdgeClearance:100,wallSide:'kitchen',productDimensionsMeasured:false};
+  p.balconyBElectrical={revision:63,physicalRoom:'KITCHEN',lightingRoom:'BAL_B',doorId:door.id,doorOpening:'KITCHEN',sideReference:'standing-in-kitchen-facing-balcony-right',fixtures:[fixture],fixtureIds:[fixture.id],switches:[{id:fixture.id,label:'阳台B主灯',targets:['balcony-b-main']}],panelTopHeight:1300,doorEdgeClearance:100};
+  upgradeBalconyBElectrical63(doc.state,p);upgradeBalconyBElectrical63(p,p);
+  p.notes.push({zh:'厨房至阳台B的上半玻璃门向厨房内开。站在厨房朝阳台看，阳台B主灯开关位于厨房侧右边墙面，面板近门边距门洞100毫米（中心143毫米），上沿离地1300毫米；开关只控制阳台B主灯。',en:'The upper-half-glazed kitchen/balcony B door opens into the kitchen. From the kitchen facing the balcony, the balcony B light switch is on the kitchen-side wall to the right, 100 mm from the opening to the nearest panel edge (143 mm to center), top 1300 mm. It controls balcony B only.'});
+  p.revision=63;doc.state.planRevision=63;
+}
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
   [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
@@ -19281,6 +19309,8 @@ function fixState(s){
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<60) upgradeStorage60(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<61) upgradeStorage61(s,activePlan);
   if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<62) upgradeStorage62(s,activePlan);
+  if(PLAN_ID===RENOVATION_DOCUMENT.plan.id && oldRevision<63) upgradeBalconyBElectrical63(s,activePlan);
+  syncBalconyBSwitchVisuals(s,activePlan);
   syncStorageSwitchVisuals(s,activePlan);
   s.planRevision=activePlan.revision || 1;
   s.rooms=Object.fromEntries(ROOMS.map(r=>{
@@ -20109,6 +20139,7 @@ function renderAll(){
   syncEditingUI();
   syncSocialSwitchVisuals(state,activePlan);
   syncStorageSwitchVisuals(state,activePlan);
+  syncBalconyBSwitchVisuals(state,activePlan);
   if(activePlan.socialElectrical)renderOpenings();
   if(ui.libraryMode==='mep') buildMepLibrary();
   renderGrid(); renderRooms(); renderFurn(); renderWalls(); renderMep(); renderDims(); renderLabels(); renderMeasure(); renderSel(); renderPanel(); updateHeader();
@@ -20131,17 +20162,18 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 function browseLightingControls(){
   if(ui.sel?.kind!=='furn')return '';
   const f=getF(ui.sel.id);if(!f)return '';
-  const control=[activePlan.bedroomBElectrical,activePlan.bedroomAElectrical,activePlan.bedroomCElectrical,activePlan.socialElectrical,activePlan.storageElectrical].flatMap(s=>s?.switches || []).find(s=>s.id===f.id);
+  const control=[activePlan.bedroomBElectrical,activePlan.bedroomAElectrical,activePlan.bedroomCElectrical,activePlan.socialElectrical,activePlan.storageElectrical,activePlan.balconyBElectrical].flatMap(s=>s?.switches || []).find(s=>s.id===f.id);
   if(!control)return '';
   const buttons=control.targets.map((target,key)=>{
     const fixture=state.furniture.find(f=>f.id===target),circuit=activePlan.socialElectrical?.circuits.find(c=>c.id===target);
-    const label=target==='storage-main'?tr('主灯','Main light'):target==='main'?tr('主灯','Main light'):target==='passage'?tr('过道灯','Passage light'):target==='all-lights'?tr('全屋灯光','All lights'):fixture?nm(fixture.name):circuit?nm(circuit.label || circuit.name || control.label):tr('第'+(key+1)+'键','Key '+(key+1));
+    const label=target==='balcony-b-main'?tr('阳台B主灯','Balcony B main light'):target==='storage-main'?tr('主灯','Main light'):target==='main'?tr('主灯','Main light'):target==='passage'?tr('过道灯','Passage light'):target==='all-lights'?tr('全屋灯光','All lights'):fixture?nm(fixture.name):circuit?nm(circuit.label || circuit.name || control.label):tr('第'+(key+1)+'键','Key '+(key+1));
     const on=f.switchStates?.[key]===true;
     return '<button class="btn '+(on?'on':'')+'" data-preview-light="'+esc(f.id)+'" data-preview-light-key="'+key+'" aria-pressed="'+on+'">'+esc(label)+'：'+tr(on?'开':'关',on?'On':'Off')+'</button>';
   }).join('');
   return '<section class="preview-lighting"><h3>'+tr('灯光控制','Lighting controls')+'</h3><div class="actions">'+buttons+'</div><p class="muted">'+tr('可直接开关灯，布局保持锁定。','Operate lights while the layout stays locked.')+'</p></section>';
 }
 function bindBrowseLighting(){
+  bindBalconyBControls();
   bindStorageControls();
   document.querySelectorAll('#panel [data-preview-light-key]').forEach(b=>b.onclick=()=>toggleBedroomBControl(b.dataset.previewLight,Number(b.dataset.previewLightKey)));
 }
@@ -20154,7 +20186,7 @@ function browsePanel(){
   }else if(selected?.kind==='room'){
     const r=ROOMS.find(r=>r.id===selected.id);if(r){title=nm(state.rooms[r.id].name);rows.push([tr('使用面积','Floor area'),fmt(area(r.poly))+' m²'],[tr('地面材料','Flooring'),nm(MATS[state.rooms[r.id].mat].name)]);}
   }else rows.push([tr('当前户型','Current layout'),tr(activePlan.name,activePlan.nameEn||activePlan.name)],[tr('家具 / 设备','Furniture / devices'),state.furniture.filter(f=>!serviceSystem(f)).length+' / '+mepPointCount()]);
-  return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，布局已锁定，可操作灯光。确认后进入编辑界面。','Browsing: the layout is locked and lighting controls remain available. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>'+browseLightingControls()+storageElectricalPanel();
+  return '<section><h3>'+esc(title)+'</h3><table class="preview-details">'+rows.map(([k,v])=>'<tr><td class="muted">'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('')+'</table><p class="preview-note">'+tr('当前为浏览模式，布局已锁定，可操作灯光。确认后进入编辑界面。','Browsing: the layout is locked and lighting controls remain available. Confirm to open the editor.')+'</p><div class="actions"><button class="btn primary" id="confirmEdit">'+tr(selected?'确认编辑此组件':'确认编辑布局',selected?'Confirm and edit component':'Confirm and edit layout')+'</button><button class="btn" id="previewClose">'+tr('返回浏览','Back to browsing')+'</button></div></section>'+browseLightingControls()+storageElectricalPanel()+balconyBElectricalPanel();
 }
 
 function currentRoomLabels(markup){return activePlan.roomNamingSpec ? renameRoomText59(markup,activePlan) : markup;}
@@ -20315,7 +20347,7 @@ function roomPanel(r){
     <div class="total"><span>${tr('材料估价','Estimated cost')}</span><b>¥${Math.round(a*MATS[st.mat].price*1.05).toLocaleString()}</b></div></section>
   <section><h3>${tr('房间内家具','Furniture in room')} <small>${tr(`${inside.length} 件`, `${inside.length} items`)}</small></h3>
     <table>${inside.map(f => `<tr class="click" data-fid="${f.id}"><td>${esc(nm(f.name))}</td><td class="r muted">${f.w}×${f.d}</td></tr>`).join('') || `<tr><td class="muted">${tr('暂无','None')}</td></tr>`}</table>
-    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`+(r.id==='BED_B'?bedroomBElectricalPanel()+bedroomBWindowCornerPanel():'')+(r.id==='BED_C'?bedroomCElectricalPanel():'')+supplementalElectricalPanel(null,r.id)+roomRadiatorPanel(null,r.id)+socialElectricalPanel(null,r.id)+livingAdditionalPanel(null,r.id)+roomAirOutletPanel(null,r.id)+storageElectricalPanel();
+    <div class="actions"><button class="btn" id="back">${tr('← 返回总览','← Back to overview')}</button></div></section>`+(r.id==='BED_B'?bedroomBElectricalPanel()+bedroomBWindowCornerPanel():'')+(r.id==='BED_C'?bedroomCElectricalPanel():'')+supplementalElectricalPanel(null,r.id)+roomRadiatorPanel(null,r.id)+socialElectricalPanel(null,r.id)+livingAdditionalPanel(null,r.id)+roomAirOutletPanel(null,r.id)+storageElectricalPanel()+balconyBElectricalPanel();
 }
 function bindRoomPanel(){
   bindBedroomBControls();
@@ -20348,7 +20380,7 @@ function furnPanel(f){
       <button class="btn" id="aTop">${tr('置于顶层','Bring to front')}</button><button class="btn" id="aBot">${tr('置于底层','Send to back')}</button>
       <button class="btn danger" id="aDel">${tr('删除','Delete')}</button><button class="btn" id="back">${tr('← 返回','← Back')}</button>
     </div></fieldset></section>
-  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id)+bedroomBWindowCornerPanel(f.id)+bedroomCElectricalPanel(f.id)+supplementalElectricalPanel(f.id)+roomRadiatorPanel(f.id)+socialElectricalPanel(f.id)+livingAdditionalPanel(f.id)+roomAirOutletPanel(f.id)+storageElectricalPanel();
+  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>`+bedroomBElectricalPanel(f.id)+bedroomBWindowCornerPanel(f.id)+bedroomCElectricalPanel(f.id)+supplementalElectricalPanel(f.id)+roomRadiatorPanel(f.id)+socialElectricalPanel(f.id)+livingAdditionalPanel(f.id)+roomAirOutletPanel(f.id)+storageElectricalPanel()+balconyBElectricalPanel();
 }
 function bindFurnPanel(f){
   bindBedroomBControls();
