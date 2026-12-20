@@ -2,7 +2,7 @@
   "format": "floorplan-3d",
   "version": 3,
   "plan": {
-    "id": "home-renovation-furniture-layout",
+    "id": "home-renovation-phone-furniture",
     "name": "我家-装修版（客餐厅家具布置）",
     "nameEn": "My home - Renovation (Living/Dining Furnishing)",
     "summary": "基于手机导出的我家-装修版，保留原始尺寸；仅调整客餐厅家具",
@@ -12816,7 +12816,7 @@
     }
   },
   "state": {
-    "planId": "home-renovation-furniture-layout",
+    "planId": "home-renovation-phone-furniture",
     "planRevision": 67,
     "furniture": [
       {
