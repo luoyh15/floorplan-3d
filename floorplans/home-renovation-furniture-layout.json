@@ -5664,7 +5664,7 @@
         "en": "Sync the latest point drawings: innermost reading keys, then main lights, with mirrored bedsides. Entry left pair: dining/main living 2; middle pair: living downlights 1/main living 1. Secondary-bedroom entry left edge 100 mm from the left wall, top 1300 mm. Add the kitchen-side two-gang kitchen/balcony B control, right of the dining door, back-to-back with the dining-side control, near edge 100 mm from the door and top 1300 mm."
       }
     ],
-    "revision": 67,
+    "revision": 68,
     "bedroomBSpec": {
       "width": 3500,
       "depth": 3250,
@@ -12803,21 +12803,56 @@
     "furnitureLayoutSpec": {
       "sourcePlanId": "home-renovation",
       "sourceFile": "2026-12-20 手机导出的户型装修方案 (1) 2.json",
-      "deskUnchanged": true,
+      "revision": 68,
+      "goal": "三张沙发均面向左侧电视墙；开关插座、暖气、餐厅与阳台通道保持可达",
+      "tvWall": {
+        "x": 16103,
+        "fromY": 10594,
+        "toY": 14594
+      },
+      "sofaOrientation": "Main sofa faces west; upper double sofa faces southwest; lower armchair faces northwest",
+      "clearancesMm": {
+        "mainSofaToCoffeeTable": 435,
+        "upperSofaToCoffeeTable": 586,
+        "armchairToCoffeeTable": 421,
+        "armchairToRadiator": 594,
+        "balconyRouteEastOfArmchairApprox": 1350,
+        "mainSofaToRightWall": 53
+      },
+      "reservedElectrical": {
+        "rightWallSockets": [
+          "living-rightwall-socket-1",
+          "living-rightwall-socket-2",
+          "living-rightwall-socket-3"
+        ],
+        "lowerColumnSwitches": [
+          "social-column-main",
+          "social-column-down",
+          "social-column-balcony"
+        ],
+        "lowerColumnSockets": [
+          "living-column-socket-1",
+          "living-column-socket-2",
+          "living-column-socket-3"
+        ],
+        "tvWallSockets": [
+          "living-tvwall-socket-1",
+          "living-tvwall-socket-2",
+          "living-tvwall-socket-3"
+        ]
+      },
+      "keepDeskUnchanged": true,
       "changedFurnitureIds": [
         "fmxva9v8r135",
         "fmxvaborg136",
         "fmxvadjoi137",
-        "fmxvag41t138",
-        "fmxvalcxm140",
-        "fmxvanwwx141"
-      ],
-      "restOfPlanUnchanged": true
+        "fmxvag41t138"
+      ]
     }
   },
   "state": {
     "planId": "home-renovation-phone-furniture",
-    "planRevision": 67,
+    "planRevision": 68,
     "furniture": [
       {
         "id": "source-furniture-01",
@@ -15682,8 +15717,8 @@
         "id": "fmxva9v8r135",
         "type": "sofa",
         "name": "三人沙发",
-        "cx": 19580,
-        "cy": 10900,
+        "cx": 19720,
+        "cy": 11850,
         "w": 2350,
         "d": 1100,
         "rot": 90,
@@ -15694,11 +15729,11 @@
         "id": "fmxvaborg136",
         "type": "sofa",
         "name": "双人沙发",
-        "cx": 17950,
-        "cy": 9120,
+        "cx": 18600,
+        "cy": 9150,
         "w": 1950,
         "d": 1100,
-        "rot": 0,
+        "rot": 30,
         "color": "#c3cbd6",
         "scanHeight": 900
       },
@@ -15706,11 +15741,11 @@
         "id": "fmxvadjoi137",
         "type": "armchair",
         "name": "单人沙发",
-        "cx": 17950,
-        "cy": 12750,
+        "cx": 17750,
+        "cy": 13400,
         "w": 1450,
         "d": 1100,
-        "rot": 180,
+        "rot": 150,
         "color": "#d6b99a",
         "scanHeight": 900
       },
@@ -15718,8 +15753,8 @@
         "id": "fmxvag41t138",
         "type": "coffeetable",
         "name": "茶几",
-        "cx": 18200,
-        "cy": 10900,
+        "cx": 18310,
+        "cy": 11340,
         "w": 1600,
         "d": 850,
         "rot": 90,
