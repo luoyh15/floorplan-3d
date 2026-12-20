@@ -312,7 +312,7 @@ body.browsing #plan [data-fid],body.browsing #plan [data-mid]{cursor:pointer!imp
 }
 @media(max-width:960px){
  .plan-controls{flex-wrap:wrap}
- #editLayout,#finishEdit{min-height:44px;padding:6px 9px;font-size:12px}
+ #editLayout,#finishEdit,#importJson{min-height:44px;padding:6px 9px;font-size:12px}
 }
 </style>
 <script type="importmap">
@@ -331,6 +331,7 @@ body.browsing #plan [data-fid],body.browsing #plan [data-mid]{cursor:pointer!imp
     </div>
     <div class="grp plan-controls">
       <label class="plan-picker"><span data-en="Layout">户型</span><select id="planSelect" aria-label="切换户型"></select></label>
+      <button class="btn import-plan-btn" id="importJson" type="button" title="从手机文件或电脑选择 JSON 户型" data-en="↑ Import JSON">↑ 导入JSON</button>
       <button class="btn edit-only" id="savePlan" data-en="Save layout">保存户型</button>
       <span id="editModeLabel">浏览模式</span>
       <button class="btn browse-only" id="editLayout" data-en="Edit layout">编辑布局</button>
@@ -400,7 +401,7 @@ body.browsing #plan [data-fid],body.browsing #plan [data-mid]{cursor:pointer!imp
       <div class="menu-pop">
         <button class="btn" id="exportPng" data-en="Export image">导出图片</button>
         <button class="btn" id="exportJson" data-en="Export layout JSON">导出户型 JSON</button>
-        <button class="btn edit-only" id="importJson" data-en="Import layout / plan">导入户型 / 方案</button>
+        <button class="btn" id="importJsonMenu" data-en="Import layout / plan">导入户型 / 方案</button>
         <button class="btn danger" id="reset" data-en="Restore website layout">恢复线上版本</button>
         <button class="btn" id="recoverLayout" data-en="Recover previous layout" hidden>找回恢复前的布局</button>
       </div></details>
@@ -21241,9 +21242,15 @@ addEventListener('resize',syncViewportHeight);
 syncViewportHeight();
 $('#exportPng').onclick = exportPNG;
 $('#exportJson').onclick = () => download(tr('户型装修方案', 'floor-plan-design') + '.json', new Blob([JSON.stringify(exportPlanDocument(), null, 2)], {type:'application/json'}));
-$('#importJson').onclick = () => {if(ui.editing) $('#fileIn').click();};
+// Importing a saved plan is a file action and is available in browse mode.
+$('#importJson').onclick = () => $('#fileIn').click();
+$('#importJsonMenu').onclick = () => $('#fileIn').click();
 $('#fileIn').onchange = async e => {
-  const file=e.target.files[0]; e.target.value=''; if(!file || !ui.editing) return;
+  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  if(file.size>15*1024*1024){
+    toast(tr('文件超过 15MB，请选择较小的户型 JSON。','File exceeds 15MB. Choose a smaller floorplan JSON.'));
+    return;
+  }
   let doc;
   try { doc=JSON.parse(await file.text()); }
   catch {
