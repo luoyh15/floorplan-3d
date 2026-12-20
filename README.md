@@ -6,7 +6,7 @@
 
 新增「我的户型 · 可拆效果测试版」（`floorplans/demolition-preview.json`），可从顶部户型列表切换。首次打开使用上传文件中最终保存的 71 件家具、8 段拆墙标记、房间地面材料与测量记录；之后的编辑独立保存，恢复默认也回到这份完整方案。现有户型继续保留。
 
-新增「我家-客餐厅家具布置版」（`floorplans/home-renovation-furniture-layout.json`）：从手机 2026-12-20 导出的最新「我家-装修版」另存为新户型，保留全部原有墙体、点位、其他家具与多功能房书桌；三人沙发朝电视墙，双人沙发与单人沙发围合茶几，餐桌与餐椅回到餐厅。顶部「户型」列表单独选择，使用 `home-renovation-furniture-layout` 独立保存键；原「我家-装修版」不被覆盖。
+新增「我家-装修版（客餐厅家具布置）」（`floorplans/home-renovation-furniture-layout.json`）：**直接使用 2026-12-20 手机导出的「我家-装修版」完整 JSON 作为基准**，包括已保存的墙体、门窗、房间边界、装修尺寸、机电点位和全部 151 件家具。仅改变三人／双人／单人沙发、茶几、餐桌、餐椅的位置与朝向；多功能房书桌与其他家具逐项原样保留。户型 ID `home-renovation-phone-furniture`，在顶部「户型」列表中单独显示且有独立保存键，不覆盖「我家-装修版」。原错误方案的已选中用户会自动切换到此新 ID 以避免旧缓存。
 
 新增「我家-装修版」（`floorplans/home-renovation.json`），来自 `codex/web-floorplan-measurements` 分支的实测户型 revision 45，包含 138 件家具、灯控、暖通出风口和局部吊顶。它以独立户型加入，原有四个户型和保存键继续保留；可从顶部户型列表切换，各自编辑、保存、恢复默认和导入导出互不覆盖。装修版使用 `home-renovation` 标识和 `huxing-design-home-renovation-v1` 保存键。
 
