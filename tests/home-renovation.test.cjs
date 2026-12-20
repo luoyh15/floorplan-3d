@@ -34,7 +34,7 @@ const read=(run,expression)=>JSON.parse(run('JSON.stringify('+expression+')'));
 
 test('renovation is an additional named layout and preserves the complete branch arrangement',async()=>{
   const {run}=app();
-  assert.equal(run('BUILTIN_PLANS.length'),5);
+  assert.equal(run('BUILTIN_PLANS.length'),6);
   assert.equal(run("findPlan('home-renovation').name"),'我家-装修版');
   assert.equal(run("validPlan(findPlan('home-renovation'))"),true);
   assert.deepEqual(read(run,"findPlan('home-renovation')"),renovation.plan);
@@ -64,7 +64,7 @@ test('renovation and previous layout save separately and survive reopening and J
   assert.equal(reopened.run("state.socialCircuits['living-main-1']"),false);
   await reopened.run('importPlanDocument('+JSON.stringify(exported)+')');
   assert.equal(reopened.run('PLAN_ID'),'home-renovation');
-  assert.equal(reopened.run('BUILTIN_PLANS.length'),5);
+  assert.equal(reopened.run('BUILTIN_PLANS.length'),6);
   assert.equal(reopened.run('state.furniture[0].cx'),8765);
   assert.ok(storage.has('huxing-design-home-renovation-v1'));
   assert.ok(storage.has('huxing-design-'+previous.plan.id+'-v1'));
@@ -78,4 +78,32 @@ test('renovation reset and refreshed defaults never change the previous layout',
   await run("switchPlan('"+previous.plan.id+"')");
   assert.deepEqual(read(run,'state.furniture'),previous.state.furniture);
   assert.equal(run('activePlan.revision'),previous.plan.revision);
+});
+
+const phoneLayout=JSON.parse(fs.readFileSync(path.join(__dirname,'../floorplans/home-renovation-furniture-layout.json'),'utf8'));
+
+test('phone-exported furniture layout is an independent exact built-in and keeps renovation dimensions',async()=>{
+  const {run,storage}=app();
+  const phone=read(run,"findPlan('home-renovation-phone-furniture')");
+  assert.equal(phone.name,'我家-装修版（客餐厅家具布置）');
+  assert.deepEqual(phone,phoneLayout.plan);
+  for(const key of ['walls','windows','doors','rooms','dimensions','annotations'])assert.deepEqual(phone[key],renovation.plan[key],key);
+  await run("switchPlan('home-renovation-phone-furniture')");
+  const exported=read(run,'exportPlanDocument()');
+  assert.deepEqual(exported,phoneLayout);
+  assert.equal(exported.state.furniture.length,151);
+  assert.deepEqual(exported.state.furniture.find(f=>f.type==='desk'),phoneLayout.state.furniture.find(f=>f.type==='desk'));
+  const moved=exported.state.furniture.find(f=>f.name==='三人沙发');
+  assert.deepEqual([moved.cx,moved.cy,moved.rot,moved.w,moved.d],[19580,10900,90,2350,1100]);
+  run('state.furniture[0].cx=1456;save()');
+  await run("switchPlan('home-renovation')");
+  assert.deepEqual(read(run,'state.furniture'),renovation.state.furniture);
+  await run("switchPlan('home-renovation-phone-furniture')");
+  assert.equal(run('state.furniture[0].cx'),1456);
+  assert.ok(storage.has('huxing-design-home-renovation-phone-furniture-v1'));
+});
+
+test('previous erroneous layout selection redirects to the corrected phone layout',()=>{
+  const {run}=app({'huxing-active-plan-v1':'home-renovation-furniture-layout'});
+  assert.equal(run('PLAN_ID'),'home-renovation-phone-furniture');
 });
