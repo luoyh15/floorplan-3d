@@ -4,9 +4,9 @@
   "plan": {
     "id": "home-renovation-phone-furniture",
     "name": "我家-装修版（客餐厅家具布置）",
-    "nameEn": "My home - Renovation (Living/Dining Furnishing)",
-    "summary": "基于手机导出的我家-装修版，保留原始尺寸；仅调整客餐厅家具",
-    "summaryEn": "Directly based on the phone renovation export; room dimensions preserved",
+    "nameEn": "My home - Renovation (Living/Dining)",
+    "summary": "根据手机最新装修版布局调整客餐厅家具，原始房屋尺寸和书桌保持不变",
+    "summaryEn": "Based on the latest phone-exported renovation plan; all dimensions and the desk are preserved",
     "ceilingHeight": 2.8,
     "center": [
       10542,
@@ -12801,10 +12801,9 @@
       "bedroomBEntryLeftEdge": 100
     },
     "furnitureLayoutSpec": {
-      "basedOn": "我家-装修版",
-      "source": "2026-12-20 手机导出的户型装修方案 (1) 2.json",
-      "keepOtherFurnitureUnchanged": true,
-      "keepDeskUnchanged": true,
+      "sourcePlanId": "home-renovation",
+      "sourceFile": "2026-12-20 手机导出的户型装修方案 (1) 2.json",
+      "deskUnchanged": true,
       "changedFurnitureIds": [
         "fmxva9v8r135",
         "fmxvaborg136",
@@ -12812,7 +12811,8 @@
         "fmxvag41t138",
         "fmxvalcxm140",
         "fmxvanwwx141"
-      ]
+      ],
+      "restOfPlanUnchanged": true
     }
   },
   "state": {
