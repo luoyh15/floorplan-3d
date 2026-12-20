@@ -19035,11 +19035,33 @@ function upgradePointDrawings67(s,plan){
  p.revision=67;doc.state.planRevision=67;
 }
 
+
+/* Independent furniture layout based on the latest phone export.
+   Keep the original renovation plan and its browser save key intact. */
+const FURNITURE_LAYOUT_DOCUMENT = (() => {
+  const doc=copyData(RENOVATION_DOCUMENT);
+  doc.version=3;
+  doc.plan.id="home-renovation-furniture-layout";
+  doc.plan.name="我家-客餐厅家具布置版";
+  doc.plan.nameEn="My home - Living and dining furniture layout";
+  doc.plan.summary="基于手机最新方案 · 三沙发围合＋茶几＋餐桌 · 书桌不动";
+  doc.plan.summaryEn="Based on the latest phone layout · 3 sofas, coffee table and dining table · desk unchanged";
+  doc.plan.furnitureLayoutSpec={"sourcePlanId":"home-renovation","source":"2026-12-20 phone exported layout","deskFurnitureId":"fmxvakp1p139","deskUnchanged":true,"addedFurnitureIds":["fmxva9v8r135","fmxvaborg136","fmxvadjoi137","fmxvag41t138","fmxvakp1p139","fmxvalcxm140","fmxvanwwx141"]};
+  doc.state.planId=doc.plan.id;
+  doc.state.planRevision=doc.plan.revision;
+  doc.state.mep={"version":1,"devices":[],"routes":[],"connections":[],"systems":[],"circuits":[],"controls":[],"zones":[]};
+  doc.state.furniture.push(...[{"id":"fmxva9v8r135","type":"sofa","name":"三人沙发","cx":19650,"cy":10900,"w":2350,"d":1100,"rot":90,"color":"#b7c4b0","scanHeight":900},{"id":"fmxvaborg136","type":"sofa","name":"双人沙发","cx":18000,"cy":9020,"w":1950,"d":1100,"rot":0,"color":"#c3cbd6","scanHeight":900},{"id":"fmxvadjoi137","type":"armchair","name":"单人沙发","cx":18050,"cy":12750,"w":1450,"d":1100,"rot":180,"color":"#d6b99a","scanHeight":900},{"id":"fmxvag41t138","type":"coffeetable","name":"茶几","cx":18400,"cy":10900,"w":1600,"d":850,"rot":90,"color":"#e8dccb","scanHeight":400},{"id":"fmxvakp1p139","type":"desk","name":"书桌","cx":13850,"cy":14600,"w":1500,"d":600,"rot":0,"color":"#e2cfb4","scanHeight":760},{"id":"fmxvalcxm140","type":"chair","name":"椅子","cx":14250,"cy":9390,"w":470,"d":510,"rot":0,"color":"#cfc6b8","scanHeight":440},{"id":"fmxvanwwx141","type":"table","name":"餐桌","cx":14250,"cy":8450,"w":1420,"d":830,"rot":0,"color":"#e2cfb4","scanHeight":730}]);
+  const wardrobe=doc.state.furniture.find(f=>f.id==='bed-c-entry-built-in-wardrobe');
+  if(wardrobe) wardrobe.rot=180;
+  return doc;
+})();
+
 const BUILTIN_INITIAL_STATES = {
   [DEMOLITION_PREVIEW_DOCUMENT.plan.id]:DEMOLITION_PREVIEW_DOCUMENT.state,
-  [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state
+  [RENOVATION_DOCUMENT.plan.id]:RENOVATION_DOCUMENT.state,
+  [FURNITURE_LAYOUT_DOCUMENT.plan.id]:FURNITURE_LAYOUT_DOCUMENT.state
 };
-const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan,RENOVATION_DOCUMENT.plan];
+const BUILTIN_PLANS = [IMG_0914_PLAN,ORIGINAL_PLAN,BATHROOM_PLAN,DEMOLITION_PREVIEW_DOCUMENT.plan,RENOVATION_DOCUMENT.plan,FURNITURE_LAYOUT_DOCUMENT.plan];
 const PLAN_CATALOG_KEY = 'huxing-custom-plans-v1';
 const ACTIVE_PLAN_KEY = 'huxing-active-plan-v1';
 const planStoreKey = id => id==='original' ? 'huxing-design-v1' : 'huxing-design-'+id+(id==='img-0914' ? '-v2' : '-v1');
